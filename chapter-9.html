@@ -80,7 +80,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       </div>
     </div>
 
-    <div style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:10vh">
+    <div data-stats style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:10vh">
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">{{ minutes }}</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Minutes to read</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
@@ -434,7 +434,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       <a href="index.html" style="display:inline-block;padding:15px 0">Home</a>
       <a data-unit-link="1" href="unit-4.html" style="display:inline-block;padding:15px 10px;margin:-15px -10px;display:inline-block;padding:15px 0">Unit IV</a>
       <a href="chapter-8.html" style="display:inline-block;padding:15px 0">← Chapter 8</a>
-      <a href="chapter-10.html" style="display:inline-block;padding:15px 0">Chapter 10 →</a>
+      <a href="unit-5.html" style="display:inline-block;padding:15px 0">Unit V →</a>
     </div>
   </main>
 </div>
@@ -461,17 +461,17 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
     <div style="pointer-events:auto;max-width:980px;margin:0 auto;background:rgba(16,22,32,.92);border:2px solid #efcf98;border-radius:18px;backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.5);padding:12px 16px;display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px">
         <div style="display:flex;align-items:center;gap:8px">
-          <button type="button" aria-label="Previous passage" onClick="{{ lPrev }}" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f2efe9;font-size:14px;cursor:pointer">‹‹</button>
-          <button type="button" aria-label="{{ lToggleLabel }}" onClick="{{ lToggle }}" style="width:46px;height:46px;border-radius:50%;border:0;background:#efcf98;color:#16171a;font-size:16px;cursor:pointer">{{ lToggleIcon }}</button>
-          <button type="button" aria-label="Next passage" onClick="{{ lNext }}" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f2efe9;font-size:14px;cursor:pointer">››</button>
+          <button class="gl" type="button" aria-label="Previous passage" onClick="{{ lPrev }}" style="width:38px;height:38px;border-radius:50%;border:2px solid #efcf98;background:transparent;color:#f2efe9;font-size:14px;cursor:pointer">‹‹</button>
+          <button class="gl" type="button" aria-label="{{ lToggleLabel }}" onClick="{{ lToggle }}" style="width:46px;height:46px;border-radius:50%;border:2px solid #efcf98;background:#efcf98;color:#16171a;font-size:16px;cursor:pointer">{{ lToggleIcon }}</button>
+          <button class="gl" type="button" aria-label="Next passage" onClick="{{ lNext }}" style="width:38px;height:38px;border-radius:50%;border:2px solid #efcf98;background:transparent;color:#f2efe9;font-size:14px;cursor:pointer">››</button>
         </div>
         <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:2px">
           <div style="font-family:'Newsreader',serif;font-size:17px;color:#f2efe9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ lNowTitle }}</div>
           <div style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">{{ lNowMeta }}</div>
         </div>
-        <button class="gl" type="button" aria-label="Change reading speed" onClick="{{ lRateCycle }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid #efcf98;background:transparent;color:#f2efe9;cursor:pointer">{{ lRateLabel }}</button>
-        <a class="gl" href="#{{ lNowId }}" onClick="{{ lGoText }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid #efcf98;color:#f2efe9">Go to text</a>
-        <button class="gl" type="button" aria-label="Close the player" onClick="{{ lClose }}" style="width:34px;height:34px;border-radius:50%;border:1px solid #efcf98;background:transparent;color:#f2efe9;font-size:13px;cursor:pointer">✕</button>
+        <button class="gl" type="button" aria-label="Change reading speed" onClick="{{ lRateCycle }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:8px 14px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#f2efe9;cursor:pointer">{{ lRateLabel }}</button>
+        <a class="gl" href="#{{ lNowId }}" onClick="{{ lGoText }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:8px 14px;border-radius:999px;border:2px solid #efcf98;color:#f2efe9">Go to text</a>
+        <button class="gl" type="button" aria-label="Close the player" onClick="{{ lClose }}" style="width:34px;height:34px;border-radius:50%;border:2px solid #efcf98;background:transparent;color:#f2efe9;font-size:13px;cursor:pointer">✕</button>
       </div>
       <div style="height:4px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden"><div style="height:100%;background:#efcf98;width:{{ lPct }};transition:width .3s linear"></div></div>
     </div>
@@ -911,6 +911,7 @@ html.toc-away button[aria-label="Open the contents"]{transform:translateY(160%);
 html.toc-away button[aria-label="Open the contents"]:focus-visible{transform:none;opacity:1;pointer-events:auto}
 @media (max-width:1100px){main{padding-bottom:88px}}
 @media (max-width:700px){[data-cue="scroll"]{order:3;flex-basis:100%;text-align:center;margin-top:6px}}
+@media (max-width:700px){[data-stats]{display:grid!important;grid-template-columns:1fr;gap:20px!important;align-items:start!important}[data-stats]>div:not([data-cue]){display:grid!important;grid-template-columns:1fr 1px 1fr;gap:0 22px!important;align-items:start!important}[data-stats]>div>a{text-align:left!important}[data-stats]>div>a:nth-child(2){grid-column:3}[data-stats]>div>a:first-child{padding-right:6px}}
 </style>
 <script>
 (function () {
