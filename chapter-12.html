@@ -455,7 +455,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 </sc-if>
 <sc-if value="{{ lOpen }}" hint-placeholder-val="{{ false }}">
   <div style="position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px clamp(10px,2vw,24px) 14px;pointer-events:none">
-    <div style="pointer-events:auto;max-width:980px;margin:0 auto;background:rgba(16,22,32,.92);border:1px solid rgba(255,255,255,.16);border-radius:18px;backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.5);padding:12px 16px;display:flex;flex-direction:column;gap:10px">
+    <div style="pointer-events:auto;max-width:980px;margin:0 auto;background:rgba(16,22,32,.92);border:2px solid #efcf98;border-radius:18px;backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.5);padding:12px 16px;display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px">
         <div style="display:flex;align-items:center;gap:8px">
           <button type="button" aria-label="Previous passage" onClick="{{ lPrev }}" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f2efe9;font-size:14px;cursor:pointer">‹‹</button>
@@ -466,9 +466,9 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
           <div style="font-family:'Newsreader',serif;font-size:17px;color:#f2efe9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ lNowTitle }}</div>
           <div style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">{{ lNowMeta }}</div>
         </div>
-        <button type="button" aria-label="Change reading speed" onClick="{{ lRateCycle }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f2efe9;cursor:pointer">{{ lRateLabel }}</button>
-        <a class="gl" href="#{{ lNowId }}" onClick="{{ lGoText }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid rgba(239,207,152,.5);color:#f2efe9">Go to text</a>
-        <button type="button" aria-label="Close the player" onClick="{{ lClose }}" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f2efe9;font-size:13px;cursor:pointer">✕</button>
+        <button class="gl" type="button" aria-label="Change reading speed" onClick="{{ lRateCycle }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid #efcf98;background:transparent;color:#f2efe9;cursor:pointer">{{ lRateLabel }}</button>
+        <a class="gl" href="#{{ lNowId }}" onClick="{{ lGoText }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid #efcf98;color:#f2efe9">Go to text</a>
+        <button class="gl" type="button" aria-label="Close the player" onClick="{{ lClose }}" style="width:34px;height:34px;border-radius:50%;border:1px solid #efcf98;background:transparent;color:#f2efe9;font-size:13px;cursor:pointer">✕</button>
       </div>
       <div style="height:4px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden"><div style="height:100%;background:#efcf98;width:{{ lPct }};transition:width .3s linear"></div></div>
     </div>
@@ -509,6 +509,8 @@ class Component extends DCLogic {
     this.lSeq = 0;
     this.lAudio = new Audio();
     this.lAudio.addEventListener('timeupdate', () => { const a = this.lAudio; if (a.duration) this.setState({ lAudioPct: a.currentTime / a.duration }); });
+    this.lAudio.addEventListener('play', () => { clearInterval(this.lTick); this.lTick = setInterval(() => this.lSync(), 80); });
+    this.lAudio.addEventListener('pause', () => clearInterval(this.lTick));
     this.lAudio.addEventListener('ended', () => this.lPlay(this.state.lIdx + 1, 0));
     fetch('listen-chapter-12.json').then(r => r.ok ? r.json() : {}).then(m => this.setState({ lOwn: (m && m.recorded) || {} })).catch(() => {});
     const pick = () => {
@@ -560,6 +562,8 @@ class Component extends DCLogic {
     if (own) {
       const url = '' + own;
       if (this.lAudioSrc !== url) { this.lAudio.src = url; this.lAudioSrc = url; this.setState({ lAudioPct: 0 }); }
+      if (this.lWordsSrc !== url) { this.lWords = null; this.lWordsSrc = url; fetch(url.replace(/\.mp3$/, '.words.json')).then(r => r.ok ? r.json() : null).then(w => { if (this.lWordsSrc === url) this.lWords = w; }).catch(() => {}); }
+      if (this.lAudio.currentTime < 0.5) { this.lWi = 0; this.lHlId = tr.id; this.hlBegin(tr.id, 0); }
       this.lAudio.playbackRate = this.state.lRate;
       this.lAudio.play().catch(() => this.setState({ lPlaying: false }));
       this.setState({ lIdx: i, lPlaying: true, lPos: 0, lTotal: 1 });
@@ -583,6 +587,13 @@ class Component extends DCLogic {
       speechSynthesis.speak(u);
     };
     step(from || 0);
+  }
+  lSync() {
+    const w = this.lWords, a = this.lAudio; if (!w || !a || this.lWordsSrc !== this.lAudioSrc) return;
+    const t = a.currentTime; this.lWi = this.lWi || 0;
+    if (this.lWi > 0 && t < w[this.lWi - 1][0] - 1) { this.hlBegin(this.lHlId, 0); this.lWi = 0; }
+    if (!this.hl) this.hlBegin(this.lHlId, 0);
+    while (this.lWi < w.length && w[this.lWi][0] <= t) { this.hlWord(this.hl ? this.hl.cur : 0, w[this.lWi][1]); this.lWi++; }
   }
   hlBegin(id, pos) {
     this.hlClear();
