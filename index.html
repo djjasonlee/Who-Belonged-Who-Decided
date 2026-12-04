@@ -57,7 +57,7 @@ header a[style*="border-radius:999px"]:hover,main a[style*="border-radius"]:hove
     <div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;margin-top:4vh">
       <div style="font-weight:700;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#1d1f23">— An Interactive History of the Americas —</div>
       <h1 style="margin:0;font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(46px,8vw,124px);line-height:.92;letter-spacing:-.02em;color:#16171a;max-width:1100px;text-wrap:balance">Who Belonged? Who Decided?</h1>
-      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:clamp(24px,2.6vw,34px);color:#16171a;max-width:min(100%,max(46vw,78vh));text-wrap:balance">American History to 1865 · Volume I</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:clamp(24px,2.6vw,34px);color:#16171a;max-width:min(100%,max(46vw,78vh));text-wrap:balance">American History · Volume I to 1865 · Volume II since 1865</div>
       <div aria-hidden="true" style="position:relative;width:100%;height:clamp(48px,9vh,96px)">
         <div style="position:absolute;left:50%;top:50%;width:max(112vw,190vh);aspect-ratio:1422/794;transform:translate(-50.2%,-40.3%);z-index:-1;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%);mask-image:linear-gradient(180deg,transparent 0,#000 10%);background:url('dawn.jpg') center/cover no-repeat"></div>
       </div>
@@ -68,7 +68,7 @@ header a[style*="border-radius:999px"]:hover,main a[style*="border-radius"]:hove
     </div>
 
     <div style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:10vh">
-      <div style="color:#f2efe9"><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">20</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Chapters so far</div></div>
+      <div style="color:#f2efe9"><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">21</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Chapters so far</div></div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f2efe9">Jason L. Clark, Ph.D.</div>
     </div>
@@ -109,6 +109,20 @@ header a[style*="border-radius:999px"]:hover,main a[style*="border-radius"]:hove
       <a href="preface.html" style="display:inline-block;align-self:flex-start;padding:15px 0;margin:-15px 0;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Read the full Preface →</a>
     </div>
 
+    <div id="volumes" style="display:flex;flex-direction:column;gap:16px;border-top:1px solid #2c2f36;padding-top:28px;scroll-margin-top:16px">
+      <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#efcf98">Choose a volume</div>
+      <div role="group" aria-label="Choose a volume" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+        <sc-for list="{{ vols }}" as="v" hint-placeholder-count="2">
+          <button type="button" class="hb" aria-pressed="{{ v.pressed }}" onClick="{{ v.pick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;cursor:pointer;padding:18px 22px;border:2px solid #efcf98;border-radius:14px;background:{{ v.bg }};color:{{ v.color }}">
+            <span style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">{{ v.label }}</span>
+            <span style="font-family:'Playfair Display',serif;font-size:24px;line-height:1.15">{{ v.title }}</span>
+            <span style="font-family:'Inter',sans-serif;font-size:13px;opacity:.85">{{ v.chs }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-if value="{{ isV1 }}" hint-placeholder-val="{{ true }}">
     <nav aria-label="Units" style="display:flex;flex-direction:column;gap:18px;border-top:1px solid #2c2f36;padding-top:28px">
       <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#efcf98">Jump to a unit</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 14px">
@@ -173,6 +187,31 @@ header a[style*="border-radius:999px"]:hover,main a[style*="border-radius"]:hove
       </div>
     </div>
     </sc-if>
+    </sc-if>
+
+    <sc-if value="{{ isV2 }}" hint-placeholder-val="{{ false }}">
+      <div id="volume-ii" style="display:flex;flex-direction:column;gap:22px;scroll-margin-top:16px">
+        <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #2c2f36;padding-top:24px">
+          <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#efcf98">Volume II</div>
+          <h3 style="margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(26px,3vw,34px);line-height:1.1">American History since 1865</h3>
+          <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1.3;color:#c8c4bc;max-width:760px">More chapters are on the way.</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:580px">
+          <sc-for list="{{ v2cards }}" as="c" hint-placeholder-count="1">
+        <a class="hb" href="{{ c.href }}" style="display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:0 0 22px;color:#f2efe9;overflow:hidden">
+          <div role="img" aria-label="{{ c.alt }}" style="width:100%;aspect-ratio:16/10;background:#22252b url('{{ c.img }}') center/cover no-repeat;border-bottom:1px solid rgba(255,255,255,.12)"></div>
+          <div style="margin:6px 26px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+            <span style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#efcf98">Volume II · Chapter</span>
+            <span style="font-family:'Playfair Display',serif;font-weight:500;font-size:44px;line-height:1;color:#efcf98">{{ c.num }}</span>
+          </div>
+          <h4 style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;line-height:1.12;text-wrap:balance;margin:0 26px">{{ c.title }}</h4>
+          <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.25;color:#c8c4bc;margin:0 26px">{{ c.sub }}</div>
+          <div style="margin:auto 26px 0;padding-top:8px;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Read the chapter →</div>
+        </a>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
   </section>
 
   <div style="border-top:1px solid #2c2f36;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:0 28px;flex-wrap:wrap;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#80858d">
@@ -186,7 +225,14 @@ header a[style*="border-radius:999px"]:hover,main a[style*="border-radius"]:hove
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = {};
+  state = { vol: /^#volume-ii$/i.test(location.hash) ? 2 : 1 };
+  componentDidMount() {
+    this.onHash = () => { if (/^#volume-ii$/i.test(location.hash)) this.setState({ vol: 2 }, () => { const e = document.getElementById('volumes'); if (e) e.scrollIntoView({ block: 'start' }); }); };
+    window.addEventListener('hashchange', this.onHash);
+    if (this.state.vol === 2) setTimeout(() => { const e = document.getElementById('volumes'); if (e) e.scrollIntoView({ block: 'start' }); }, 300);
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); }
+  pickVol(v) { this.setState({ vol: v }); try { history.replaceState(null, '', v === 2 ? '#volume-ii' : location.pathname + location.search); } catch (e) {} }
   renderVals() {
     const ch = [
       ['chapter-1.html', 'Pre-Columbian Indigenous Societies', 'The Americas before 1492'],
@@ -216,7 +262,11 @@ class Component extends DCLogic {
     const later = [];
     const leads = {"I": "It’s quite telling that American history usually begins in 1492, when Europeans “discover” the New World, and not with the original inhabitants of this land.", "II": "This unit sets four experiments in colonization side by side and asks why they produced different results.", "III": "This unit explains how English colonies, planted for wealth and virtue, became four distinct societies bound to one crown — and how one of them wrote race into law.", "IV": "How did Britain’s greatest victory become, within twenty years, the loss of thirteen colonies?", "V": "Native leverage and colonial self-government had both depended on a rival empire and a distracted crown, and in 1763 both disappeared.", "VI": "Between 1815 and 1840 the Constitution did not change a word, and the country became unrecognizable.", "VII": "At the turn of the nineteenth century, many Americans who opposed slavery, even some Virginia planters among them, believed the institution to be in its final stages.", "VIII": "In February 1848 the United States conquered and purchased everything between Texas and the Pacific.", "IX": "The war that began in April 1861 to restore the Union ended in April 1865 having destroyed slavery, and almost nobody who fired the first shots intended that outcome."};
     const openers = { I: 'unit-1.html', II: 'unit-2.html', III: 'unit-3.html', IV: 'unit-4.html', V: 'unit-5.html', VI: 'unit-6.html', VII: 'unit-7.html', VIII: 'unit-8.html', IX: 'unit-9.html' };
+    const vs = this.state.vol;
     return {
+      isV1: vs === 1, isV2: vs === 2,
+      vols: [[1, 'Volume I', 'American History to 1865', 'Chapters 1–20 · Units I–IX'], [2, 'Volume II', 'American History since 1865', 'Chapter 1 so far']].map(v => ({ label: v[1], title: v[2], chs: v[3], pressed: vs === v[0] ? 'true' : 'false', bg: vs === v[0] ? '#efcf98' : 'linear-gradient(120deg,rgba(26,42,60,.92),rgba(14,23,34,.92))', color: vs === v[0] ? '#16171a' : '#f2efe9', pick: () => this.pickVol(v[0]) })),
+      v2cards: [{ href: 'vol2-chapter-1.html', num: '01', title: 'Reconstruction to Redemption', sub: 'Northern Fatigue and Southern Vengeance, 1865–1877', img: 'v2ch1.jpg', alt: 'Engraving of a Black man casting his first vote while others wait in line' }],
       starts: [
         { href: 'preface.html', label: 'Front matter', title: 'Preface', sub: 'What game was being played? What were the rules? What were we playing for? And perhaps most importantly, who kept score?', cta: 'Read the Preface →' },
         { href: 'introduction.html', label: 'Introduction', title: 'Thinking Like a Historian', sub: '“Ancora imparo.” I am still learning.', cta: 'Read the Introduction →' }
