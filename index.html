@@ -285,7 +285,7 @@ class Component extends DCLogic {
     const vs = this.state.vol;
     return {
       isV1: vs === 1, isV2: vs === 2,
-      vols: [[1, 'Volume I', 'American History to 1865', 'Chapters 1–20 · Units I–IX'], [2, 'Volume II', 'American History since 1865', 'Chapter 1 so far']].map(v => ({ label: v[1], title: v[2], chs: v[3], pressed: vs === v[0] ? 'true' : 'false', img: v[0] === 1 ? 'ch1.jpg' : 'v2-volume.jpg', pos: v[0] === 1 ? '60% 12%' : '75% 30%', cta: vs === v[0] ? 'Chapters below ↓' : 'Show this volume →', pick: () => this.pickVol(v[0]) })),
+      vols: [[1, 'Volume I', 'American History to 1865', 'Chapters 1–20 · Units I–IX'], [2, 'Volume II', 'American History since 1865', 'Chapter 1 so far']].map(v => ({ label: v[1], title: v[2], chs: v[3], pressed: vs === v[0] ? 'true' : 'false', img: v[0] === 1 ? 'ch1.jpg' : 'v2-volume.jpg', pos: v[0] === 1 ? '60% 12%' : '100% 30%', cta: vs === v[0] ? 'Chapters below ↓' : 'Show this volume →', pick: () => this.pickVol(v[0]) })),
       v2cards: [{ href: 'vol2-chapter-1.html', num: '01', title: 'Reconstruction to Redemption', sub: 'Northern Fatigue and Southern Vengeance, 1865–1877', img: 'v2ch1.jpg', alt: 'Engraving of a Black man casting his first vote while others wait in line' }],
       starts: [
         { href: 'preface.html', label: 'Front matter', title: 'Preface', sub: 'What game was being played? What were the rules? What were we playing for? And perhaps most importantly, who kept score?', cta: 'Read the Preface →' },
