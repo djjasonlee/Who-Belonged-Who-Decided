@@ -36,6 +36,7 @@ body{margin:0;background:#16171a linear-gradient(180deg,#16171a 0%,#121a26 40%,#
 a{color:#efcf98;text-decoration:none}
 a:hover{color:#fff1d2}
 textarea:focus{outline:none;border-color:#efcf98 !important}
+textarea::placeholder{color:#a3a7ae;opacity:1}
 .fn{font-family:'Inter',sans-serif;font-size:.62em;font-weight:600;font-style:normal;color:#efcf98;background:none;border:0;padding:0 1px 0 2px;margin:0;cursor:pointer;display:inline-block;position:relative;top:-.55em;vertical-align:baseline;line-height:1;min-width:1em;text-align:left}
 .fn::before{content:attr(data-n)}
 .fn:hover{color:#fff1d2}
@@ -538,6 +539,10 @@ class Component extends DCLogic {
     let active = 'intro';
     document.querySelectorAll('[data-sec]').forEach(el => { if (el.getBoundingClientRect().top < 200) active = el.id; });
     const progress = h > 0 ? window.scrollY / h : 0;
+    if (active !== this.state.active) {
+      const nav = document.querySelector('nav[style*="sticky"]'), a = nav && nav.querySelector('a[href="#' + active + '"]');
+      if (a && nav.scrollHeight > nav.clientHeight) { const r = a.getBoundingClientRect(), nr = nav.getBoundingClientRect(); if (r.top < nr.top + 60 || r.bottom > nr.bottom - 60) nav.scrollTo({ top: nav.scrollTop + (r.top - nr.top) - nr.height / 3, behavior: 'smooth' }); }
+    }
     if (active !== this.state.active || Math.abs(progress - this.state.progress) > 0.002) this.setState({ active, progress });
   }
 
@@ -585,7 +590,7 @@ class Component extends DCLogic {
     const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'v2c1-' + key, src: 'v2c1-' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
     const F = {
       balt: img("freedmen-arrive-baltimore-1865", "1400/914", "760px", "Figure 1.1 · “Arrival of Freedmen and Their Families at Baltimore, Maryland—An Every Day Scene” (Frank Leslie’s Illustrated Newspaper, September 30, 1865).", "Library of Congress, Prints and Photographs Division, LC-DIG-ds-07455. Cropped for this edition"),
-      wd: img("wade-davis", "1400/948", "820px", "Figure 1.2 · Benjamin F. Wade (photographed in 1859) and Henry Winter Davis (photographed about 1860–65). Their 1864 bill required a majority of each seceded state’s white men, instead of ten percent, to swear loyalty to the Union.", "Left: Julian Vannerson, 1859. Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-26730. Right: Mathew Brady Studio. National Portrait Gallery, Smithsonian Institution; Frederick Hill Meserve Collection, NPG.81.M645. Cropped for this edition"),
+      wd: img("wade-davis", "1278/931", "820px", "Figure 1.2 · Benjamin F. Wade (photographed in 1859) and Henry Winter Davis (photographed about 1860–65). Their 1864 bill required a majority of each seceded state’s white men, instead of ten percent, to swear loyalty to the Union.", "Left: Julian Vannerson, 1859. Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-26730. Right: Mathew Brady Studio. National Portrait Gallery, Smithsonian Institution; Frederick Hill Meserve Collection, NPG.81.M645. Cropped for this edition"),
       howworks: img("nast-johnson-reconstruction-1866", "1203/1800", "520px", "Figure 1.3 · Thomas Nast’s “Andrew Johnson’s Reconstruction and How It Works” (Harper’s Weekly, September 1, 1866). Johnson, dressed as Iago, stands beside a wounded Black Union veteran cast as Othello, while the riots at Memphis and New Orleans burn across the top.", "Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-13467. Cropped for this edition"),
       memphis: img("memphis-riot-waud-1866", "1400/931", "760px", "Figure 1.4 · A. R. Waud’s “Scenes in Memphis, Tennessee, during the Riot” (Harper’s Weekly, May 26, 1866). Armed white men fire on Black residents fleeing their burning homes on the morning of May 2.", "Tennessee State Library and Archives"),
       bureau: img("freedmens-bureau-waud-1868", "1400/1035", "760px", "Figure 1.5 · A. R. Waud’s “The Freedmen’s Bureau” (Harper’s Weekly, July 25, 1868). A Bureau agent stands between armed white men and armed freedmen.", "Library of Congress, Prints and Photographs Division, LC-USZ62-105555. Cropped for this edition"),
@@ -593,7 +598,7 @@ class Component extends DCLogic {
       protect: img("our-protection-1864", "1108/1800", "440px", "Figure 1.7 · “Our Protection,” a carte de visite of three children wrapped in the American flag, photographed by Charles Paxson in 1864. The proceeds from its sale went to the education of freedpeople in the Department of the Gulf.", "Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-41752"),
       fripp: img("fripp-place-quarters-st-helena", "1400/678", "820px", "Figure 1.8 · “Negro Quarters on Fripp Place, St. Helena Is., S.C.,” a stereograph made between 1863 and June 1866 on the South Carolina Sea Islands.", "Library of Congress, Prints and Photographs Division, LC-DIG-stereo-1s03955"),
       debt: img("sharecropping-debt-cycle", "1600/1000", "820px", "Figure 1.9 · Sharecropping’s cycle of debt, drawn from this section’s account: seed, tools, and supplies bought on credit at the country store, a harvest that could not cover the debt, and another year bound to the same land.", "Figure by the author"),
-      senators: img("revels-bruce", "1400/919", "760px", "Figure 1.10 · Hiram R. Revels (about 1870), the first African American to serve in the U.S. Senate, and Blanche K. Bruce, who became the second in 1875.", "Library of Congress, Manuscript Division, Brady-Handy Collection, LC-DIG-cwpbh-00554 (left) and LC-DIG-cwpbh-05070 (right). Cropped for this edition"),
+      senators: img("revels-bruce", "1034/806", "760px", "Figure 1.10 · Hiram R. Revels (about 1870), the first African American to serve in the U.S. Senate, and Blanche K. Bruce, who became the second in 1875.", "Library of Congress, Manuscript Division, Brady-Handy Collection, LC-DIG-cwpbh-00554 (left) and LC-DIG-cwpbh-05070 (right). Cropped for this edition"),
       congress: img("first-colored-senator-representatives-1872", "1600/1227", "820px", "Figure 1.11 · Currier & Ives, “The First Colored Senator and Representatives in the 41st and 42nd Congress of the United States” (1872). Revels sits at left with Representatives Benjamin S. Turner, Robert C. De Large, Josiah T. Walls, Jefferson H. Long, Joseph H. Rainey, and Robert Brown Elliott.", "Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-17564"),
       scleg: img("radical-members-sc-legislature-1868", "1187/1800", "440px", "Figure 1.12 · “Radical Members of the So. Ca. Legislature,” a composite carte de visite of 1868 showing 63 members of South Carolina’s Reconstruction legislature. The printed text below counts how many were Black, how many could read and write, and how few paid taxes.", "Collection of the Smithsonian National Museum of African American History and Culture, 2008.9.29"),
       church: img("black-congregation-washington-1876", "1400/1029", "760px", "Figure 1.13 · An Illustrated London News engraving of a Black congregation in Washington, D.C. (November 1876), drawn for British readers.", "Library of Congress, Prints and Photographs Division, LC-USZ62-50584"),
@@ -605,6 +610,7 @@ class Component extends DCLogic {
       heroes: img("heroes-of-the-colored-race-1881", "1600/1193", "820px", "Figure 1.19 · “Heroes of the Colored Race,” a chromolithograph published by Joseph Hoover in Philadelphia in 1881. Blanche K. Bruce, Frederick Douglass, and Hiram R. Revels sit at the center, ringed by scenes of field labor, Black soldiers, and a schoolroom.", "Library of Congress, Prints and Photographs Division, LC-DIG-pga-01619"),
       white: img("george-henry-white", "1250/1737", "440px", "Figure 1.20 · George Henry White, photographed by the C. M. Bell studio in Washington, D.C., between 1894 and 1901.", "Library of Congress, Prints and Photographs Division, LC-DIG-bellcm-08382. Cropped for this edition")
     };
+    if (window.innerWidth < 700) F.debt = { ...F.debt, src: 'v2c1-sharecropping-debt-cycle-phone.jpg', ratio: '900/1929', maxW: '520px' };
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
