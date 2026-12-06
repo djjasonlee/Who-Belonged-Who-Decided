@@ -81,10 +81,10 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">{{ minutes }}</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Minutes to read</div></div>
       </div>
-      <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
+      <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:28px;align-items:flex-end">
-        <a href="chapter-17.html" style="display:flex;flex-direction:column;gap:2px;color:#f2efe9;text-align:left"><span style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px;line-height:1">17</span><span style="font-family:'Inter',sans-serif;font-size:11px;color:#c8c4bc">Manifest Destiny</span></a>
-        <a href="chapter-18.html" style="display:flex;flex-direction:column;gap:2px;color:#f2efe9;text-align:right"><span style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px;line-height:1">18</span><span style="font-family:'Inter',sans-serif;font-size:11px;color:#c8c4bc">A House Divided</span></a>
+        <a href="chapter-17.html" style="display:flex;flex-direction:column;gap:2px;color:#f2efe9;text-align:left"><span style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#c8c4bc;margin-bottom:4px">Chapter</span><span style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px;line-height:1">17</span><span style="font-family:'Inter',sans-serif;font-size:11px;color:#c8c4bc">Manifest Destiny</span></a>
+        <a href="chapter-18.html" style="display:flex;flex-direction:column;gap:2px;color:#f2efe9;text-align:right"><span style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#c8c4bc;margin-bottom:4px">Chapter</span><span style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px;line-height:1">18</span><span style="font-family:'Inter',sans-serif;font-size:11px;color:#c8c4bc">A House Divided</span></a>
       </div>
     </div>
   </div>
@@ -130,7 +130,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
         </sc-if>
         <sc-if value="{{ ib.isPrompt }}" hint-placeholder-val="{{ false }}">
             <div style="margin:8px 0 44px;max-width:680px;box-sizing:border-box;border-radius:16px;background:rgba(239,207,152,.07);border:1px solid rgba(239,207,152,.45);padding:22px 26px;display:flex;flex-direction:column;gap:10px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#efcf98">{{ ib.label }}</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#efcf98">{{ ib.label }}</div>
               <p data-read="1" style="margin:0;font-family:'Newsreader',serif;font-size:19px;line-height:1.65;color:#dcd8d1">{{ ib.text }}</p>
             </div>
           </sc-if>
@@ -142,7 +142,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
     <section id="listen" data-sec="1" style="max-width:900px;margin-bottom:104px;scroll-margin-top:24px">
       <div class="lx" style="background:rgba(255,255,255,.04);border:2px solid #efcf98;border-radius:20px;padding:clamp(20px,3vw,36px);backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:22px">
         <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#efcf98">Listen</div>
+          <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#efcf98">Listen</div>
           <h2 style="margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(32px,4vw,46px);line-height:1.05">Hear this page</h2>
           <div style="font-family:'Inter',sans-serif;font-size:13px;color:#a3a7ae">{{ lSummary }}</div>
         </div>
@@ -243,7 +243,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
   <div onClick="{{ tocCloseFn }}" style="position:fixed;inset:0;z-index:45;background:rgba(6,10,16,.62);backdrop-filter:blur(3px)"></div>
   <div role="dialog" aria-label="Contents" style="position:fixed;left:calc(12px + env(safe-area-inset-left, 0px));right:calc(12px + env(safe-area-inset-right, 0px));bottom:calc(12px + env(safe-area-inset-bottom, 0px));max-height:78vh;overflow-y:auto;z-index:46;background:#121a26;border:1px solid rgba(255,255,255,.16);border-radius:20px;box-shadow:0 16px 48px rgba(0,0,0,.6);padding:18px 18px 10px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px">
-      <span style="display:flex;align-items:center;gap:16px"><a href="index.html" style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98;padding:12px 0">← Home</a><span style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a3a7ae">{{ tocHeading }}</span></span>
+      <span style="display:flex;align-items:center;gap:16px"><a href="index.html" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98;padding:12px 0">← Home</a><span style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a3a7ae">{{ tocHeading }}</span></span>
       <button type="button" onClick="{{ tocCloseFn }}" aria-label="Close the contents" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f2efe9;font-size:15px;cursor:pointer">✕</button>
     </div>
     <sc-for list="{{ toc }}" as="tm" hint-placeholder-count="8">
@@ -278,7 +278,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
   <sc-if value="{{ fnShow }}" hint-placeholder-val="{{ false }}">
     <div role="dialog" aria-label="{{ fnAria }}" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom, 0px));width:min(680px,calc(100vw - 24px));box-sizing:border-box;max-height:60vh;overflow:auto;z-index:60;background:#1b2330;border:1px solid rgba(239,207,152,.55);border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.6);padding:18px 20px 16px;display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-        <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Note {{ fnN }}</div>
+        <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Note {{ fnN }}</div>
         <button type="button" onClick="{{ fnClose }}" style="font-family:'Inter',sans-serif;font-size:12px;color:#c8c4bc;background:transparent;border:1px solid #3a3d44;border-radius:999px;padding:8px 14px;cursor:pointer">Close ✕</button>
       </div>
       <div style="font-family:'Newsreader',serif;font-size:16px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;overflow-wrap:anywhere">{{ fnText }}</div>

@@ -86,7 +86,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">{{ sectionCount }}</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Sections</div></div>
       </div>
-      <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
+      <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">12</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
@@ -127,7 +127,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
     <section id="listen" data-sec="1" style="max-width:900px;margin-bottom:104px;scroll-margin-top:24px">
       <div class="lx" style="background:rgba(255,255,255,.04);border:2px solid #efcf98;border-radius:20px;padding:clamp(20px,3vw,36px);backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:22px">
         <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#efcf98">Listen</div>
+          <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#efcf98">Listen</div>
           <h2 style="margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(32px,4vw,46px);line-height:1.05">Hear the chapter</h2>
           <div style="font-family:'Inter',sans-serif;font-size:13px;color:#a3a7ae">{{ lSummary }}</div>
         </div>
@@ -194,7 +194,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isSugar }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Duty per gallon of molasses</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Duty per gallon of molasses</div>
               <sc-for list="{{ suRows }}" as="sw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -211,7 +211,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isCycle }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The pattern, 1765–1766</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The pattern, 1765–1766</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ cyTabs }}" as="yt" hint-placeholder-count="3">
                   <button type="button" onClick="{{ yt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ yt.border }};background:{{ yt.bg }};color:{{ yt.color }}">{{ yt.label }}</button>
@@ -227,7 +227,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isBoston }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Boston, 1769</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Boston, 1769</div>
               <sc-for list="{{ boRows }}" as="bw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -243,7 +243,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isVerdict }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The engraving and the trial</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The engraving and the trial</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ vdTabs }}" as="vt" hint-placeholder-count="3">
                   <button type="button" onClick="{{ vt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ vt.border }};background:{{ vt.bg }};color:{{ vt.color }}">{{ vt.label }}</button>
@@ -259,7 +259,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isWitB }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Weigh the witnesses · Did Captain Preston give the order to fire?</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Weigh the witnesses · Did Captain Preston give the order to fire?</div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">King Street, March 5, 1770. Soldiers fired into a crowd, and five Bostonians died. Captain Thomas Preston stood trial that fall. Read each witness. Then make your call before you see how the jury ruled.</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ wbTabs }}" as="wbt" hint-placeholder-count="3">
@@ -273,7 +273,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               </div>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6;max-width:640px">Source: {{ wbSel.src }}</div>
               <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:12px">
-                <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Your ruling</div>
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Your ruling</div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px">
                   <sc-for list="{{ wbBtns }}" as="wbr" hint-placeholder-count="3">
                     <button type="button" onClick="{{ wbr.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:11px 16px;border-radius:999px;cursor:pointer;border:1px solid {{ wbr.border }};background:{{ wbr.bg }};color:{{ wbr.color }}">{{ wbr.label }}</button>
@@ -283,7 +283,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               <sc-if value="{{ wbDone }}" hint-placeholder-val="{{ false }}">
                 <div style="border-left:2px solid #efcf98;padding:4px 0 4px 18px;display:flex;flex-direction:column;gap:10px;max-width:640px">
                   <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">You ruled: {{ wbMine }}</div>
-                  <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">How the jury ruled</div>
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">How the jury ruled</div>
                   <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">The jury acquitted Captain Preston. Of the eight soldiers, it acquitted six and convicted two of manslaughter, who were branded on the thumb and released.</div>
                   <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">Ironically, the law worked, but the propaganda worked better.</div>
                   <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">The chapter explains why ↓</div>
@@ -295,7 +295,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isWitL }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Weigh the witnesses · Who fired first on Lexington green?</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Weigh the witnesses · Who fired first on Lexington green?</div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Dawn, April 19, 1775. British regulars met seventy-odd militiamen on Lexington green. When the volleys stopped, eight militiamen were dead. Read each witness. Then make your call.</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ wlTabs }}" as="wlt" hint-placeholder-count="3">
@@ -309,7 +309,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               </div>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6;max-width:640px">Source: {{ wlSel.src }}</div>
               <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:12px">
-                <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Your ruling</div>
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Your ruling</div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px">
                   <sc-for list="{{ wlBtns }}" as="wlr" hint-placeholder-count="3">
                     <button type="button" onClick="{{ wlr.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:11px 16px;border-radius:999px;cursor:pointer;border:1px solid {{ wlr.border }};background:{{ wlr.bg }};color:{{ wlr.color }}">{{ wlr.label }}</button>
@@ -319,7 +319,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               <sc-if value="{{ wlDone }}" hint-placeholder-val="{{ false }}">
                 <div style="border-left:2px solid #efcf98;padding:4px 0 4px 18px;display:flex;flex-direction:column;gap:10px;max-width:640px">
                   <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">You ruled: {{ wlMine }}</div>
-                  <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">What the record can show</div>
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">What the record can show</div>
                   <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">No one can say who fired first.</div>
                   <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">Each side swore out the account that served it within a week.</div>
                   <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">The chapter picks up the story ↓</div>
@@ -330,7 +330,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isThree }}" hint-placeholder-val="{{ false }}">
             <div style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Three questions · {{ b.conflict }}</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Three questions · {{ b.conflict }}</div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Three questions to ask of any conflict. Answer each in your own words.</div>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
                 <sc-for list="{{ b.qs }}" as="tq" hint-placeholder-count="3">
@@ -346,7 +346,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isTea }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Two readings of the Tea Party</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Two readings of the Tea Party</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ teTabs }}" as="et" hint-placeholder-count="3">
                   <button type="button" onClick="{{ et.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ et.border }};background:{{ et.bg }};color:{{ et.color }}">{{ et.label }}</button>
@@ -362,7 +362,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isIntolerable }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Intolerable Acts, 1774</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Intolerable Acts, 1774</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ inTabs }}" as="it" hint-placeholder-count="3">
                   <button type="button" onClick="{{ it.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ it.border }};background:{{ it.bg }};color:{{ it.color }}">{{ it.label }}</button>
@@ -378,7 +378,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isBunker }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Breed’s and Bunker Hill, June 17, 1775</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Breed’s and Bunker Hill, June 17, 1775</div>
               <sc-for list="{{ bkRows }}" as="kw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -395,7 +395,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isDecl }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Declaration’s three movements</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Declaration’s three movements</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ dcTabs }}" as="dt" hint-placeholder-count="3">
                   <button type="button" onClick="{{ dt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ dt.border }};background:{{ dt.bg }};color:{{ dt.color }}">{{ dt.label }}</button>
@@ -411,7 +411,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isRecord }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Jefferson’s record on slavery</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Jefferson’s record on slavery</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ jrTabs }}" as="jt" hint-placeholder-count="3">
                   <button type="button" onClick="{{ jt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ jt.border }};background:{{ jt.bg }};color:{{ jt.color }}">{{ jt.label }}</button>
@@ -427,7 +427,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isWords }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Who read the sentence back</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Who read the sentence back</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ wdTabs }}" as="wt" hint-placeholder-count="3">
                   <button type="button" onClick="{{ wt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ wt.border }};background:{{ wt.bg }};color:{{ wt.color }}">{{ wt.label }}</button>
@@ -479,7 +479,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
         </sc-for>
       </div>
       <div style="margin-top:24px;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:28px;display:flex;flex-direction:column;gap:20px">
-        <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Bring your own case</div>
+        <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Bring your own case</div>
         <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Find something happening now that belongs beside this chapter. Name it, date it, and test the comparison.</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
           <sc-for list="{{ nowTop }}" as="nf" hint-placeholder-count="2">
@@ -535,7 +535,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
   <div onClick="{{ tocCloseFn }}" style="position:fixed;inset:0;z-index:45;background:rgba(6,10,16,.62);backdrop-filter:blur(3px)"></div>
   <div role="dialog" aria-label="Contents" style="position:fixed;left:calc(12px + env(safe-area-inset-left, 0px));right:calc(12px + env(safe-area-inset-right, 0px));bottom:calc(12px + env(safe-area-inset-bottom, 0px));max-height:78vh;overflow-y:auto;z-index:46;background:#121a26;border:1px solid rgba(255,255,255,.16);border-radius:20px;box-shadow:0 16px 48px rgba(0,0,0,.6);padding:18px 18px 10px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px">
-      <span style="display:flex;align-items:center;gap:16px"><a href="index.html" style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98;padding:12px 0">← Home</a><span style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a3a7ae">{{ tocHeading }}</span></span>
+      <span style="display:flex;align-items:center;gap:16px"><a href="index.html" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98;padding:12px 0">← Home</a><span style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a3a7ae">{{ tocHeading }}</span></span>
       <button type="button" onClick="{{ tocCloseFn }}" aria-label="Close the contents" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f2efe9;font-size:15px;cursor:pointer">✕</button>
     </div>
     <sc-for list="{{ toc }}" as="tm" hint-placeholder-count="8">
@@ -570,7 +570,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
   <sc-if value="{{ fnShow }}" hint-placeholder-val="{{ false }}">
     <div role="dialog" aria-label="{{ fnAria }}" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom, 0px));width:min(680px,calc(100vw - 24px));box-sizing:border-box;max-height:60vh;overflow:auto;z-index:60;background:#1b2330;border:1px solid rgba(239,207,152,.55);border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.6);padding:18px 20px 16px;display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-        <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Note {{ fnN }}</div>
+        <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Note {{ fnN }}</div>
         <button type="button" onClick="{{ fnClose }}" style="font-family:'Inter',sans-serif;font-size:12px;color:#c8c4bc;background:transparent;border:1px solid #3a3d44;border-radius:999px;padding:8px 14px;cursor:pointer">Close ✕</button>
       </div>
       <div style="font-family:'Newsreader',serif;font-size:16px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;overflow-wrap:anywhere">{{ fnText }}</div>
