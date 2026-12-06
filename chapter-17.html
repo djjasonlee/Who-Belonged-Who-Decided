@@ -88,7 +88,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">7</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">5</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">13</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
@@ -214,102 +214,98 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </figure>
           </sc-if>
 
-          <sc-if value="{{ b.isMissouri }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The line at 36°30′</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ moTabs }}" as="mot" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ mot.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ mot.border }};background:{{ mot.bg }};color:{{ mot.color }}">{{ mot.label }}</button>
-                </sc-for>
+          <sc-if value="{{ b.isIx }}" hint-placeholder-val="{{ false }}">
+            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ moSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ moSel.text }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">The balance held.</div>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
+
+              <sc-if value="{{ b.hasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ b.groups }}" as="g" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ g.headColor }}">{{ g.head }}</div>
+                      <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                        <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
+                            <sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ o.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
+                  <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;max-width:680px">{{ b.statusText }}</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
+                    <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
+                      <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasTimeline }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px solid #2c2f36;padding-top:14px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">{{ b.tlHead }}</div>
+                  <sc-for list="{{ b.tl }}" as="t" hint-placeholder-count="5">
+                    <div style="display:grid;grid-template-columns:minmax(96px,120px) 1fr;gap:4px 16px;align-items:baseline">
+                      <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#c8c4bc;font-variant-numeric:tabular-nums">{{ t.date }}</div>
+                      <div style="border-left:3px solid {{ t.color }};padding-left:12px;display:flex;flex-direction:column;gap:2px">
+                        <span style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:{{ t.color }}">{{ t.track }}</span>
+                        <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.5;color:#dcd8d1">{{ t.text }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-for list="{{ b.notes }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ n.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:{{ n.color }}">{{ n.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ n.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
+
+              <sc-if value="{{ b.hasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ b.challenge }}</div>
+                  <textarea aria-label="{{ b.challenge }}" value="{{ b.chVal }}" onChange="{{ b.chChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">Your answer is saved in this browser only.</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasReset }}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="gl" onClick="{{ b.reset }}" style="align-self:flex-start;font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ b.resetLabel }}</button>
+              </sc-if>
             </div>
           </sc-if>
-
-          <sc-if value="{{ b.isTexas }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Texas, 1822–1836</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ txTabs }}" as="txt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ txt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ txt.border }};background:{{ txt.bg }};color:{{ txt.color }}">{{ txt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ txSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ txSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">That strip of dry country between the two rivers would become the spark for another war.</div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isReason }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · A reason for war</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ wrTabs }}" as="wrt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ wrt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ wrt.border }};background:{{ wrt.bg }};color:{{ wrt.color }}">{{ wrt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ wrSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ wrSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">Whether the soil was American was precisely the question.</div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isFronts }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Three fronts</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ frTabs }}" as="frt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ frt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ frt.border }};background:{{ frt.bg }};color:{{ frt.color }}">{{ frt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ frSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ frSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">On September 14, 1847, American troops entered Mexico City.</div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isTreaty }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The treaty and the people</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ tyTabs }}" as="tyt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ tyt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ tyt.border }};background:{{ tyt.bg }};color:{{ tyt.color }}">{{ tyt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ tySel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ tySel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">Californios and Nuevomexicanos entered the United States with a legal claim to belonging, only to discover that citizenship and acceptance were two different things.</div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isPrices }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The price of gold</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ gpTabs }}" as="gpt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ gpt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ gpt.border }};background:{{ gpt.bg }};color:{{ gpt.color }}">{{ gpt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ gpSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ gpSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">In the gold fields, the legislature had turned belonging into a price tag.</div>
-            </div>
-          </sc-if>
-
         </sc-for>
         <sc-if value="{{ sec.hasAsk }}" hint-placeholder-val="{{ false }}">
           <div style="margin-top:36px;padding-top:24px;border-top:1px solid rgba(239,207,152,.5);max-width:680px;font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:clamp(24px,2.8vw,32px);line-height:1.25;color:#efcf98;text-wrap:balance">{{ sec.ask }}</div>
@@ -690,17 +686,130 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+    // ---- Interactives (Volume II style). Gold = historical record, blue = simulation, rust = interpretation. ----
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
+    const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
+    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasReset: false, reset: () => {}, resetLabel: 'Start over', ...o });
+    const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
+    const ixHead = t => ({ text: t, color: '#a3a7ae', weight: '600', bg: 'transparent' });
+    const ixCell = (t, c, w) => ({ text: t, color: c || '#dcd8d1', weight: w || '400', bg: 'transparent' });
+
+
+
+
+    // 1. The line at 36°30′.
+    const moC = s.moC || '';
+    const moCells = [];
+    if (moC) { moCells.push(ixHead('1820'), ixHead('The settlement')); [['Missouri', 'Entered as a slave state'], ['Maine', 'Entered as a free state'], ['The line', 'Slavery barred from the rest of the Louisiana Purchase north of 36°30′']].forEach(r => moCells.push(ixCell(r[0], IXG, '600'), ixCell(r[1]))); }
+    const MO_IX = ixBase({
+      kicker: 'Interactive · The line at 36°30′', title: 'Vote on Missouri', question: 'Who would hold the balance of power in the Senate?',
+      intro: 'It is 1819, and Missouri has asked to join the Union. Cast your vote as a member of Congress. Then see how Congress settled it.',
+      hasChoices: true, groups: [{ head: '1819 · You are a member of Congress', headColor: IXB, hasNote: true, note: 'In 1819, eleven states had abolished slavery or were abolishing it and eleven endorsed human bondage, which left the Senate perfectly balanced. As a slave state, Missouri could tip it, and thwart the Northern economic agenda of tariffs and government-subsidized internal improvements.', minW: '220px', opts: [ixOpt('Admit Missouri as a slave state', '', moC === 'slave', () => this.setState({ moC: 'slave' })), ixOpt('Adopt the Tallmadge Amendment', 'No more enslaved people brought in; children born after admission freed at twenty-five', moC === 'tall', () => this.setState({ moC: 'tall' }))] }],
+      hasStatus: !!moC, statusColor: IXG,
+      statusHead: moC === 'tall' ? 'Your side carried the House and lost the Senate' : moC ? 'Your side lost the House and held the Senate' : '',
+      statusText: moC ? 'The Tallmadge Amendment passed the House and died in the Senate, but the North’s ultimate goal of limiting slavery’s expansion was now undoubtedly evident. In 1820, with Congress at an impasse, Speaker Henry Clay shepherded a settlement: Missouri entered as a slave state, Maine as a free one, and slavery was barred from the rest of the Louisiana Purchase north of the line of 36°30′. The balance held.' : '',
+      hasTable: !!moC, tableHead: 'The Missouri Compromise', tableColor: IXG, tableCols: 'minmax(100px,150px) minmax(220px,1fr)', tableMin: '400px', cells: moCells,
+      notes: [ixNote('r', 'Representative James Tallmadge of New York proposed a condition for Missouri’s statehood: no further enslaved people could be brought into the state, and every child born to enslaved parents after admission would be freed at age twenty-five.'),
+        ixNote('s', 'Your vote is a device for this activity.'),
+        ...(moC ? [ixNote('i', 'The Missouri Compromise marked a major turning point in America’s sectional crisis, because it exposed to the public just how divisive the slavery issue had grown.')] : [])],
+      hasReset: !!moC, reset: () => this.setState({ moC: '' }), resetLabel: 'Start over'
+    });
+
+    // 2. A reason for war.
+    const WR = [
+      ['The vote', 'Congress declared war two days later.'],
+      ['The offer', 'In the fall of 1845 he sent John Slidell, a Louisiana congressman, to Mexico City with an offer: millions of dollars for California and New Mexico, and a settlement of the Texas boundary at the Rio Grande.'],
+      ['The army', 'In early 1846 he ordered General Zachary Taylor into the disputed strip between the Nueces and the Rio Grande, a move Mexico could only read as invasion, and listed his grievances: unpaid claims of American citizens against Mexico, and the rejection of Slidell.'],
+      ['April 25', 'On April 25, 1846, Mexican cavalry ambushed a patrol of American dragoons in the disputed strip, killing and capturing Americans on ground both nations claimed — the Thornton Affair.'],
+      ['The spot', 'In December 1847, Abraham Lincoln introduced resolutions asking the president to identify “the spot of soil on which the blood of our citizens was shed” and to say whether it had ever truly been American.']
+    ];
+    const WRH = ['', 'Fall 1845 · The offer', 'Early 1846 · The army', 'April 25, 1846 · The Thornton Affair', 'December 1847 · The spot'];
+    const wrC = s.wrC || '', wrN = s.wrN || 0, wrLast = wrN >= WR.length - 1, wrSeenAll = !!wrC && Math.max(s.wrMax || 0, wrN) >= WR.length - 1;
+    const wrGroups = [];
+    if (!wrC) wrGroups.push({ head: 'May 11, 1846 · You are a member of Congress', headColor: IXB, hasNote: true, note: '“…after reiterated menaces, Mexico has passed the boundary of the United States, has invaded our territory and shed American blood upon the American soil.” — James K. Polk, war message to Congress, May 11, 1846', minW: '200px', opts: [ixOpt('Vote for war', '', false, () => this.setState({ wrC: 'for', wrN: 0 })), ixOpt('Vote against war', '', false, () => this.setState({ wrC: 'against', wrN: 0 }))] });
+    else wrGroups.push({ head: wrN === 0 ? 'Now see how the reason was made' : 'Step ' + wrN + ' of 4', headColor: IXG, hasNote: false, note: '', minW: '200px', opts: [ixOpt('← Go back', '', false, () => this.setState(wrN > 0 ? { wrN: wrN - 1 } : { wrC: '', wrN: 0 })), ...(wrLast ? [] : [ixOpt('Next: ' + WR[wrN + 1][0] + ' →', '', false, () => this.setState({ wrN: wrN + 1, wrMax: Math.max(s.wrMax || 0, wrN + 1) }))])] });
+    const WAR_IX = ixBase({
+      kicker: 'Interactive · A reason for war', title: 'Vote on the war message', question: 'How is a reason for war produced?',
+      intro: 'Read the president’s message and cast your vote. Then step through what came before it, and the question a young congressman asked afterward.',
+      hasChoices: true, groups: wrGroups,
+      hasStatus: !!wrC, statusColor: IXG,
+      statusHead: wrC ? (wrN === 0 ? 'You voted ' + (wrC === 'for' ? 'for' : 'against') + ' war' : WRH[wrN]) : '',
+      statusText: wrC ? WR[wrN][1] : '',
+      notes: [ixNote('s', 'Your vote is a device for this activity. You vote as Congress did, on the president’s message alone.'),
+        ...(wrSeenAll ? [ixNote('r', 'Whether the soil was American was precisely the question.'),
+          ixNote('i', 'A pattern runs through American history, and I put it to my students plainly: “If you’re going to go to war, you need a good reason.”')] : [])],
+      ...(wrSeenAll ? ixChallenge('ix-wr', 'You voted on the president’s message alone. What did the four steps tell you that the message did not, and would they have changed your vote?') : {}),
+      hasReset: !!wrC, reset: () => this.setState({ wrC: '', wrN: 0, wrMax: 0 }), resetLabel: 'Start over'
+    });
+
+    // 3. The treaty and the people.
+    const TY = [
+      ['Article IX', 'Article IX promised that they would be incorporated into the Union and admitted, at the proper time, to “all the rights of citizens.” Most stayed, and the treaty placed them on the path to American citizenship.'],
+      ['Article X', 'The Senate had already struck Article X, which would have guaranteed their Spanish and Mexican land grants.'],
+      ['The Land Act of 1851', 'In California, Congress’s Land Act of 1851 required every grant to be submitted for federal review. The process placed the burden of proving ownership on the original holders, and the average claim took seventeen years to settle.']
+    ];
+    const tyC = s.tyC || '', tyN = s.tyN || 0, tyLast = tyN >= TY.length - 1, tySeenAll = !!tyC && Math.max(s.tyMax || 0, tyN) >= TY.length - 1;
+    const tyGroups = [];
+    if (!tyC) tyGroups.push({ head: '1848 · You are a Californio landholder', headColor: IXB, hasNote: true, note: 'They had one year to retain their Mexican citizenship; those who remained without declaring that choice would be considered citizens of the United States.', minW: '220px', opts: [ixOpt('Keep Mexican citizenship', '', false, () => this.setState({ tyC: 'mx', tyN: 0 })), ixOpt('Stay and become a U.S. citizen', '', false, () => this.setState({ tyC: 'us', tyN: 0 }))] });
+    else tyGroups.push({ head: 'Step ' + (tyN + 1) + ' of ' + TY.length, headColor: IXG, hasNote: false, note: '', minW: '200px', opts: [ixOpt('← Go back', '', false, () => this.setState(tyN > 0 ? { tyN: tyN - 1 } : { tyC: '', tyN: 0 })), ...(tyLast ? [] : [ixOpt('Next: ' + TY[tyN + 1][0] + ' →', '', false, () => this.setState({ tyN: tyN + 1, tyMax: Math.max(s.tyMax || 0, tyN + 1) }))])] });
+    const TREATY_IX = ixBase({
+      kicker: 'Interactive · The treaty and the people', title: 'One year to choose', question: 'What did a promise of citizenship protect, and what did it leave exposed?',
+      intro: 'The border has crossed your land. Choose your citizenship. Then step through what the treaty promised and what followed.',
+      hasChoices: true, groups: tyGroups,
+      hasStatus: !!tyC, statusColor: IXG,
+      statusHead: tyC ? TY[tyN][0] + (tyN === 0 ? (tyC === 'us' ? ' · You chose as most did' : ' · Most chose differently') : '') : '',
+      statusText: tyC ? TY[tyN][1] : '',
+      notes: [ixNote('r', 'Articles VIII and IX addressed the roughly 80,000 to 100,000 Mexicans living in the ceded territories.'),
+        ixNote('s', 'The landholder is invented for this activity. The choice and the one-year deadline are the treaty’s.'),
+        ...(tySeenAll ? [ixNote('i', 'Californios and Nuevomexicanos entered the United States with a legal claim to belonging, only to discover that citizenship and acceptance were two different things.')] : [])],
+      ...(tySeenAll ? ixChallenge('ix-ty', 'The treaty promised “all the rights of citizens.” By 1851, what had that promise come to mean for a landholder, and who in the ceded territories is missing from this activity?') : {}),
+      hasReset: !!tyC, reset: () => this.setState({ tyC: '', tyN: 0, tyMax: 0 }), resetLabel: 'Start over'
+    });
+
+    // 4. The price of gold: a miner's ledger.
+    const GP = [['pan', 'A gold pan', 8], ['shovel', 'A shovel', 36], ['egg', 'An egg', 3], ['beef', 'Beef, a pound', 10], ['butter', 'Butter, a pound', 20], ['cheese', 'Cheese, a pound', 25]];
+    const gpE = s.gpE || 0, gpB = s.gpB || {}, gpItems = GP.filter(x => gpB[x[0]]), gpTot = gpItems.reduce((t, x) => t + x[2], 0), gpPaid = !!s.gpPaid && gpTot > 0, gp50 = gpPaid && !!s.gp50;
+    const gpDays = gpE ? Math.round(gpTot / gpE * 10) / 10 : 0;
+    const gpGroups = [];
+    if (!gpE) gpGroups.push({ head: 'A day’s digging · Choose what you turn up', headColor: IXB, hasNote: false, note: '', minW: '140px', opts: [10, 12, 15].map(v => ixOpt('$' + v + ' a day', 'In gold dust', false, () => this.setState({ gpE: v }))) });
+    else if (!gpPaid) {
+      gpGroups.push({ head: 'At the store · Choose what you buy', headColor: IXB, hasNote: false, note: '', minW: '150px', opts: GP.map(x => ixOpt(x[1], '$' + x[2], !!gpB[x[0]], () => this.setState({ gpB: { ...gpB, [x[0]]: !gpB[x[0]] } }))) });
+      if (gpTot > 0) gpGroups.push({ head: 'When your basket is full', headColor: IXG, hasNote: false, note: '', minW: '200px', opts: [ixOpt('Settle the bill →', '', false, () => this.setState({ gpPaid: true }))] });
+    } else gpGroups.push({ head: 'Step through', headColor: IXG, hasNote: false, note: '', minW: '200px', opts: gp50 ? [ixOpt('← Back to the ledger', '', false, () => this.setState({ gp50: false }))] : [ixOpt('← Change my basket', '', false, () => this.setState({ gpPaid: false })), ixOpt('Next: 1850 →', '', false, () => this.setState({ gp50: true }))] });
+    const gpCells = [];
+    if (gpE && gpTot > 0) {
+      gpCells.push(ixHead('Bought'), ixHead('Price'));
+      gpItems.forEach(x => gpCells.push(ixCell(x[1]), ixCell('$' + x[2])));
+      gpCells.push(ixCell('Total', IXG, '600'), ixCell('$' + gpTot, IXG, '600'));
+      if (gpPaid) gpCells.push(ixCell('Days of digging to pay for it, at $' + gpE + ' a day', '#e8957a', '600'), ixCell(String(gpDays), '#e8957a', '600'), ixCell('Days of your digging to match one day at Brannan’s store', '#e8957a', '600'), ixCell('More than ' + Math.floor(2000 / gpE), '#e8957a', '600'));
+    }
+    const GOLD_IX = ixBase({
+      kicker: 'Interactive · The price of gold', title: 'A miner’s ledger', question: 'Who got rich in the gold rush: the men who dug, or the men who sold to them?',
+      intro: 'Choose a day’s earnings, then fill a basket at gold-rush prices and settle the bill.',
+      hasChoices: true, groups: gpGroups,
+      hasStatus: !!gpE, statusColor: gp50 ? '#e8957a' : gpPaid ? IXG : IXB,
+      statusHead: !gpE ? '' : gp50 ? '1850 · A license to dig' : gpPaid ? '$' + gpTot + ' spent · ' + gpDays + (gpDays === 1 ? ' day' : ' days') + ' of digging' : 'You turn up $' + gpE + ' a day · Basket $' + gpTot,
+      statusText: !gpE ? '' : gp50 ? 'In 1850, California’s first legislature turned that exclusion into law with a twenty-dollar monthly license tax on foreign miners, forcing thousands out of the state.' : gpPaid ? 'Brannan himself, with a store stocked ahead of the rush, is reckoned to have taken in more than two thousand dollars a day — while the miners buying from him were turning up ten or fifteen dollars of gold dust in a day’s work.' : gpTot > 0 ? 'Add or remove items, then settle the bill.' : 'Choose what you buy.',
+      hasTable: !!gpE && gpTot > 0, tableHead: 'Ledger · $' + gpE + ' a day in gold dust', tableColor: IXB, tableCols: 'minmax(200px,1fr) minmax(90px,160px)', tableMin: '360px', cells: gpCells,
+      notes: [ixNote('r', 'A gold pan that cost twenty cents before 1849 soon sold for eight dollars; eggs went from a dollar apiece to three; beef ran ten dollars a pound, butter twenty, cheese twenty-five; a shovel cost thirty-six dollars.'),
+        ixNote('s', 'Your daily earnings are an illustrative choice within the chapter’s ten or fifteen dollars a day. The basket, the days of digging, and the comparison with Brannan are this activity’s arithmetic, not a miner’s record.'),
+        ...(gpPaid ? [ixNote('r', 'The surest fortunes went to the business-minded, who sold goods and services to the multitudes of prospectors at enormous markups.')] : []),
+        ...(gp50 ? [ixNote('i', 'In the gold fields, the legislature had turned belonging into a price tag.')] : [])],
+      hasReset: !!gpE, reset: () => this.setState({ gpE: 0, gpB: {}, gpPaid: false, gp50: false }), resetLabel: 'Start over'
+    });
+
     const inserts = {
-      'The Line at 36°30′': { 3: [{ isMissouri: true }] },
+      'The Line at 36°30′': { 3: [MO_IX] },
       'A Manifest Destiny': { 5: [F.progress] },
       'The Mexican Frontier': { 1: [F.catlin] },
-      'Texas': { 5: [F.alamo], 6: [{ isTexas: true }] },
+      'Texas': { 5: [F.alamo] },
       'His Accidency': { 1: [F.harrison] },
-      'American Blood upon the American Soil': { 5: [{ isReason: true }] },
-      'To the Halls of the Montezumas': { 0: [F.drummer], 3: [{ isFronts: true }] },
-      'The Forbidden Fruit': { 5: [F.cession, F.treaty], 6: [{ isTreaty: true }] },
+      'American Blood upon the American Soil': { 5: [WAR_IX] },
+      'To the Halls of the Montezumas': { 0: [F.drummer] },
+      'The Forbidden Fruit': { 5: [F.cession, F.treaty], 6: [TREATY_IX] },
       'The Trails West': { 0: [F.map], 2: [F.trails] },
-      'Gold': { 1: [F.marshall], 2: [{ isPrices: true }], 3: [F.auburn], 4: [F.calpop] }
+      'Gold': { 1: [F.marshall], 2: [GOLD_IX], 3: [F.auburn], 4: [F.calpop] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
@@ -732,12 +841,6 @@ class Component extends DCLogic {
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
     const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
     const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
-    const moData = [["1819", "In 1819, eleven states had abolished slavery or were abolishing it and eleven endorsed human bondage, which left the Senate perfectly balanced."], ["Tallmadge", "Representative James Tallmadge of New York proposed a condition for Missouri’s statehood: no further enslaved people could be brought into the state, and every child born to enslaved parents after admission would be freed at age twenty-five."], ["The votes", "The Tallmadge Amendment passed the House and died in the Senate, but the North’s ultimate goal of limiting slavery’s expansion was now undoubtedly evident."], ["1820", "In 1820, with Congress at an impasse, Speaker Henry Clay shepherded a settlement: Missouri entered as a slave state, Maine as a free one, and slavery was barred from the rest of the Louisiana Purchase north of the line of 36°30′."]];
-    const txData = [["1822", "Austin could settle three hundred families — remembered in Texas as the Old Three Hundred."], ["1829", "Despite the colonization laws, Texas colonists took an active part in the domestic slave trade of the United States, and when Mexico abolished slavery by presidential decree in 1829, the Texans won an exemption."], ["1830", "The Law of April 6, 1830, imposed new tariffs, put convict soldiers to work building infrastructure, and required foreigners entering Texas to carry valid Mexican passports."], ["March 6", "After nearly two weeks of siege, at dawn on March 6, about 1,800 Mexican soldiers stormed the fort from all four sides."], ["April 21", "On April 21, 1836, Houston’s army caught him at San Jacinto and routed his force in minutes."], ["The border", "The Texans claimed the Rio Grande; Mexico insisted on the Nueces River, well to the north and east, which had always been the limit of the province of Texas."]];
-    const wrData = [["The offer", "In the fall of 1845 he sent John Slidell, a Louisiana congressman, to Mexico City with an offer: millions of dollars for California and New Mexico, and a settlement of the Texas boundary at the Rio Grande."], ["The army", "In early 1846 he ordered General Zachary Taylor into the disputed strip between the Nueces and the Rio Grande, a move Mexico could only read as invasion, and listed his grievances: unpaid claims of American citizens against Mexico, and the rejection of Slidell."], ["April 25", "On April 25, 1846, Mexican cavalry ambushed a patrol of American dragoons in the disputed strip, killing and capturing Americans on ground both nations claimed — the Thornton Affair."], ["The spot", "In December 1847, Abraham Lincoln introduced resolutions asking the president to identify “the spot of soil on which the blood of our citizens was shed” and to say whether it had ever truly been American."]];
-    const frData = [["The north", "In the north, Taylor’s army took the fortified city of Monterrey in September 1846."], ["Santa Fe", "In the West, General Stephen Watts Kearny led the Army of the West, the First Dragoons and volunteers, some 1,600 or more strong, from Fort Leavenworth to Santa Fe, which he took without a fight in August 1846."], ["California", "Within weeks the U.S. Navy raised the American flag at Monterey, and by early 1847 California was in American hands."], ["Veracruz", "In March 1847, much as Hernán Cortés had done more than three centuries before, Scott landed at Veracruz and fought his way inland toward the capital."]];
-    const tyData = [["The land", "Signed on February 2, 1848, the Treaty of Guadalupe Hidalgo confirmed the Rio Grande as the Texas border and transferred California and New Mexico — the lands of the future states of California, Nevada, and Utah, most of Arizona, and parts of New Mexico, Colorado, and Wyoming — to the United States in exchange for $15 million and the assumption of American citizens’ claims against Mexico."], ["The people", "Articles VIII and IX addressed the roughly 80,000 to 100,000 Mexicans living in the ceded territories."], ["Article IX", "Article IX promised that they would be incorporated into the Union and admitted, at the proper time, to “all the rights of citizens.”"], ["Article X", "But the Senate had already struck Article X, which would have guaranteed their Spanish and Mexican land grants."], ["1851", "The process placed the burden of proving ownership on the original holders, and the average claim took seventeen years to settle."]];
-    const gpData = [["Prices", "A gold pan that cost twenty cents before 1849 soon sold for eight dollars; eggs went from a dollar apiece to three; beef ran ten dollars a pound, butter twenty, cheese twenty-five; a shovel cost thirty-six dollars."], ["Brannan", "Brannan himself, with a store stocked ahead of the rush, is reckoned to have taken in more than two thousand dollars a day — while the miners buying from him were turning up ten or fifteen dollars of gold dust in a day’s work."], ["1850", "In 1850, California’s first legislature turned that exclusion into law with a twenty-dollar monthly license tax on foreign miners, forcing thousands out of the state."]];
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
@@ -782,12 +885,6 @@ class Component extends DCLogic {
       minutes: d ? Math.round(d.words / 230) : '—', sectionCount: sections.length || '—',
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
-      moTabs: tlTabs(moData, 'mo'), moSel: sel(moData, 'mo'),
-      txTabs: tlTabs(txData, 'tx'), txSel: sel(txData, 'tx'),
-      wrTabs: tlTabs(wrData, 'wr'), wrSel: sel(wrData, 'wr'),
-      frTabs: tlTabs(frData, 'fr'), frSel: sel(frData, 'fr'),
-      tyTabs: tlTabs(tyData, 'ty'), tySel: sel(tyData, 'ty'),
-      gpTabs: tlTabs(gpData, 'gp'), gpSel: sel(gpData, 'gp'),
       hasNotes: !!(d && d.notes && d.notes.length),
       notesList: ((d && d.notes) || []).map(x => ({ n: String(x.n), id: 'note-' + x.n, text: x.text, aria: 'Back to note ' + x.n + ' in the chapter', back: () => { const e = document.getElementById('fnref-' + x.n); if (e) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); } })),
       fnShow: s.fn > 0, fnN: String(s.fn || ''), fnAria: 'Note ' + (s.fn || ''), fnText: (((d && d.notes) || []).find(x => x.n === s.fn) || { text: '' }).text,
