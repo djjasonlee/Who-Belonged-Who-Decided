@@ -88,7 +88,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">7</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">5</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">8</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
@@ -214,99 +214,96 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </figure>
           </sc-if>
 
-          <sc-if value="{{ b.isCotton }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · White gold</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ wgTabs }}" as="wgt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ wgt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ wgt.border }};background:{{ wgt.bg }};color:{{ wgt.color }}">{{ wgt.label }}</button>
-                </sc-for>
+          <sc-if value="{{ b.isIx }}" hint-placeholder-val="{{ false }}">
+            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ wgSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ wgSel.text }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">The gin did not revive a declining institution so much as resurrect it, and send it west — across Alabama and Mississippi, to the river and beyond.</div>
-            </div>
-          </sc-if>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
-          <sc-if value="{{ b.isPassage }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Second Middle Passage</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ mpTabs }}" as="mpt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ mpt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ mpt.border }};background:{{ mpt.bg }};color:{{ mpt.color }}">{{ mpt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ mpSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ mpSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">The nearly four million people enslaved in the South by 1860 were not imported; they were born.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ b.groups }}" as="g" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ g.headColor }}">{{ g.head }}</div>
+                      <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                        <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
+                            <sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ o.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isPyramid }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The pyramid</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ pyTabs }}" as="pyt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ pyt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ pyt.border }};background:{{ pyt.bg }};color:{{ pyt.color }}">{{ pyt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ pySel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ pySel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">Far fewer Southerners than the word “South” implies.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
+                  <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;max-width:680px">{{ b.statusText }}</div>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isRegisters }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Three registers</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ rgTabs }}" as="rgt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ rgt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ rgt.border }};background:{{ rgt.bg }};color:{{ rgt.color }}">{{ rgt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ rgSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ rgSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">The defense ran in three registers, each reaching for a higher authority than the last.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
+                    <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
+                      <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isLiteracy }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The contraband curriculum</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ ltTabs }}" as="ltt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ ltt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ ltt.border }};background:{{ ltt.bg }};color:{{ ltt.color }}">{{ ltt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ ltSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ ltSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">The wording varied, but the underlying fear was consistent: knowledge could make slavery harder to maintain.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasTimeline }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px solid #2c2f36;padding-top:14px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">{{ b.tlHead }}</div>
+                  <sc-for list="{{ b.tl }}" as="t" hint-placeholder-count="5">
+                    <div style="display:grid;grid-template-columns:minmax(96px,120px) 1fr;gap:4px 16px;align-items:baseline">
+                      <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#c8c4bc;font-variant-numeric:tabular-nums">{{ t.date }}</div>
+                      <div style="border-left:3px solid {{ t.color }};padding-left:12px;display:flex;flex-direction:column;gap:2px">
+                        <span style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:{{ t.color }}">{{ t.track }}</span>
+                        <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.5;color:#dcd8d1">{{ t.text }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isRevolts }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Revolts, 1800–1831</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ rvTabs }}" as="rvt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ rvt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ rvt.border }};background:{{ rvt.bg }};color:{{ rvt.color }}">{{ rvt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ rvSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ rvSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">Violent uprisings like the Stono Rebellion, Nat Turner’s Rebellion and those attempted by Gabriel and Denmark Vesey, were extremely rare.</div>
+              <sc-for list="{{ b.notes }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ n.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:{{ n.color }}">{{ n.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ n.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
+
+              <sc-if value="{{ b.hasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ b.challenge }}</div>
+                  <textarea aria-label="{{ b.challenge }}" value="{{ b.chVal }}" onChange="{{ b.chChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">Your answer is saved in this browser only.</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasReset }}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="gl" onClick="{{ b.reset }}" style="align-self:flex-start;font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ b.resetLabel }}</button>
+              </sc-if>
             </div>
           </sc-if>
 
@@ -453,7 +450,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, wg: 0, mp: 0, py: 0, rg: 0, lt: 0, rv: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
+  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch16-notes') || '{}') }); } catch (e) {}
@@ -679,15 +676,156 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+    // ---- Interactives (Volume II style). Gold = historical record, blue = simulation, rust = interpretation. ----
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
+    const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
+    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasReset: false, reset: () => {}, resetLabel: 'Start over', ...o });
+    const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
+    const ixHead = t => ({ text: t, color: '#a3a7ae', weight: '600', bg: 'transparent' });
+    const ixCell = (t, c, w) => ({ text: t, color: c || '#dcd8d1', weight: w || '400', bg: 'transparent' });
+
+    // 1. White gold.
+    const WG = [
+      ['1859', 'Cotton exports, a modest 150,000 bales in 1815, topped three million by 1859; by 1832, 88 of the 106 American corporations worth more than one hundred thousand dollars made textiles; and the Census Bureau itself would single out cotton manufacturing as the most striking feature of fifty years of American industry.'],
+      ['1793', 'In 1793 a Northern inventor, Eli Whitney, supplied the missing piece: the cotton gin, which stripped the sticky seeds from raw cotton and broke the bottleneck that had kept the crop marginal.'],
+      ['The mills', 'The water-powered factories of England and New England ran on Southern cotton; Northern insurers underwrote the crop, Northern financiers moved it, Northern ships carried it.'],
+      ['The circle', 'The circle then closed on itself: the North bought the South’s cotton, spun and wove it, and sold the finished goods back to a region that manufactured comparatively little of what it consumed.'],
+      ['The soil', 'Cotton planted on the same fields season after season stripped the soil of its nutrients, and with cheap land on the frontier, the planter’s easiest answer was not to restore a worn-out field but to leave it for a new one.']
+    ];
+    const WGO = [['a', 'About 300,000 bales'], ['b', 'About 750,000 bales'], ['c', 'About 1.5 million bales'], ['d', 'More than 3 million bales']];
+    const wgG = s.wgG || '', wgN = s.wgN || 0, wgLast = wgN >= WG.length - 1, wgSeenAll = !!wgG && Math.max(s.wgMax || 0, wgN) >= WG.length - 1;
+    const wgGroups = [];
+    if (!wgG) wgGroups.push({ head: '1815 to 1859 · Make your guess', headColor: IXB, hasNote: true, note: 'In 1815, cotton exports were a modest 150,000 bales. Where did they stand by 1859?', minW: '200px', opts: WGO.map(o => ixOpt(o[1], '', false, () => this.setState({ wgG: o[0], wgN: 0 }))) });
+    else wgGroups.push({ head: wgN === 0 ? 'Now see what drove it' : 'Step ' + wgN + ' of 4', headColor: IXG, hasNote: false, note: '', minW: '200px', opts: [ixOpt('← Go back', '', false, () => this.setState(wgN > 0 ? { wgN: wgN - 1 } : { wgG: '', wgN: 0 })), ...(wgLast ? [] : [ixOpt('Next: ' + WG[wgN + 1][0] + ' →', '', false, () => this.setState({ wgN: wgN + 1, wgMax: Math.max(s.wgMax || 0, wgN + 1) }))])] });
+    const wgCells = [];
+    if (wgG) { wgCells.push(ixHead('Year'), ixHead('Cotton exports')); wgCells.push(ixCell('1815', IXG, '600'), ixCell('150,000 bales'), ixCell('1859', IXG, '600'), ixCell('More than three million bales'), ixCell('Your guess', IXB, '600'), ixCell(WGO.find(o => o[0] === wgG)[1], IXB)); }
+    const WG_IX = ixBase({
+      kicker: 'Interactive · White gold', title: 'Guess the growth', question: 'How did one crop make partners of the free-labor North and the slave-labor South?',
+      intro: 'Guess how far cotton exports climbed between 1815 and 1859. Then step through what drove the growth.',
+      hasChoices: true, groups: wgGroups,
+      hasStatus: !!wgG, statusColor: IXG,
+      statusHead: !wgG ? '' : wgN === 0 ? 'More than three million bales' + (wgG === 'd' ? ' · You had it' : ' · Higher than your guess') : WG[wgN][0],
+      statusText: wgG ? WG[wgN][1] : '',
+      hasTable: !!wgG && wgN === 0, tableHead: 'Cotton exports', tableColor: IXG, tableCols: 'minmax(90px,150px) minmax(170px,1fr)', tableMin: '280px', cells: wgCells,
+      notes: [ixNote('r', 'The cost of production collapsed, the demand exploded, and the South had its next cash crop — “white gold,” nearly as valuable as sugar and far more profitable than tobacco.'),
+        ixNote('s', 'The four choices are a device for this activity. Only the last is the chapter’s figure.'),
+        ...(wgSeenAll ? [ixNote('i', 'The gin did not revive a declining institution so much as resurrect it, and send it west — across Alabama and Mississippi, to the river and beyond.')] : [])],
+      hasReset: !!wgG, reset: () => this.setState({ wgG: '', wgN: 0, wgMax: 0 }), resetLabel: 'Start over'
+    });
+
+    // 2. The pyramid.
+    const PYA = [['a', 'About one in four'], ['b', 'About half'], ['c', 'About three in four'], ['d', 'Nearly all']];
+    const PYB = [['a', 'About 12 percent'], ['b', 'About 30 percent'], ['c', 'About 50 percent'], ['d', 'About 75 percent']];
+    const PY = [
+      ['The 1860 census', 'Roughly three of every four Southern white families owned no slaves at all; of the minority who did, most held a handful and labored beside them, dreaming of the planter class above.'],
+      ['The pitch', 'In December 1860, two weeks before South Carolina seceded, J. D. B. De Bow — who as superintendent of the United States Census had ordered the count of the South’s slaveholders, and cited it in the same pamphlet — told the non-slaveholders in an open letter addressed to them that “the interest of the poorest non-slaveholder among us, is to make common cause with, and die in the last trenches in defence of, the slave property of his more favored neighbor.”'],
+      ['The bottom', 'Walk down the ladder — from the planter with hundreds, to the farmer with twenty, to the farmer with one, to the three families in four with none — and at the bottom stands a white farmer whose one distinction in the whole structure was that he had not been born Black.'],
+      ['The capstone', 'The pyramid had a capstone in Washington. Twelve of the first sixteen presidential elections were won by men who owned slaves while serving as president; even the Hero of Democracy, champion of the common man, submitted to his own convictions of white male superiority and extended none of the new democracy’s freedoms to people of color, while his vice president pressed him to treat any federal gesture against slavery as an attack on liberty itself — the liberty of whites to own slaves.']
+    ];
+    const pyA = s.pyA || '', pyB = s.pyB || '', pyR = !!s.pyR && !!pyA && !!pyB, pyN = s.pyN || 0, pyLast = pyN >= PY.length - 1, pySeenAll = pyR && Math.max(s.pyMax || 0, pyN) >= PY.length - 1;
+    const pyGroups = [];
+    if (!pyR) {
+      pyGroups.push({ head: 'Estimate 1 · Southern white families that owned slaves', headColor: IXB, hasNote: false, note: '', minW: '160px', opts: PYA.map(o => ixOpt(o[1], '', pyA === o[0], () => this.setState({ pyA: o[0] }))) });
+      pyGroups.push({ head: 'Estimate 2 · Slaveholders who held twenty or more', headColor: IXB, hasNote: false, note: '', minW: '160px', opts: PYB.map(o => ixOpt(o[1], '', pyB === o[0], () => this.setState({ pyB: o[0] }))) });
+      if (pyA && pyB) pyGroups.push({ head: 'When both estimates are in', headColor: IXG, hasNote: false, note: '', minW: '200px', opts: [ixOpt('See the 1860 census →', '', false, () => this.setState({ pyR: true, pyN: 0 }))] });
+    } else pyGroups.push({ head: pyN === 0 ? 'Now walk the pyramid' : 'Step ' + pyN + ' of 3', headColor: IXG, hasNote: false, note: '', minW: '200px', opts: [ixOpt(pyN > 0 ? '← Go back' : '← Change my estimates', '', false, () => this.setState(pyN > 0 ? { pyN: pyN - 1 } : { pyR: false, pyN: 0 })), ...(pyLast ? [] : [ixOpt('Next: ' + PY[pyN + 1][0] + ' →', '', false, () => this.setState({ pyN: pyN + 1, pyMax: Math.max(s.pyMax || 0, pyN + 1) }))])] });
+    const pyCells = [];
+    if (pyR) { pyCells.push(ixHead('1860'), ixHead('Your estimate'), ixHead('The census')); pyCells.push(ixCell('Southern white families that owned slaves', '#dcd8d1', '600'), ixCell(PYA.find(o => o[0] === pyA)[1], IXB), ixCell('About one in four', IXG, '600'), ixCell('Slaveholders who held twenty or more', '#dcd8d1', '600'), ixCell(PYB.find(o => o[0] === pyB)[1], IXB), ixCell('About 12 percent', IXG, '600')); }
+    const pyHits = (pyA === 'a' ? 1 : 0) + (pyB === 'a' ? 1 : 0);
+    const PY_IX = ixBase({
+      kicker: 'Interactive · The pyramid', title: 'Estimate the pyramid', question: 'Who owned the four million, and who was asked to defend the owning?',
+      intro: 'Make two estimates from the 1860 census. Then see the count and walk down the pyramid.',
+      hasChoices: true, groups: pyGroups,
+      hasStatus: pyR, statusColor: IXG,
+      statusHead: !pyR ? '' : pyN === 0 ? 'About one in four · About 12 percent' + (pyHits === 2 ? ' · You had both' : pyHits === 1 ? ' · You had one' : '') : PY[pyN][0],
+      statusText: pyR ? PY[pyN][1] : '',
+      hasTable: pyR && pyN === 0, tableHead: 'Your estimates and the census', tableColor: IXG, tableCols: 'minmax(104px,1.4fr) minmax(80px,1fr) minmax(80px,1fr)', tableMin: '280px', cells: pyCells,
+      notes: [ixNote('s', 'The choices are a device for this activity. The census figures are the chapter’s.'),
+        ...(pyR ? [ixNote('r', 'Of the roughly 385,000 slaveholders, nearly half held fewer than five people and 88 percent held fewer than twenty; only about 12 percent held the twenty or more that made a planter.')] : []),
+        ...(pySeenAll ? [ixNote('i', 'The man who counted the slaveholders wrote the pamphlet telling everyone else to die for them.')] : [])],
+      ...(pySeenAll ? ixChallenge('ix-py', 'Compare your two estimates with the census. If so few families owned slaves, and so few owners were planters, why did the yeoman defend the system? Use the three steps.') : {}),
+      hasReset: !!(pyA || pyB), reset: () => this.setState({ pyA: '', pyB: '', pyR: false, pyN: 0, pyMax: 0 }), resetLabel: 'Start over'
+    });
+
+    // 3. Three registers.
+    const RGN = { S: 'Social', R: 'Religious', P: 'Pseudoscientific' };
+    const RG = [
+      ['Southern authors and academics claimed that slavery gave structure and purpose to a people, who without the benevolent guidance of their masters, would surely devolve into a primitive and barbaric state, much like their African ancestors.', 'S'],
+      ['Using the Bible, the Southern elite endorsed a Scriptural argument for Black inferiority, citing God’s curse, the mark of Cain, for slaying his brother Abel.', 'R'],
+      ['A precursor to the theory and “science” of eugenics, pro-slavery intellectuals declared the African race to be mentally inferior and destined to be controlled.', 'P'],
+      ['Africans, argued men like George Fitzhugh across his books of the 1850s, were perpetual children: “the Negro is but a grown up child, and must be governed as a child, not as a lunatic or criminal.”', 'S']
+    ];
+    const rgS = s.rgS || {}, rgAll = RG.every((x, i) => !!rgS[i]), rgChk = !!s.rgChk && rgAll, rgAud = rgChk ? (s.rgAud || '') : '';
+    const rgHits = RG.filter((x, i) => rgS[i] === x[1]).length;
+    const rgGroups = [];
+    if (!rgChk) {
+      RG.forEach((x, i) => rgGroups.push({ head: 'Passage ' + (i + 1) + ' of ' + RG.length, headColor: IXB, hasNote: true, note: x[0], minW: '150px', opts: ['S', 'R', 'P'].map(k => ixOpt(RGN[k], '', rgS[i] === k, () => this.setState({ rgS: { ...rgS, [i]: k } }))) }));
+      if (rgAll) rgGroups.push({ head: 'When every passage is sorted', headColor: IXG, hasNote: false, note: '', minW: '200px', opts: [ixOpt('Check my sorting →', '', false, () => this.setState({ rgChk: true }))] });
+    } else if (!rgAud) {
+      rgGroups.push({ head: 'One more question · Who was the defense written for?', headColor: IXB, hasNote: false, note: '', minW: '220px', opts: [ixOpt('The North', '', false, () => this.setState({ rgAud: 'north' })), ixOpt('The white Southerners who owned no one', '', false, () => this.setState({ rgAud: 'south' }))] });
+      rgGroups.push({ head: 'Or', headColor: IXG, hasNote: false, note: '', minW: '200px', opts: [ixOpt('← Change my sorting', '', false, () => this.setState({ rgChk: false }))] });
+    } else rgGroups.push({ head: 'The audience', headColor: IXG, hasNote: false, note: '', minW: '200px', opts: [ixOpt('← Go back', '', false, () => this.setState({ rgAud: '' }))] });
+    const rgCells = [];
+    if (rgChk) { rgCells.push(ixHead('Passage'), ixHead('Your register'), ixHead('By the chapter’s definitions')); RG.forEach((x, i) => rgCells.push(ixCell('Passage ' + (i + 1), '#dcd8d1', '600'), ixCell(RGN[rgS[i]], rgS[i] === x[1] ? IXG : '#e8957a'), ixCell(RGN[x[1]], IXG, '600'))); }
+    const RG_IX = ixBase({
+      kicker: 'Interactive · Three registers', title: 'Sort the defense', question: 'What authority did each argument reach for, and who was meant to hear it?',
+      intro: 'Each passage below is the chapter’s own account of the proslavery defense. Sort each one into a register, then check your sorting.',
+      hasChoices: true, groups: rgGroups,
+      hasStatus: rgChk, statusColor: IXG,
+      statusHead: !rgChk ? '' : rgAud ? 'The audience' + (rgAud === 'south' ? ' · You had it' : ' · Not the North') : 'You matched ' + rgHits + ' of ' + RG.length,
+      statusText: !rgChk ? '' : rgAud ? 'The audience is the point. The argument was not written for the North. It was written for the majority of the white South, who owned no one.' : 'The defense ran in three registers, each reaching for a higher authority than the last.',
+      hasTable: rgChk, tableHead: 'Your sorting', tableColor: IXG, tableCols: 'minmax(70px,.8fr) minmax(86px,1fr) minmax(104px,1.2fr)', tableMin: '280px', cells: rgCells,
+      hasTimeline: rgChk, tlHead: 'The three registers, in the chapter’s words', tl: [
+        { date: 'Social', track: 'Historical record', color: IXG, text: 'The social register was paternal: the master as guardian of a people cast as children, charged to civilize and Christianize them.' },
+        { date: 'Religious', track: 'Historical record', color: IXG, text: 'The religious register was Scripture, which excused the master if it was read the right way — and the South’s favorite proof text had to be misread twice to serve.' },
+        { date: 'Pseudoscientific', track: 'Historical record', color: IXG, text: 'The pseudoscientific register, which held that the races descended from separate Adams, measured skulls — the Philadelphia physician Samuel George Morton ranked the races by cranial capacity in Crania Americana (1839), and Southern writers such as Josiah Nott put the measurements to proslavery use.' }],
+      notes: [ixNote('s', 'The sorting key applies the chapter’s three definitions to its own sentences. The chapter does not label each sentence, so a passage can be argued into a second register.'),
+        ...(rgAud ? [ixNote('i', 'The South, in short, did not merely practice its institution. It published.')] : [])],
+      ...(rgAud ? ixChallenge('ix-rg', 'The argument was written for white Southerners who owned no one. Choose one of the four passages and explain what it offered that audience.') : {}),
+      hasReset: Object.keys(rgS).length > 0, reset: () => this.setState({ rgS: {}, rgChk: false, rgAud: '' }), resetLabel: 'Start over'
+    });
+
+    // 4. The contraband curriculum.
+    const LT = [
+      ['1740 · South Carolina', 'South Carolina’s 1740 slave code prohibited teaching enslaved people to write.', '1740'],
+      ['1800 · South Carolina', 'In 1800, the state broadened its restrictions to include gatherings for “mental instruction.”', '1800'],
+      ['1819 · Virginia', 'Virginia enacted restrictions in 1819 and strengthened them in April 1831.', '1819'],
+      ['1830–31 · North Carolina', 'North Carolina prohibited teaching enslaved people to read or write in 1830–31.', '1830–31']
+    ];
+    const LTO = [['a', 'About 5 percent'], ['b', 'About 20 percent'], ['c', 'About 50 percent'], ['d', 'About 70 percent']];
+    const ltN = s.ltN || 0, ltG = s.ltG || '', ltLast = ltN >= LT.length - 1, ltSeen = Math.max(s.ltMax || 0, ltN) >= LT.length - 1;
+    const ltGroups = [];
+    if (!ltG) {
+      ltGroups.push({ head: 'Law ' + (ltN + 1) + ' of ' + LT.length, headColor: IXG, hasNote: false, note: '', minW: '200px', opts: [...(ltN > 0 ? [ixOpt('← Go back', '', false, () => this.setState({ ltN: ltN - 1 }))] : []), ...(ltLast ? [] : [ixOpt('Next: ' + LT[ltN + 1][2] + ' →', '', false, () => this.setState({ ltN: ltN + 1, ltMax: Math.max(s.ltMax || 0, ltN + 1) }))])] });
+      if (ltSeen && ltLast) ltGroups.push({ head: 'Now predict · 1870', headColor: IXB, hasNote: true, note: 'After generations of these laws, what share of African Americans could read in 1870?', minW: '160px', opts: LTO.map(o => ixOpt(o[1], '', false, () => this.setState({ ltG: o[0] }))) });
+    } else ltGroups.push({ head: 'The count', headColor: IXG, hasNote: false, note: '', minW: '200px', opts: [ixOpt('← Back to the laws', '', false, () => this.setState({ ltG: '' }))] });
+    const ltCells = [];
+    if (ltG) { ltCells.push(ixHead('Year'), ixHead('African Americans who could read')); ltCells.push(ixCell('1870', IXG, '600'), ixCell('Roughly 20 percent'), ixCell('1910', IXG, '600'), ixCell('Approximately 70 percent'), ixCell('Your prediction for 1870', IXB, '600'), ixCell(LTO.find(o => o[0] === ltG)[1], IXB)); }
+    const LT_IX = ixBase({
+      kicker: 'Interactive · The contraband curriculum', title: 'Predict who could read', question: 'Why would a law forbid a person to learn to read?',
+      intro: 'Step through four laws. Then predict how many African Americans could read in 1870.',
+      hasChoices: true, groups: ltGroups,
+      hasStatus: true, statusColor: IXG,
+      statusHead: ltG ? 'About 20 percent in 1870' + (ltG === 'b' ? ' · You had it' : ltG === 'a' ? ' · Higher than your prediction' : ' · Lower than your prediction') : LT[ltN][0],
+      statusText: ltG ? 'In 1870, roughly 20 percent of African Americans could read; by 1910, that figure had climbed to approximately 70 percent.' : LT[ltN][1],
+      hasTable: !!ltG, tableHead: 'The results were measurable', tableColor: IXG, tableCols: 'minmax(120px,1fr) minmax(150px,1.2fr)', tableMin: '280px', cells: ltCells,
+      notes: [ixNote('r', 'Other states, including Georgia, Louisiana, and Alabama, adopted similar measures.'),
+        ixNote('s', 'The four choices are a device for this activity. Only one is the chapter’s figure.'),
+        ...(ltG ? [ixNote('r', 'The transformation took place within a generation and a half, despite poverty, segregation, and organized resistance to Black education.'),
+          ixNote('i', 'Education was not simply something African Americans received after emancipation. It was something they demanded, built, financed, and defended.')] : [])],
+      hasReset: ltN > 0 || !!ltG, reset: () => this.setState({ ltN: 0, ltG: '', ltMax: 0 }), resetLabel: 'Start over'
+    });
+
     const inserts = {
-      'White Gold': { pre: [F.gin], 0: [{ isCotton: true }] },
-      'The Second Middle Passage': { pre: [F.passage], 0: [{ isPassage: true }] },
-      'The Pyramid': { pre: [F.owned], 0: [{ isPyramid: true }] },
-      'Slavery Justified': { 2: [{ isRegisters: true }] },
-      'The Contraband Curriculum': { 0: [{ isLiteracy: true }], 1: [F.narrative] },
+      'White Gold': { pre: [F.gin], 0: [WG_IX] },
+      'The Second Middle Passage': { pre: [F.passage] },
+      'The Pyramid': { pre: [F.owned], 0: [PY_IX] },
+      'Slavery Justified': { 2: [RG_IX] },
+      'The Contraband Curriculum': { 0: [LT_IX], 1: [F.narrative] },
       'Free Black Communities': { 1: [F.northup] },
       'Institutions of the Free': { pre: [F.bethel] },
-      'Slave Revolts': { 2: [F.turner, { isRevolts: true }] },
+      'Slave Revolts': { 2: [F.turner] },
       'Slave Resistance': { 0: [F.still] }
     };
     const sections = d ? d.sections.map((sec, i) => {
@@ -720,12 +858,6 @@ class Component extends DCLogic {
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
     const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
     const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
-    const wgData = [["1793", "In 1793 a Northern inventor, Eli Whitney, supplied the missing piece: the cotton gin, which stripped the sticky seeds from raw cotton and broke the bottleneck that had kept the crop marginal."], ["The mills", "The water-powered factories of England and New England ran on Southern cotton; Northern insurers underwrote the crop, Northern financiers moved it, Northern ships carried it."], ["The circle", "The circle then closed on itself: the North bought the South’s cotton, spun and wove it, and sold the finished goods back to a region that manufactured comparatively little of what it consumed."], ["The soil", "Cotton planted on the same fields season after season stripped the soil of its nutrients, and with cheap land on the frontier, the planter’s easiest answer was not to restore a worn-out field but to leave it for a new one."]];
-    const mpData = [["1808", "When the Atlantic door closed in 1808, the same arithmetic applied to human beings, and a whole new door opened."], ["Upper South", "In the Upper South — Virginia and Maryland, where tobacco had faded — enslaved populations exceeded the dying crop’s needs, and planters found that their most profitable export walked on two feet."], ["By 1860", "By 1860, something approaching a million men, women, and children had been moved from the Upper South into the cotton states — much of it through markets of unprecedented American scale, the rest carried along by relocating owners."], ["The courts", "The historian Thomas D. Russell, working through South Carolina’s records, found that courts handled half of all slave sales there, and that the risk of breaking up a family may have run nearly three times higher at a court sale than at a commercial one."], ["Families", "The numbers are the setting, but one number inside them carries into Part III: the interstate trade alone ended one Upper South marriage in five, and about one in three once an owner’s other interventions are counted."]];
-    const pyData = [["Three in four", "Roughly three of every four Southern white families owned no slaves at all; of the minority who did, most held a handful and labored beside them, dreaming of the planter class above."], ["The pitch", "In December 1860, two weeks before South Carolina seceded, J. D. B. De Bow — who as superintendent of the United States Census had ordered the count of the South’s slaveholders, and cited it in the same pamphlet — told the non-slaveholders in an open letter addressed to them that “the interest of the poorest non-slaveholder among us, is to make common cause with, and die in the last trenches in defence of, the slave property of his more favored neighbor.”"], ["The bottom", "Walk down the ladder — from the planter with hundreds, to the farmer with twenty, to the farmer with one, to the three families in four with none — and at the bottom stands a white farmer whose one distinction in the whole structure was that he had not been born Black."], ["The capstone", "The pyramid had a capstone in Washington."]];
-    const rgData = [["Social", "The social register was paternal: the master as guardian of a people cast as children, charged to civilize and Christianize them."], ["Religious", "The religious register was Scripture, which excused the master if it was read the right way — and the South’s favorite proof text had to be misread twice to serve."], ["Pseudoscientific", "The pseudoscientific register, which held that the races descended from separate Adams, measured skulls — the Philadelphia physician Samuel George Morton ranked the races by cranial capacity in Crania Americana (1839), and Southern writers such as Josiah Nott put the measurements to proslavery use."], ["The audience", "It was written for the majority of the white South, who owned no one."]];
-    const ltData = [["1740", "South Carolina’s 1740 slave code prohibited teaching enslaved people to write."], ["1800", "In 1800, the state broadened its restrictions to include gatherings for “mental instruction.”"], ["1819", "Virginia enacted restrictions in 1819 and strengthened them in April 1831."], ["1830–31", "North Carolina prohibited teaching enslaved people to read or write in 1830–31."], ["1870", "In 1870, roughly 20 percent of African Americans could read; by 1910, that figure had climbed to approximately 70 percent."]];
-    const rvData = [["1800", "He was found guilty and hanged on October 10, 1800, one of twenty-six men executed for the plot."], ["1822", "South Carolina authorities moved swiftly once the plot was uncovered and Vesey and thirty-four others were hanged after a dubious trial."], ["1831", "The violence lasted over two days and took the lives of some fifty-five Whites."], ["After", "However, Virginia quickly reversed course, opting instead to implement harsher Slave Codes that increase punishments, organized night patrols, and established new militias."]];
 
     const qmap = (arr, p) => (arr || []).map((text, i) => { const tm = /^\[([^\]]+)\]\s*/.exec(text); const sg = segsOf(text).map(x => Object.assign({}, x)); if (tm && sg.length) sg[0].t = sg[0].t.slice(tm[0].length); sg.forEach(x => { x.t = x.t.replace(/ ?¶ ?/g, '\n\n'); }); return { n: i + 1, text, title: tm ? tm[1] : '', hasTitle: !!tm, segs: sg, val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }; });
     const hd = d ? d.head : [];
@@ -770,12 +902,6 @@ class Component extends DCLogic {
       minutes: d ? Math.round(d.words / 230) : '—', sectionCount: sections.length || '—',
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
-      wgTabs: tlTabs(wgData, 'wg'), wgSel: sel(wgData, 'wg'),
-      mpTabs: tlTabs(mpData, 'mp'), mpSel: sel(mpData, 'mp'),
-      pyTabs: tlTabs(pyData, 'py'), pySel: sel(pyData, 'py'),
-      rgTabs: tlTabs(rgData, 'rg'), rgSel: sel(rgData, 'rg'),
-      ltTabs: tlTabs(ltData, 'lt'), ltSel: sel(ltData, 'lt'),
-      rvTabs: tlTabs(rvData, 'rv'), rvSel: sel(rvData, 'rv'),
       hasNotes: !!(d && d.notes && d.notes.length),
       notesList: ((d && d.notes) || []).map(x => ({ n: String(x.n), id: 'note-' + x.n, text: x.text, aria: 'Back to note ' + x.n + ' in the chapter', back: () => { const e = document.getElementById('fnref-' + x.n); if (e) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); } })),
       fnShow: s.fn > 0, fnN: String(s.fn || ''), fnAria: 'Note ' + (s.fn || ''), fnText: (((d && d.notes) || []).find(x => x.n === s.fn) || { text: '' }).text,
