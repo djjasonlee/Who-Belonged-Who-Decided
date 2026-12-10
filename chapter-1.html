@@ -126,7 +126,9 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
           <h2 style="margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(32px,4vw,46px);line-height:1.05">Watch the chapter</h2>
           <div style="font-family:'Inter',sans-serif;font-size:13px;color:#a3a7ae">A four-minute introduction to Chapter 1 · 4:16</div>
         </div>
-        <div data-yt="Es5VDwaRrbY" role="button" tabindex="0" aria-label="Play the Chapter 1 video, Empty Land? What the Europeans Actually Found" style="position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;border:1px solid rgba(239,207,152,.5);cursor:pointer;background:#0e1722 url(ch1-video.jpg) center/cover no-repeat">
+        <div data-yt="Es5VDwaRrbY" role="button" tabindex="0" aria-label="Play the Chapter 1 video, Empty Land? What the Europeans Actually Found" style="position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;border:1px solid rgba(239,207,152,.5);cursor:pointer;background:#0e1722">
+          <div aria-hidden="true" style="position:absolute;inset:0;background:url(ch1-video.jpg) center/cover no-repeat;filter:grayscale(.55) sepia(.45) saturate(1.3) hue-rotate(-12deg) brightness(.82) contrast(1.08)"></div>
+          <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,22,.08),rgba(13,16,22,.55))"></div>
           <span data-yt-play="1" aria-hidden="true" style="position:absolute;left:clamp(12px,3%,28px);top:clamp(12px,5%,28px);width:clamp(52px,9%,76px);aspect-ratio:1;border-radius:50%;background:#efcf98;color:#16171a;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,2.6vw,28px);padding-left:5px;box-sizing:border-box;box-shadow:0 8px 28px rgba(0,0,0,.5)">▶</span>
         </div>
         <div style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae;line-height:1.5">Plays here from YouTube. Scenes marked “AI-generated” are recreations, not historical records.</div>
@@ -176,7 +178,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">
             <a class="gl" href="#the-first-americans" style="font-family:'Inter',sans-serif;font-size:13px;color:#16171a;background:#efcf98;padding:11px 20px;border-radius:999px">Read what came before →</a>
           </div>
-          <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.5">AI-generated portrait. No portrait of Columbus painted from life is known to survive.</div>
+          <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">AI-generated portrait. No portrait of Columbus painted from life is known to survive.</div>
         </div>
         <figure style="flex:0 1 440px;min-width:0;margin:0;padding:8px;border:1px solid rgba(239,207,152,.45);border-radius:6px;background:#0f141f">
           <div role="img" aria-label="Portrait of Christopher Columbus" style="width:100%;aspect-ratio:4/5;background:#0f141f"><div aria-hidden="true" class="fig" style="width:100%;height:100%;background:url('columbus.jpg') center/cover no-repeat"></div></div>
@@ -204,7 +206,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                   </div>
                 </sc-for>
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">Your answers are saved in this browser only.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Your answers are saved in this browser only.</div>
             </div>
           </sc-if>
 
@@ -218,7 +220,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 <div aria-hidden="true" class="fig" style="width:100%;height:100%;background:url('{{ b.src }}') center/{{ b.fit }} no-repeat"></div>
               </div>
               <figcaption style="font-family:'Inter',sans-serif;font-size:14px;letter-spacing:.04em;color:#a3a7ae;line-height:1.6">{{ b.caption }}</figcaption>
-              <sc-if value="{{ b.hasCredit }}" hint-placeholder-val="{{ false }}"><div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.5">{{ b.credit }}</div></sc-if>
+              <sc-if value="{{ b.hasCredit }}" hint-placeholder-val="{{ false }}"><div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">{{ b.credit }}</div></sc-if>
             </figure>
           </sc-if>
 
@@ -226,14 +228,14 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:28px">
               <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline">
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The evidence, in years ago</div>
-                <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d">Select a site</div>
+                <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199">Select a site</div>
               </div>
               <div style="position:relative;height:120px;margin:0 8px">
                 <div style="position:absolute;left:0;right:0;top:70px;height:1px;background:#4a4e57"></div>
                 <sc-for list="{{ tlTicks }}" as="k" hint-placeholder-count="0">
                   <div style="position:absolute;left:{{ k.left }};top:66px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px">
                     <div style="width:1px;height:9px;background:#4a4e57"></div>
-                    <div style="font-family:'Inter',sans-serif;font-size:10px;color:#80858d;white-space:nowrap">{{ k.label }}</div>
+                    <div style="font-family:'Inter',sans-serif;font-size:10px;color:#8c9199;white-space:nowrap">{{ k.label }}</div>
                   </div>
                 </sc-for>
                 <sc-for list="{{ tlMarkers }}" as="m" hint-placeholder-count="0">
@@ -308,7 +310,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                   </div>
                 </div>
               </sc-for>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">Shaded end of each bar shows the range. Civil War survival is the complement of the 46–56% mortality given in the text.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Shaded end of each bar shows the range. Civil War survival is the complement of the 46–56% mortality given in the text.</div>
             </div>
           </sc-if>
 
@@ -338,7 +340,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
                 <input type="range" min="0" max="20" step="1" value="{{ gen }}" onChange="{{ onGen }}" style="width:100%;accent-color:#efcf98">
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">Illustrative model, not census data. Assumes two children per couple; a Sun or Noble father’s children drop one rank, an Honored father’s become commoners.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Illustrative model, not census data. Assumes two children per couple; a Sun or Noble father’s children drop one rank, an Honored father’s become commoners.</div>
             </div>
           </sc-if>
 
@@ -398,7 +400,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               </sc-for>
               <div style="position:relative;height:18px">
                 <sc-for list="{{ colTicks }}" as="k" hint-placeholder-count="0">
-                  <div style="position:absolute;left:{{ k.left }};transform:translateX(-50%);font-family:'Inter',sans-serif;font-size:10px;color:#80858d">{{ k.label }}</div>
+                  <div style="position:absolute;left:{{ k.left }};transform:translateX(-50%);font-family:'Inter',sans-serif;font-size:10px;color:#8c9199">{{ k.label }}</div>
                 </sc-for>
               </div>
               <div style="display:flex;gap:20px;flex-wrap:wrap;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#a3a7ae">
@@ -422,7 +424,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
         <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Review</div>
         <h2 style="margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(32px,4vw,48px);line-height:1.08">Questions for Consideration</h2>
       </div>
-      <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;margin-bottom:36px">Your answers are saved on this device only.</div>
+      <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;margin-bottom:36px">Your answers are saved on this device only.</div>
       <div style="display:flex;flex-direction:column;gap:40px">
         <sc-for list="{{ questions }}" as="q" hint-placeholder-count="7">
           <div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 16px">
@@ -469,7 +471,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </div>
           </sc-for>
         </div>
-        <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">Saved on this device only.</div>
+        <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Saved on this device only.</div>
       </div>
     </section>
 
@@ -478,7 +480,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
         <div style="display:flex;flex-direction:column;gap:14px;padding-top:28px;border-top:1px solid #efcf98;margin-bottom:28px;max-width:680px">
           <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Sources</div>
           <h2 style="margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(32px,4vw,48px);line-height:1.08">Notes</h2>
-          <div style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d;line-height:1.6">Select a note’s number to go back to its place in the chapter.</div>
+          <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Select a note’s number to go back to its place in the chapter.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:16px;max-width:720px">
           <sc-for list="{{ notesList }}" as="nt" hint-placeholder-count="6">
@@ -512,7 +514,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
     </div>
     <sc-for list="{{ toc }}" as="tm" hint-placeholder-count="8">
       <a href="#{{ tm.id }}" onClick="{{ tm.close }}" style="display:grid;grid-template-columns:46px 1fr;gap:6px;align-items:baseline;padding:12px 0 12px 12px;border-left:2px solid {{ tm.bar }};color:{{ tm.color }};font-family:'Newsreader',serif;font-size:17px;line-height:1.3">
-        <span style="font-family:'Inter',sans-serif;font-size:13px;color:#80858d">{{ tm.num }}</span>
+        <span style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199">{{ tm.num }}</span>
         <span>{{ tm.title }}</span>
       </a>
     </sc-for>
@@ -1010,6 +1012,7 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 #ss-panel mark{background:#efcf98;color:#16171a;border-radius:3px;padding:0 2px}
 .ss-flash{animation:ssflash 3.2s ease 1;border-radius:6px}
 @keyframes ssflash{0%,55%{box-shadow:0 0 0 6px rgba(239,207,152,.16),0 0 0 7px rgba(239,207,152,.75)}100%{box-shadow:0 0 0 6px rgba(239,207,152,0),0 0 0 7px rgba(239,207,152,0)}}
+.ss-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1200;font-family:'Inter',sans-serif;font-size:13px;color:#f2efe9;background:rgba(22,23,26,.92);border:1px solid #2c2f36;border-radius:999px;padding:10px 20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 </style>
 <script>
 (function () {
@@ -1064,13 +1067,14 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
     list.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.ss-r'); if (a && a.getAttribute('href').split('#')[0] === location.pathname.split('/').pop()) { e.preventDefault(); close(); location.hash = a.getAttribute('href').split('#')[1]; arrive(); } });
     run(); input.focus(); load(function () {});
   }
+  function toast(t) { var e = el('div', 'ss-toast', t); e.setAttribute('role', 'status'); document.body.appendChild(e); setTimeout(function () { e.remove(); }, 4000); }
   function arrive() {
     var m = /^#find=(.+)$/.exec(location.hash); if (!m) return; var want; try { want = decodeURIComponent(m[1]); } catch (e) { return; }
     var tries = 0, t = setInterval(function () {
       tries++; var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), node, hit = null;
       while ((node = w.nextNode())) { if (node.nodeValue.indexOf(want) >= 0 && !(node.parentElement.closest('#ss-panel,script,style'))) { hit = node.parentElement; break; } }
-      if (hit) { clearInterval(t); var box = hit.closest('p,li,blockquote') || hit; var old = document.querySelectorAll('.ss-flash'); for (var q = 0; q < old.length; q++) old[q].classList.remove('ss-flash'); box.scrollIntoView({ block: 'center' }); void box.offsetWidth; box.classList.add('ss-flash'); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
-      else if (tries > 30) clearInterval(t);
+      if (hit) { clearInterval(t); var box = hit.closest('p,li,blockquote') || hit; var old = document.querySelectorAll('.ss-flash'); for (var q = 0; q < old.length; q++) old[q].classList.remove('ss-flash'); box.scrollIntoView({ block: 'center', behavior: 'instant' }); void box.offsetWidth; box.classList.add('ss-flash'); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+      else if (tries > 30) { clearInterval(t); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} toast('Couldn’t jump to that passage — try searching again.'); }
     }, 300);
   }
   function addButton() {
