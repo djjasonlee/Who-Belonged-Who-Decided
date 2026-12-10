@@ -210,18 +210,23 @@ header a[style*="border-radius:999px"]:hover,main a[style*="border-radius"]:hove
     </sc-if>
 
     <sc-if value="{{ isV2 }}" hint-placeholder-val="{{ false }}">
-      <div id="volume-ii" style="display:flex;flex-direction:column;gap:22px;scroll-margin-top:16px">
+      <div id="volume-ii" style="display:flex;flex-direction:column;gap:8px;scroll-margin-top:16px;border-top:1px solid #2c2f36;padding-top:24px">
+        <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#efcf98">Volume II</div>
+        <h3 style="margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(26px,3vw,34px);line-height:1.1">American History since 1865</h3>
+        <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1.3;color:#c8c4bc;max-width:760px">More chapters are on the way.</div>
+      </div>
+      <sc-for list="{{ v2units }}" as="u" hint-placeholder-count="2">
+      <div id="{{ u.id }}" style="display:flex;flex-direction:column;gap:22px;scroll-margin-top:16px">
         <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #2c2f36;padding-top:24px">
-          <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#efcf98">Volume II</div>
-          <h3 style="margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(26px,3vw,34px);line-height:1.1">American History since 1865</h3>
-          <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1.3;color:#c8c4bc;max-width:760px">More chapters are on the way.</div>
+          <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#efcf98">{{ u.label }}</div>
+          <h3 style="margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(26px,3vw,34px);line-height:1.1">{{ u.title }}</h3>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:580px">
-          <sc-for list="{{ v2cards }}" as="c" hint-placeholder-count="1">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:{{ u.gridMax }}">
+          <sc-for list="{{ u.chapters }}" as="c" hint-placeholder-count="2">
         <a class="hb" href="{{ c.href }}" style="display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:0 0 22px;color:#f2efe9;overflow:hidden">
           <div role="img" aria-label="{{ c.alt }}" style="width:100%;aspect-ratio:16/10;background:#22252b url('{{ c.img }}') center/cover no-repeat;border-bottom:1px solid rgba(255,255,255,.12)"></div>
           <div style="margin:6px 26px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px">
-            <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#efcf98">Volume II · Chapter</span>
+            <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#efcf98">Chapter</span>
             <span style="font-family:'Playfair Display',serif;font-weight:500;font-size:44px;line-height:1;color:#efcf98">{{ c.num }}</span>
           </div>
           <h4 style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;line-height:1.12;text-wrap:balance;margin:0 26px">{{ c.title }}</h4>
@@ -231,6 +236,7 @@ header a[style*="border-radius:999px"]:hover,main a[style*="border-radius"]:hove
           </sc-for>
         </div>
       </div>
+      </sc-for>
     </sc-if>
   </section>
 
@@ -283,12 +289,14 @@ class Component extends DCLogic {
     const leads = {"I": "It’s quite telling that American history usually begins in 1492, when Europeans “discover” the New World, and not with the original inhabitants of this land.", "II": "This unit sets four experiments in colonization side by side and asks why they produced different results.", "III": "This unit explains how English colonies, planted for wealth and virtue, became four distinct societies bound to one crown — and how one of them wrote race into law.", "IV": "How did Britain’s greatest victory become, within twenty years, the loss of thirteen colonies?", "V": "Native leverage and colonial self-government had both depended on a rival empire and a distracted crown, and in 1763 both disappeared.", "VI": "Between 1815 and 1840 the Constitution did not change a word, and the country became unrecognizable.", "VII": "At the turn of the nineteenth century, many Americans who opposed slavery, even some Virginia planters among them, believed the institution to be in its final stages.", "VIII": "In February 1848 the United States conquered and purchased everything between Texas and the Pacific.", "IX": "The war that began in April 1861 to restore the Union ended in April 1865 having destroyed slavery, and almost nobody who fired the first shots intended that outcome."};
     const openers = { I: 'unit-1.html', II: 'unit-2.html', III: 'unit-3.html', IV: 'unit-4.html', V: 'unit-5.html', VI: 'unit-6.html', VII: 'unit-7.html', VIII: 'unit-8.html', IX: 'unit-9.html' };
     const vs = this.state.vol;
+    const V2C = [{ href: 'chapter-21.html', num: '21', title: 'Reconstruction to Redemption', sub: 'Northern Fatigue and Southern Vengeance, 1865–1877', img: 'ch21.jpg', alt: 'Engraving of a Black man casting his first vote while others wait in line' },
+        { href: 'chapter-32.html', num: '32', title: 'The Thousand-Step Road', sub: 'World War II, Part One, 1919–1941', img: 'ch32.jpg', alt: 'Men in a motor launch rescue a survivor beside the battleship USS West Virginia at Pearl Harbor' },
+        { href: 'chapter-33.html', num: '33', title: 'Arsenal, Home Front, and Victory', sub: 'World War II, Part Two, 1941–1945', img: 'ch33.jpg', alt: 'Soldiers wade from a landing craft toward Omaha Beach on D-Day' }];
     return {
       isV1: vs === 1, isV2: vs === 2,
       vols: [[1, 'Volume I', 'American History to 1865', 'Chapters 1–20 · Units I–IX'], [2, 'Volume II', 'American History since 1865', 'Chapters 21, 32 and 33 so far']].map(v => ({ label: v[1], title: v[2], chs: v[3], pressed: vs === v[0] ? 'true' : 'false', img: v[0] === 1 ? 'ch1.jpg' : 'v2-volume.jpg', pos: v[0] === 1 ? '60% 12%' : '100% 30%', cta: vs === v[0] ? 'Chapters below ↓' : 'Show this volume →', pick: () => this.pickVol(v[0]) })),
-      v2cards: [{ href: 'chapter-21.html', num: '21', title: 'Reconstruction to Redemption', sub: 'Northern Fatigue and Southern Vengeance, 1865–1877', img: 'ch21.jpg', alt: 'Engraving of a Black man casting his first vote while others wait in line' },
-        { href: 'chapter-32.html', num: '32', title: 'The Thousand-Step Road', sub: 'World War II, Part One, 1919–1941', img: 'ch32.jpg', alt: 'Men in a motor launch rescue a survivor beside the battleship USS West Virginia at Pearl Harbor' },
-        { href: 'chapter-33.html', num: '33', title: 'Arsenal, Home Front, and Victory', sub: 'World War II, Part Two, 1941–1945', img: 'ch33.jpg', alt: 'Soldiers wade from a landing craft toward Omaha Beach on D-Day' }],
+      v2cards: V2C,
+      v2units: [['unit-10', 'Unit X', 'Reconstruction and the New South', ['21']], ['unit-14', 'Unit XIV', 'The Second World War', ['32', '33']]].map(u => ({ id: u[0], label: u[1], title: u[2], gridMax: u[3].length < 2 ? '580px' : 'none', chapters: V2C.filter(c => u[3].includes(c.num)) })),
       starts: [
         { href: 'preface.html', label: 'Front matter', title: 'Preface', sub: 'What game was being played? What were the rules? What were we playing for? And perhaps most importantly, who kept score?', cta: 'Read the Preface →' },
         { href: 'introduction.html', label: 'Introduction', title: 'Thinking Like a Historian', sub: '“Ancora imparo.” I am still learning.', cta: 'Read the Introduction →' }
