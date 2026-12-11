@@ -218,9 +218,10 @@ header a[style*="border-radius:999px"]:hover,main a[style*="border-radius"]:hove
       <sc-for list="{{ v2units }}" as="u" hint-placeholder-count="2">
       <div id="{{ u.id }}" style="display:flex;flex-direction:column;gap:22px;scroll-margin-top:16px">
         <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #2c2f36;padding-top:24px">
-          <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#efcf98">{{ u.label }}</div>
-          <h3 style="margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(26px,3vw,34px);line-height:1.1">{{ u.title }}</h3>
+          <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:{{ u.labelColor }}">{{ u.label }}</div>
+          <h3 style="margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(26px,3vw,34px);line-height:1.1;color:{{ u.titleColor }}">{{ u.title }}</h3>
         </div>
+        <sc-if value="{{ u.hasCards }}" hint-placeholder-val="{{ true }}">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:{{ u.gridMax }}">
           <sc-for list="{{ u.chapters }}" as="c" hint-placeholder-count="2">
         <a class="hb" href="{{ c.href }}" style="display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:0 0 22px;color:#f2efe9;overflow:hidden">
@@ -235,6 +236,20 @@ header a[style*="border-radius:999px"]:hover,main a[style*="border-radius"]:hove
         </a>
           </sc-for>
         </div>
+        </sc-if>
+        <sc-if value="{{ u.hasSoon }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+          <sc-if value="{{ u.hasCards }}" hint-placeholder-val="{{ false }}">
+            <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a3a7ae">Still to come</div>
+          </sc-if>
+          <sc-for list="{{ u.soon }}" as="s" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;align-items:baseline">
+              <span style="font-family:'Inter',sans-serif;font-size:13px;font-variant-numeric:tabular-nums;color:#a3a7ae">{{ s.num }}</span>
+              <span style="font-family:'Newsreader',serif;font-size:19px;line-height:1.4;color:#c8c4bc;text-wrap:pretty">{{ s.title }}<span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#a3a7ae">{{ s.dates }}</span></span>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
       </div>
       </sc-for>
     </sc-if>
@@ -296,7 +311,13 @@ class Component extends DCLogic {
       isV1: vs === 1, isV2: vs === 2,
       vols: [[1, 'Volume I', 'American History to 1865', 'Chapters 1–20 · Units I–IX'], [2, 'Volume II', 'American History since 1865', 'Chapters 21, 32 and 33 so far']].map(v => ({ label: v[1], title: v[2], chs: v[3], pressed: vs === v[0] ? 'true' : 'false', img: v[0] === 1 ? 'ch1.jpg' : 'v2-volume.jpg', pos: v[0] === 1 ? '60% 12%' : '100% 30%', cta: vs === v[0] ? 'Chapters below ↓' : 'Show this volume →', pick: () => this.pickVol(v[0]) })),
       v2cards: V2C,
-      v2units: [['unit-10', 'Unit X', 'Reconstruction and the New South', ['21']], ['unit-14', 'Unit XIV', 'The Second World War', ['32', '33']]].map(u => ({ id: u[0], label: u[1], title: u[2], gridMax: u[3].length < 2 ? '580px' : 'none', chapters: V2C.filter(c => u[3].includes(c.num)) })),
+      v2units: [
+        ['unit-10', 'Unit X', 'Reconstruction and the New South', ['21'], [['22', 'The New South', '1877–1900']]],
+        ['unit-11', 'Unit XI', 'West, Industry, and Labor', [], [['23', 'The Western Frontier: The Last Indian Wars', '1866–1896'], ['24', 'Innovation and the Second Industrial Revolution', '1870–1900'], ['25', 'Labor, Politics, and Reform in the Gilded Age', '1870–1896']]],
+        ['unit-12', 'Unit XII', 'Cities, Reform, and Empire', [], [['26', 'Urbanization and Immigration', '1880–1900'], ['27', 'The Progressive Movement', '1890–1916'], ['28', 'Twentieth-Century Imperialism and World War I', '1890–1920']]],
+        ['unit-13', 'Unit XIII', 'Boom and Bust', [], [['29', 'The Roaring Twenties', '1919–1929'], ['30', 'The Great Depression', '1929–1932'], ['31', 'The New Deal', '1932–1940']]],
+        ['unit-14', 'Unit XIV', 'The Second World War', ['32', '33'], []]
+      ].map(u => ({ id: u[0], label: u[3].length ? u[1] : u[1] + ' · Still to come', title: u[2], labelColor: u[3].length ? '#efcf98' : '#a3a7ae', titleColor: u[3].length ? 'inherit' : '#c8c4bc', gridMax: u[3].length < 2 ? '580px' : 'none', hasCards: u[3].length > 0, chapters: V2C.filter(c => u[3].includes(c.num)), hasSoon: u[4].length > 0, soon: u[4].map(s => ({ num: s[0], title: s[1], dates: String.fromCharCode(160) + '·' + String.fromCharCode(160) + s[2] })) })),
       starts: [
         { href: 'preface.html', label: 'Front matter', title: 'Preface', sub: 'What game was being played? What were the rules? What were we playing for? And perhaps most importantly, who kept score?', cta: 'Read the Preface →' },
         { href: 'introduction.html', label: 'Introduction', title: 'Thinking Like a Historian', sub: '“Ancora imparo.” I am still learning.', cta: 'Read the Introduction →' }
