@@ -39,7 +39,9 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 .fn{font-family:'Inter',sans-serif;font-size:.62em;font-weight:600;font-style:normal;color:#efcf98;background:none;border:0;padding:0 1px 0 2px;margin:0;cursor:pointer;display:inline-block;position:relative;top:-.55em;vertical-align:baseline;line-height:1;min-width:1em;text-align:left}
 .fn::before{content:attr(data-n)}
 .fn:hover{color:#fff1d2}
+.fn:focus-visible{outline:2px solid #efcf98;outline-offset:3px;border-radius:3px}
 .fn::after{content:'';position:absolute;left:-13px;right:-13px;top:-15px;bottom:-15px}
+input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;border-radius:999px}
 ::selection{background:#efcf98;color:#16171a}
 ::highlight(lread){background-color:transparent;color:#ffdc8f;text-shadow:0 0 14px rgba(255,196,96,.9),0 0 4px rgba(255,196,96,.7)}
 .ix button{transition:box-shadow .25s ease,transform .25s ease}
@@ -61,13 +63,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
     <div style="position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
       <div style="display:flex;flex-direction:column;gap:2px">
         <a href="index.html" style="display:inline-block;padding:9px 0;margin:-9px 0;font-family:'Playfair Display',serif;font-weight:600;font-size:20px;color:#16171a;text-decoration:none">Who Belonged? Who Decided?</a>
-        <span style="font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#2a2c31">An Interactive History of the Americas</span>
+        <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#2a2c31">An Interactive History of the Americas</span>
       </div>
       <a href="index.html" style="font-family:'Inter',sans-serif;font-size:13px;color:#fff;background:#16171a;padding:11px 20px;border-radius:999px">← Home</a>
     </div>
 
     <div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;margin-top:4vh">
-      <div style="font-weight:700;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#1d1f23">— <a data-unit-link="1" href="unit-1.html" style="display:inline-block;padding:15px 10px;margin:-15px -10px;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px">Unit I</a> · {{ chapterLabel }} —</div>
+      <div style="font-weight:700;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#1d1f23">— <a data-unit-link="1" href="unit-1.html" style="display:inline-block;padding:15px 10px;margin:-15px -10px;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px">Unit I</a> · {{ chapterLabel }} —</div>
       <h1 style="margin:0;font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(46px,8vw,124px);line-height:.92;letter-spacing:-.02em;color:#16171a;max-width:1100px;text-wrap:balance">{{ title }}</h1>
       <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:clamp(24px,2.6vw,34px);color:#16171a;max-width:min(100%,max(46vw,78vh));text-wrap:balance">{{ subtitle }}</div>
       <div aria-hidden="true" style="position:relative;width:100%;height:clamp(48px,9vh,96px)">
@@ -100,7 +102,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 <div style="display:grid;grid-template-columns:{{ gridCols }};gap:64px;max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
   <nav style="display:{{ tocDisplay }};position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:56px 0 40px">
     <a href="index.html" style="display:inline-block;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98;padding:12px 0;margin-bottom:8px">← Home</a>
-    <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a3a7ae;margin-bottom:20px">Chapter 1 · Contents</div>
+    <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a3a7ae;margin-bottom:20px">Chapter 1 · Contents</div>
     <div style="display:flex;flex-direction:column;gap:2px">
       <sc-for list="{{ toc }}" as="t" hint-placeholder-count="12">
         <a href="#{{ t.id }}" style="display:grid;grid-template-columns:46px 1fr;gap:6px;align-items:baseline;padding:7px 0 7px 12px;border-left:2px solid {{ t.bar }};color:{{ t.color }};font-family:'Newsreader',serif;font-size:15px;line-height:1.3">
@@ -116,7 +118,16 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       <div style="margin:0 0 36px;max-width:680px;border-radius:16px;background:linear-gradient(120deg,rgba(26,42,60,.92),rgba(14,23,34,.92));border:2px solid #efcf98;box-shadow:0 10px 28px rgba(0,0,0,.35);padding:26px 30px">
         <div data-read="1" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.25;color:#f2efe9;text-wrap:pretty">{{ epigraph }}</div>
       </div>
-      <p data-read="1" style="margin:0;font-family:'Newsreader',serif;font-size:20px;line-height:1.72;color:#dcd8d1;max-width:680px;text-wrap:pretty">{{ intro }}</p>
+      <p data-read="1" style="margin:0 0 20px;font-family:'Newsreader',serif;font-size:20px;line-height:1.72;color:#dcd8d1;max-width:680px;text-wrap:pretty">{{ introLead }}</p>
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:680px;margin-bottom:20px">
+        <sc-for list="{{ introClaims }}" as="cl" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;align-items:baseline">
+            <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:19px;color:#efcf98;line-height:1.6">{{ cl.n }}</div>
+            <p data-read="1" style="margin:0;font-family:'Newsreader',serif;font-size:20px;line-height:1.72;color:#dcd8d1;text-wrap:pretty">{{ cl.text }}</p>
+          </div>
+        </sc-for>
+      </div>
+      <p data-read="1" style="margin:0;font-family:'Newsreader',serif;font-size:20px;line-height:1.72;color:#dcd8d1;max-width:680px;text-wrap:pretty">{{ introTail }}</p>
     </section>
 
     <section id="watch" data-sec="1" style="max-width:900px;margin-bottom:104px;scroll-margin-top:24px">
@@ -148,7 +159,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
         </button>
         <div style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae;line-height:1.5">{{ lVoiceNote }}</div>
         <div style="display:flex;flex-direction:column">
-          <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a3a7ae;padding-bottom:12px">Selected passages</div>
+          <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a3a7ae;padding-bottom:12px">Selected passages</div>
           <sc-for list="{{ lTracks }}" as="lt" hint-placeholder-count="6">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 0;border-top:1px solid rgba(255,255,255,.1)">
               <span style="flex:none;width:38px;font-family:'Playfair Display',serif;font-weight:500;font-size:22px;color:#efcf98">{{ lt.num }}</span>
@@ -235,17 +246,17 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 <sc-for list="{{ tlTicks }}" as="k" hint-placeholder-count="0">
                   <div style="position:absolute;left:{{ k.left }};top:66px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px">
                     <div style="width:1px;height:9px;background:#4a4e57"></div>
-                    <div style="font-family:'Inter',sans-serif;font-size:10px;color:#8c9199;white-space:nowrap">{{ k.label }}</div>
+                    <div style="font-family:'Inter',sans-serif;font-size:12px;color:#8c9199;white-space:nowrap">{{ k.label }}</div>
                   </div>
                 </sc-for>
                 <sc-for list="{{ tlMarkers }}" as="m" hint-placeholder-count="0">
                   <button aria-label="{{ m.short }}" onClick="{{ m.onClick }}" style="position:absolute;left:{{ m.left }};width:{{ m.width }};top:{{ m.top }};height:22px;transform:translateX({{ m.shift }});background:{{ m.bg }};border:1px {{ m.borderStyle }} {{ m.color }};border-radius:11px;cursor:pointer;padding:0;min-width:22px"></button>
-                  <div style="position:absolute;left:{{ m.labelLeft }};top:{{ m.labelTop }};transform:translateX(-50%);font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:{{ m.labelColor }};white-space:nowrap;pointer-events:none">{{ m.short }}</div>
+                  <div style="position:absolute;left:{{ m.labelLeft }};top:{{ m.labelTop }};transform:translateX(-50%);font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:{{ m.labelColor }};white-space:nowrap;pointer-events:none">{{ m.short }}</div>
                 </sc-for>
               </div>
               <div style="border-top:1px solid #2c2f36;padding-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 40px">
                 <div style="display:flex;flex-direction:column;gap:10px">
-                  <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:{{ tlSel.color }}">{{ tlSel.status }}</div>
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ tlSel.color }}">{{ tlSel.status }}</div>
                   <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;line-height:1.1">{{ tlSel.name }}</div>
                   <div style="font-family:'Inter',sans-serif;font-size:13px;color:#c8c4bc">{{ tlSel.date }}</div>
                 </div>
@@ -253,7 +264,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               </div>
               <sc-if value="{{ tlShowMethods }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:10px">
-                  <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">Three independent methods, one range: 21,000–23,000 years</div>
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">Three independent methods, one range: 21,000–23,000 years</div>
                   <sc-for list="{{ tlMethods }}" as="mm" hint-placeholder-count="3">
                     <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:center">
                       <div style="font-family:'Newsreader',serif;font-size:15px;color:#dcd8d1">{{ mm.label }}</div>
@@ -277,7 +288,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               </div>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 40px;padding:28px clamp(20px,3vw,32px) 32px">
                 <div style="display:flex;flex-direction:column;gap:8px">
-                  <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">Basis of life</div>
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">Basis of life</div>
                   <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:34px;line-height:1.05;color:#efcf98">{{ region.basis }}</div>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:14px">
@@ -294,7 +305,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Cranial surgery, four centuries apart</div>
                 <div style="display:flex;gap:4px">
                   <sc-for list="{{ trepTabs }}" as="tt" hint-placeholder-count="2">
-                    <button onClick="{{ tt.onClick }}" style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;cursor:pointer;border:1px solid {{ tt.border }};background:{{ tt.bg }};color:{{ tt.color }};border-radius:999px">{{ tt.label }}</button>
+                    <button onClick="{{ tt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;cursor:pointer;border:1px solid {{ tt.border }};background:{{ tt.bg }};color:{{ tt.color }};border-radius:999px">{{ tt.label }}</button>
                   </sc-for>
                 </div>
               </div>
@@ -327,7 +338,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px">
                   <sc-for list="{{ natBars }}" as="nb" hint-placeholder-count="4">
                     <div style="display:flex;flex-direction:column;gap:4px;border-left:3px solid {{ nb.color }};padding-left:10px">
-                      <div style="font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ nb.name }}</div>
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ nb.name }}</div>
                       <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px">{{ nb.count }}</div>
                     </div>
                   </sc-for>
@@ -372,7 +383,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                           <div style="position:absolute;left:14px;right:12px;top:6px;height:2px;background:#f2efe9"></div>
                           <div style="position:absolute;left:0;top:1px;width:18px;height:12px;border-left:2px solid #c2653f;border-right:2px solid #c2653f;transform:skewX(-30deg)"></div>
                           <div style="position:absolute;right:0;top:1px;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:14px solid #efcf98"></div>
-                          <div style="position:absolute;left:calc(100% + 10px);top:0;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#a3a7ae;white-space:nowrap">{{ na }}</div>
+                          <div style="position:absolute;left:calc(100% + 10px);top:0;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a3a7ae;white-space:nowrap">{{ na }}</div>
                         </div>
                       </sc-for>
                       <div style="position:absolute;left:calc(50% - 7px);top:-6px;bottom:-6px;width:14px;background:#9c7756;border-radius:2px"></div>
@@ -400,10 +411,10 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               </sc-for>
               <div style="position:relative;height:18px">
                 <sc-for list="{{ colTicks }}" as="k" hint-placeholder-count="0">
-                  <div style="position:absolute;left:{{ k.left }};transform:translateX(-50%);font-family:'Inter',sans-serif;font-size:10px;color:#8c9199">{{ k.label }}</div>
+                  <div style="position:absolute;left:{{ k.left }};transform:translateX(-50%);font-family:'Inter',sans-serif;font-size:12px;color:#8c9199">{{ k.label }}</div>
                 </sc-for>
               </div>
-              <div style="display:flex;gap:20px;flex-wrap:wrap;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#a3a7ae">
+              <div style="display:flex;gap:20px;flex-wrap:wrap;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a3a7ae">
                 <span style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:10px;background:#efcf98"></span>Growth</span>
                 <span style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:10px;background:#c2653f"></span>Drought &amp; flood</span>
                 <span style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:10px;background:#8ea4bb"></span>Land &amp; building</span>
@@ -427,11 +438,11 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;margin-bottom:36px">Your answers are saved on this device only.</div>
       <div style="display:flex;flex-direction:column;gap:40px">
         <sc-for list="{{ questions }}" as="q" hint-placeholder-count="7">
-          <div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 16px">
+          <div style="background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:28px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 16px">
             <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:32px;color:#efcf98;line-height:1">{{ q.n }}</div>
             <div style="display:flex;flex-direction:column;gap:14px">
               <div style="font-family:'Newsreader',serif;font-size:19px;line-height:1.6;color:#dcd8d1;text-wrap:pretty"><sc-for list="{{ q.segs }}" as="sg" hint-placeholder-count="1">{{ sg.t }}<sc-if value="{{ sg.hasN }}" hint-placeholder-val="{{ false }}"><button type="button" class="fn" id="{{ sg.id }}" data-n="{{ sg.n }}" onClick="{{ sg.open }}" aria-label="{{ sg.aria }}"></button></sc-if></sc-for></div>
-              <textarea aria-label="Your response to question {{ q.n }}" value="{{ q.val }}" onChange="{{ q.onChange }}" placeholder="Your response…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+              <textarea aria-label="Your response to question {{ q.n }}" value="{{ q.val }}" onChange="{{ q.onChange }}" placeholder="Your response…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
             </div>
           </div>
         </sc-for>
@@ -458,7 +469,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
           <sc-for list="{{ nowTop }}" as="nf" hint-placeholder-count="2">
             <div style="display:flex;flex-direction:column;gap:8px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ nf.label }}</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ nf.label }}</div>
               <textarea aria-label="{{ nf.label }}" value="{{ nf.val }}" onChange="{{ nf.onChange }}" placeholder="{{ nf.ph }}" rows="{{ nf.rows }}" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:12px 16px;border-radius:12px;resize:{{ nf.resize }}"></textarea>
             </div>
           </sc-for>
@@ -466,7 +477,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
           <sc-for list="{{ nowBot }}" as="ng" hint-placeholder-count="2">
             <div style="display:flex;flex-direction:column;gap:8px">
-              <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ ng.label }}</div>
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ ng.label }}</div>
               <textarea aria-label="{{ ng.label }}" value="{{ ng.val }}" onChange="{{ ng.onChange }}" placeholder="{{ ng.ph }}" rows="{{ ng.rows }}" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:12px 16px;border-radius:12px;resize:{{ ng.resize }}"></textarea>
             </div>
           </sc-for>
@@ -482,11 +493,16 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
           <h2 style="margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(32px,4vw,48px);line-height:1.08">Notes</h2>
           <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Select a note’s number to go back to its place in the chapter.</div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:16px;max-width:720px">
-          <sc-for list="{{ notesList }}" as="nt" hint-placeholder-count="6">
-            <div id="{{ nt.id }}" style="display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 10px;align-items:baseline;scroll-margin-top:80px">
-              <button type="button" onClick="{{ nt.back }}" aria-label="{{ nt.aria }}" style="justify-self:start;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#efcf98;background:none;border:0;padding:6px 6px 6px 0;cursor:pointer;font-variant-numeric:tabular-nums">{{ nt.n }}</button>
-              <div style="font-family:'Newsreader',serif;font-size:16px;line-height:1.6;color:#c8c4bc;text-wrap:pretty;overflow-wrap:anywhere">{{ nt.text }}</div>
+        <div style="display:flex;flex-direction:column;gap:32px;max-width:720px">
+          <sc-for list="{{ noteGroups }}" as="ng" hint-placeholder-count="3">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae;border-bottom:1px solid #2c2f36;padding-bottom:8px">{{ ng.label }}</div>
+              <sc-for list="{{ ng.items }}" as="nt" hint-placeholder-count="6">
+                <div id="{{ nt.id }}" style="display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 10px;align-items:baseline;scroll-margin-top:80px">
+                  <button type="button" onClick="{{ nt.back }}" aria-label="{{ nt.aria }}" style="justify-self:start;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#efcf98;background:none;border:0;padding:6px 6px 6px 0;cursor:pointer;font-variant-numeric:tabular-nums">{{ nt.n }}</button>
+                  <div style="font-family:'Newsreader',serif;font-size:16px;line-height:1.6;color:#c8c4bc;text-wrap:pretty;overflow-wrap:anywhere">{{ nt.text }}</div>
+                </div>
+              </sc-for>
             </div>
           </sc-for>
         </div>
@@ -509,7 +525,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
   <div onClick="{{ tocCloseFn }}" style="position:fixed;inset:0;z-index:45;background:rgba(6,10,16,.62);backdrop-filter:blur(3px)"></div>
   <div role="dialog" aria-label="Contents" style="position:fixed;left:calc(12px + env(safe-area-inset-left, 0px));right:calc(12px + env(safe-area-inset-right, 0px));bottom:calc(12px + env(safe-area-inset-bottom, 0px));max-height:78vh;overflow-y:auto;z-index:46;background:#121a26;border:1px solid rgba(255,255,255,.16);border-radius:20px;box-shadow:0 16px 48px rgba(0,0,0,.6);padding:18px 18px 10px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px">
-      <span style="display:flex;align-items:center;gap:16px"><a href="index.html" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98;padding:12px 0">← Home</a><span style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a3a7ae">{{ tocHeading }}</span></span>
+      <span style="display:flex;align-items:center;gap:16px"><a href="index.html" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98;padding:12px 0">← Home</a><span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a3a7ae">{{ tocHeading }}</span></span>
       <button type="button" onClick="{{ tocCloseFn }}" aria-label="Close the contents" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#f2efe9;font-size:15px;cursor:pointer">✕</button>
     </div>
     <sc-for list="{{ toc }}" as="tm" hint-placeholder-count="8">
@@ -558,7 +574,7 @@ class Component extends DCLogic {
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch1-notes') || '{}') }); } catch (e) {}
-    fetch('Clark_Textbook_Ch01_text.txt').then(r => r.text()).then(t => this.setState({ data: this.parse(t) }, this.onScroll));
+    fetch('Clark_Textbook_Ch01_text.txt').then(r => r.text()).then(t => this.setState({ data: this.parse(t) }, () => { this.onScroll(); this.restorePos(); }));
     this.onScroll = this.onScroll.bind(this);
     this.lInit();
     this.onResize = () => this.setState({ wide: window.innerWidth > 1100 });
@@ -566,8 +582,18 @@ class Component extends DCLogic {
     window.addEventListener('resize', this.onResize);
     this.onPastHero = () => { const p = window.scrollY > window.innerHeight * 0.7; if (p !== this.state.pastHero) this.setState({ pastHero: p }); };
     window.addEventListener('scroll', this.onPastHero, { passive: true }); this.onPastHero();
+    this.onFnKey = e => { if (e.key === 'Escape' && this.state.fn) this.setState({ fn: 0 }); };
+    window.addEventListener('keydown', this.onFnKey);
   }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onPastHero); this.lStop(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onPastHero); window.removeEventListener('keydown', this.onFnKey); clearTimeout(this.posTimer); this.lStop(); }
+
+  // ---------- Reading position: resume where the reader left off ----------
+  restorePos() {
+    if (location.hash) return;
+    let y; try { y = +localStorage.getItem('ch1-pos'); } catch (e) { return; }
+    if (y > 200) window.scrollTo({ top: y, behavior: 'instant' });
+  }
+  savePos() { clearTimeout(this.posTimer); this.posTimer = setTimeout(() => { try { localStorage.setItem('ch1-pos', String(window.scrollY)); } catch (e) {} }, 400); }
 
   // ---------- Listen: narration ----------
   // Each passage plays the author's recording when audio/manifest.json names one for it,
@@ -714,6 +740,7 @@ class Component extends DCLogic {
     document.querySelectorAll('[data-sec]').forEach(el => { if (el.getBoundingClientRect().top < 200) active = el.id; });
     const progress = h > 0 ? window.scrollY / h : 0;
     if (active !== this.state.active || Math.abs(progress - this.state.progress) > 0.002) this.setState({ active, progress });
+    this.savePos();
   }
 
   parse(t) {
@@ -774,6 +801,37 @@ class Component extends DCLogic {
       if ((sec.sub ? sec.title + ': ' + sec.sub : sec.title) === 'Warfare and Captivity') blocks.push(lmp3('lmp-', 'Warfare and Captivity'));
       return { id: slug(sec.title), num: '1.' + String(i + 1).padStart(2, '0'), title: sec.title, blocks, listen: () => this.lToggle(i + 1), listenLabel: s.lIdx === i + 1 ? (s.lPlaying ? '❚❚ Pause' : '▶ Resume') : '▶ Listen to this section' };
     }) : [];
+
+    // Group Notes by the section that first cites them, so the list isn't one flat wall of 39 entries.
+    const noteSection = {};
+    if (d) {
+      const scan = (arr, label) => (arr || []).forEach(text => { (d.fn[text] || []).forEach(([, k]) => { if (!(k in noteSection)) noteSection[k] = label; }); });
+      scan(d.head, 'Introduction');
+      d.sections.forEach(sec => scan(sec.paras, sec.title));
+      scan(d.questions, 'Questions for Consideration');
+      scan(d.thenNow, 'Then and Now');
+    }
+    const noteGroups = []; const noteGroupIdx = {};
+    ((d && d.notes) || []).forEach(x => {
+      const label = noteSection[x.n] || 'General';
+      if (!(label in noteGroupIdx)) { noteGroupIdx[label] = noteGroups.length; noteGroups.push({ label, items: [] }); }
+      noteGroups[noteGroupIdx[label]].items.push({ n: String(x.n), id: 'note-' + x.n, text: x.text, aria: 'Back to note ' + x.n + ' in the chapter', back: () => { const e = document.getElementById('fnref-' + x.n); if (e) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
+    });
+
+    // Split the intro's "Five claims run through it" sentence-chain into a lead-in, a numbered list, and the trailing paragraph.
+    const introFull = d ? d.head.slice(4).join('\n\n') : '';
+    const CLAIMS_LEAD = 'Five claims run through it: ';
+    const CLAIMS_TAIL_START = 'When those great centers declined';
+    let introLead = introFull, introClaims = [], introTail = '';
+    const leadIdx = introFull.indexOf(CLAIMS_LEAD);
+    if (leadIdx >= 0) {
+      introLead = introFull.slice(0, leadIdx + CLAIMS_LEAD.length).trimEnd();
+      const rest = introFull.slice(leadIdx + CLAIMS_LEAD.length);
+      const tailIdx = rest.indexOf(CLAIMS_TAIL_START);
+      const claimsBlock = tailIdx >= 0 ? rest.slice(0, tailIdx) : rest;
+      introTail = tailIdx >= 0 ? rest.slice(tailIdx).trim() : '';
+      introClaims = claimsBlock.split(/;\s*(?=that\s)/).map(c => c.replace(/^\s*that\s+/, '').replace(/[;.\s]+$/, '').trim()).filter(Boolean).map((text, i) => ({ n: i + 1, text: text.charAt(0).toUpperCase() + text.slice(1) + '.' }));
+    }
     const tocRaw = [{ id: 'intro', num: '—', title: 'Introduction' }, { id: 'watch', num: '▶', title: 'Watch' }, { id: 'listen', num: '♪', title: 'Listen' }, { id: 'figures', num: '★', title: 'Christopher Columbus' }, ...sections.map(x => ({ id: x.id, num: x.num, title: x.title })), { id: 'questions', num: 'Q', title: 'Questions for Consideration' }, { id: 'then-and-now', num: '↔', title: 'Then and Now' }, ...(d && d.notes && d.notes.length ? [{ id: 'notes', num: 'N', title: 'Notes' }] : [])];
     const toc = tocRaw.map(t => ({ ...t, close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? '#efcf98' : '#2c2f36' }));
 
@@ -827,7 +885,7 @@ class Component extends DCLogic {
       name,
       items: Object.entries(colItems).filter(([, v]) => v.track === ti).map(([id, v]) => {
         const sel = s.col === id, pt = v.y !== undefined;
-        return { title: v.title, onClick: () => this.setState({ col: id }), left: cx(pt ? v.y : v.from) + '%', width: pt ? '14px' : (cx(v.to) - cx(v.from)) + '%', shift: pt ? '-50%' : '0', top: pt ? '4px' : '12px', height: pt ? '32px' : '16px', bg: v.color, ring: sel ? '#f2efe9' : 'transparent' };
+        return { title: v.title, onClick: () => this.setState({ col: id }), left: cx(pt ? v.y : v.from) + '%', width: pt ? '14px' : (cx(v.to) - cx(v.from)) + '%', shift: pt ? '-50%' : '0', top: pt ? '4px' : '12px', height: pt ? '32px' : '16px', bg: v.color, ring: sel ? '#f2efe9' : 'rgba(255,255,255,.3)' };
       })
     }));
     const colTicks = [400, 600, 800, 1000, 1200, 1400].map(y => ({ left: cx(y) + '%', label: y }));
@@ -874,7 +932,7 @@ class Component extends DCLogic {
       lNowMeta: lNow ? (s.lIdx ? 'Passage ' + s.lIdx + ' of ' + (lList.length - 1) : 'Introduction') + ' · ' + (lNowOwn ? 'Read by the author' : 'Computer voice') : '',
       lPct: ((lNowOwn ? s.lAudioPct : (s.lTotal ? s.lPos / s.lTotal : 0)) * 100) + '%',
       progressPct: (s.progress * 100) + '%',
-      chapterLabel: d ? d.head[0] : 'Chapter 1', title: d ? d.head[1] : '', subtitle: d ? d.head[2] : '', epigraph: d ? d.head[3] : '', intro: d ? d.head.slice(4).join('\n\n') : '',
+      chapterLabel: d ? d.head[0] : 'Chapter 1', title: d ? d.head[1] : '', subtitle: d ? d.head[2].replace(/\b(and|or|nor|but|the|a|an|of|in|on|at|to|for|with|as|from|by) /gi, '$1' + String.fromCharCode(160)) : '', epigraph: d ? d.head[3] : '', introLead, introClaims, introTail,
       minutes: d ? Math.round(d.words / 230) : '—', sectionCount: sections.length || '—',
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
@@ -889,7 +947,7 @@ class Component extends DCLogic {
       breakOne, tryBundle, bundleTf: s.bundleTf, bundleMsg: s.bundleTries ? (s.bundleTries > 2 ? 'Still holding, ' + s.bundleTries + ' tries in.' : 'It holds.') : '',
       colTracks, colTicks, colSel: colItems[s.col],
       hasNotes: !!(d && d.notes && d.notes.length),
-      notesList: ((d && d.notes) || []).map(x => ({ n: String(x.n), id: 'note-' + x.n, text: x.text, aria: 'Back to note ' + x.n + ' in the chapter', back: () => { const e = document.getElementById('fnref-' + x.n); if (e) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); } })),
+      noteGroups,
       fnShow: s.fn > 0, fnN: String(s.fn || ''), fnAria: 'Note ' + (s.fn || ''), fnText: (((d && d.notes) || []).find(x => x.n === s.fn) || { text: '' }).text,
       fnClose: () => this.setState({ fn: 0 }), fnAll: () => { const k = s.fn; this.setState({ fn: 0 }); const e = document.getElementById('note-' + k); if (e) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); },
       ...(() => { const mk = []; const k = mk.length ? mk[0][1] : 0; return { epiHasN: !!k, epiN: String(k || ''), epiId: 'fnref-' + k, epiAria: 'Note ' + k, epiOpen: () => this.setState({ fn: k }) }; })(),
@@ -1007,7 +1065,7 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 #ss-panel .ss-msg{font-size:14px;line-height:1.6;color:#a3a7ae;padding:10px 0 16px}
 #ss-panel a.ss-r{display:block;padding:16px 0;border-top:1px solid #23262d;color:inherit;text-decoration:none}
 #ss-panel a.ss-r:hover .ss-s{color:#f2efe9}
-#ss-panel .ss-w{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98;margin-bottom:6px}
+#ss-panel .ss-w{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98;margin-bottom:6px}
 #ss-panel .ss-s{font-family:'Newsreader',serif;font-size:18px;line-height:1.55;color:#c8c4bc}
 #ss-panel mark{background:#efcf98;color:#16171a;border-radius:3px;padding:0 2px}
 .ss-flash{animation:ssflash 3.2s ease 1;border-radius:6px}
