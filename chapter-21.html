@@ -944,7 +944,7 @@ class Component extends DCLogic {
       lPct: ((lNowOwn ? s.lAudioPct : (s.lTotal ? s.lPos / s.lTotal : 0)) * 100) + '%',
       progressPct: (s.progress * 100) + '%',
       hasData: false,
-      chapterLabel: d ? hd[0] : 'Chapter 21', title: d ? hd[1] : '', subtitle: d ? hd[2] : '',
+      chapterLabel: d ? hd[0] : 'Chapter 21', title: d ? hd[1] : '', subtitle: d ? hd[2].replace(' and Southern', ' and Southern') : '',
       epigraph: d ? hd[3] : '', epigraphBy: hasBy ? hd[4].slice(2) : '', introParas: d ? hd.slice(hasBy ? 5 : 4).map((t, i) => ({ segs: segsOf(t), isImage: false, ...(introFig[i] || {}) })) : [],
       minutes: d ? Math.round(d.words / 230) : '—', sectionCount: sections.length || '—',
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
