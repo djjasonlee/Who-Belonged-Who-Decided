@@ -89,7 +89,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">7</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">5</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">15</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
@@ -215,99 +215,100 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </figure>
           </sc-if>
 
-          <sc-if value="{{ b.isEngines }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Three engines of reform</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ enTabs }}" as="ent" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ ent.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ ent.border }};background:{{ ent.bg }};color:{{ ent.color }}">{{ ent.label }}</button>
-                </sc-for>
+          <sc-if value="{{ b.isIx }}" hint-placeholder-val="{{ false }}">
+            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ enSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ enSel.text }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Each engine produced prosperity, and each produced problems, because when a society increases in size and wealth it also increases in trouble.</div>
-            </div>
-          </sc-if>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
-          <sc-if value="{{ b.isMissouri }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Missouri, 1838–1839</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ moTabs }}" as="mot" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ mot.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ mot.border }};background:{{ mot.bg }};color:{{ mot.color }}">{{ mot.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ moSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ moSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Boggs’s own intentions remain uncertain. What followed does not.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ b.groups }}" as="g" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ g.headColor }}">{{ g.head }}</div>
+                      <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                        <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
+                            <sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ o.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isTemper }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The temperance movement</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ tmTabs }}" as="tmt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ tmt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ tmt.border }};background:{{ tmt.bg }};color:{{ tmt.color }}">{{ tmt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ tmSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ tmSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The Temperance Movement was the most successful reformation effort of the mid-19th century.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
+                  <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;max-width:680px">{{ b.statusText }}</div>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isStrategies }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Two strategies</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ tsTabs }}" as="tst" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ tst.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ tst.border }};background:{{ tst.bg }};color:{{ tst.color }}">{{ tst.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ tsSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ tsSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The two strategies did not end with them.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
+                    <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
+                      <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isRailroad }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Underground Railroad</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ ugTabs }}" as="ugt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ ugt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ ugt.border }};background:{{ ugt.bg }};color:{{ ugt.color }}">{{ ugt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ ugSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ ugSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Because of the heroic efforts of the Railroad, about one thousand African Americans reached freedom in the North each year.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasTimeline }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px solid #2c2f36;padding-top:14px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">{{ b.tlHead }}</div>
+                  <sc-for list="{{ b.tl }}" as="t" hint-placeholder-count="5">
+                    <div style="display:grid;grid-template-columns:minmax(96px,120px) 1fr;gap:4px 16px;align-items:baseline">
+                      <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#c8c4bc;font-variant-numeric:tabular-nums">{{ t.date }}</div>
+                      <div style="border-left:3px solid {{ t.color }};padding-left:12px;display:flex;flex-direction:column;gap:2px">
+                        <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ t.color }}">{{ t.track }}</span>
+                        <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.5;color:#dcd8d1">{{ t.text }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isSeneca }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The road to Seneca Falls</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ sfTabs }}" as="sft" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ sft.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ sft.border }};background:{{ sft.bg }};color:{{ sft.color }}">{{ sft.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ sfSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ sfSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">But even with Douglass’ and other prominent male support, women’s suffrage would not be realized for more than 70 years.</div>
+              <sc-for list="{{ b.notes }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ n.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ n.color }}">{{ n.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ n.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
+
+              <sc-if value="{{ b.hasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ b.challenge }}</div>
+                  <textarea aria-label="{{ b.challenge }}" value="{{ b.chVal }}" onChange="{{ b.chChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Your answer is saved in this browser only.</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ b.btns }}" as="bt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ bt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ bt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
 
@@ -465,7 +466,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, en: 0, mo: 0, tm: 0, ts: 0, ug: 0, sf: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
+  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, moI: 0, moWord: '', moEst: '', tmI: 0, tmGuess: '', tmDecade: '', ts: {}, sfI: 0, sfVote: '', sfYears: '', notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch15-notes') || '{}') }); } catch (e) {}
@@ -687,7 +688,6 @@ class Component extends DCLogic {
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
-    const tab = on => ({ bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
     const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c15-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
     const F = {
       timeline: img("reform-timeline", "1400/668", "760px", "Figure 15.1 · Reform and its opponents, 1829–1851, by the dates this chapter gives.", 'Figure by the author'),
@@ -710,17 +710,167 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+    // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
+    const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
+    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
+    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+
+    // 1. Missouri, 1838-1839: a dated sequence with two decisions.
+    const MO = [
+      { tab: 'July 4', date: 'July 4, 1838', text: 'At the Fourth of July celebration at Far West in 1838, Rigdon warned that any mob that came against them would find “between us and them a war of extermination, for we will follow them, till the last drop of their blood is spilled, or else they will have to exterminate us.” Missouri newspapers cited the speech for months as proof that the Saints meant war, and by September their neighbors wrote to the governor, now Boggs, warning of a coming war “which they are pleased to call a war of extermination.”' },
+      { tab: 'Oct. 25', date: 'October 25, 1838', text: 'That fall the violence ran both ways. Vigilantes attacked Latter-day Saint settlements, and Saint companies answered by burning dwellings and seizing goods. On October 25 a company of Saints charged what they took for an anti-Mormon mob at Crooked River. They had attacked a lawfully mustered state militia. Four men died, three of them Saints.' },
+      { tab: 'The order', date: 'October 27, 1838 · the order', text: 'Three days later Boggs wrote to his commanding general: “The Mormons must be treated as enemies, and must be exterminated or driven from the state if necessary for the public peace.” In 1838 the word could mean driving a people beyond the borders as well as destroying them, and federal officials had used it that way of Indian nations for a decade. The historian William G. Hartley put it plainly: for the Saints, “‘remove or be exterminated’ was not new.”' },
+      { tab: 'Oct. 30', date: 'October 30, 1838', text: 'On October 30, more than two hundred vigilantes rode into the Latter-day Saint settlement at Haun’s Mill and killed seventeen men and boys, eighteen by some counts. Hours later, a mother searching among the dead found her seven-year-old son, Alma, wounded and feigning death under a pile of bodies, where he had lain since being shot, afraid to move or make a sound until he heard her calling. No evidence shows that the attackers knew of the governor’s order. They did not need it.' },
+      { tab: 'Nov. 1', date: 'November 1, 1838', text: 'On November 1, Far West surrendered to some 2,500 state troops under Major General Samuel D. Lucas, who read the order aloud to the Saints’ negotiators. A court-martial sentenced Joseph Smith to be shot. The militia general ordered to carry out the sentence, Alexander Doniphan, refused and called it illegal.' },
+      { tab: '1839', date: '1839', text: 'Over the following months the Saints crossed some two hundred miles east to Quincy, Illinois, on foot and by wagon, or went by riverboat through St. Louis.' },
+      { tab: '1976', date: '1976', text: 'The order stood until 1976, when Missouri’s governor, Christopher S. Bond, rescinded it and expressed “deep regret for the injustice and undue suffering.”' }
+    ];
+    const moI = s.moI || 0, moWord = s.moWord || '', moEst = s.moEst || '';
+    const moCur = MO[moI], moWait = (moI === 2 && !moWord) || (moI === 5 && !moEst);
+    const moGroups = [ixSteps(MO, moI, k => this.setState({ moI: k }))];
+    if (moI === 2) moGroups.push({ head: 'Decide first · what could the word mean?', headColor: IXB, hasNote: true, note: 'Three days after Crooked River the governor wrote to his commanding general. Before you read the order, decide what “exterminated” could mean in 1838.', minW: '240px', opts: [
+      ixOpt('Destroying a people', '', moWord === 'destroy', () => this.setState({ moWord: 'destroy' })),
+      ixOpt('Driving a people beyond the borders as well as destroying them', '', moWord === 'both', () => this.setState({ moWord: 'both' }))] });
+    if (moI === 5) moGroups.push({ head: 'Estimate first · how many left Missouri?', headColor: IXB, hasNote: true, note: 'The Saints left Missouri over the following months. Estimate the number before you see the figures the chapter gives.', minW: '200px', opts: [
+      ixOpt('Fewer than five thousand', '', moEst === 'low', () => this.setState({ moEst: 'low' })),
+      ixOpt('Eight to ten thousand', '', moEst === 'mid', () => this.setState({ moEst: 'mid' })),
+      ixOpt('As many as fifteen thousand', '', moEst === 'high', () => this.setState({ moEst: 'high' }))] });
+    const moNotes = [];
+    if (moI === 2 && moWord) moNotes.push(ixNote('r', 'Boggs’s own intentions remain uncertain. What followed does not.'));
+    if (moI === 5 && moEst) moNotes.push(ixNote('r', 'How many left remains disputed: the Saints’ memorials to Congress claimed as many as fifteen thousand, and the editors of the Joseph Smith Papers estimate eight to ten thousand.'));
+    if (moI === 2 || moI === 5) moNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The order, the dates, and the figures are the chapter’s.'));
+    const moBtns = [];
+    if (!moWait && moI < MO.length - 1) moBtns.push({ label: 'Next: ' + MO[moI + 1].tab + ' →', onClick: () => this.setState({ moI: moI + 1 }) });
+    if (moI > 0) moBtns.push({ label: '← Go back', onClick: () => this.setState({ moI: moI - 1 }) });
+    if (moI > 0 || moWord || moEst) moBtns.push({ label: 'Start over', onClick: () => this.setState({ moI: 0, moWord: '', moEst: '' }) });
+    const MISSOURI = ixBase({
+      kicker: 'Interactive · Missouri, 1838–1839', title: 'Seven dates and one word', question: 'When does a state stop protecting a people and start removing them?',
+      intro: 'Step through the sequence. Two steps stop and ask you to decide before the chapter answers.',
+      hasChoices: true, groups: moGroups,
+      hasStatus: true, statusColor: IXG, statusHead: moCur.date,
+      statusText: moWait ? (moI === 2 ? 'Make your choice above to read the order.' : 'Make your estimate above to see the figures.') : moCur.text,
+      notes: moNotes,
+      ...(moI === MO.length - 1 ? ixChallenge('ix-mo', 'The chapter says Boggs’s own intentions remain uncertain. What evidence would settle what he meant, and would it change what happened at Haun’s Mill?') : {}),
+      hasButtons: moBtns.length > 0, btns: moBtns
+    });
+
+    // 2. Temperance: two estimates inside a four-step sequence.
+    const TM = [
+      { tab: '1830', date: '1830', text: 'By 1830 the average American adult drank more than seven gallons of pure alcohol a year, more than three times today’s figure.' },
+      { tab: 'The workday', date: 'The workday', text: 'Alcohol was normally consumed throughout the day, including while working. Having a beer or drink of whiskey at 10:00am was common.' },
+      { tab: 'The pulpit', date: 'The pulpit', text: 'Famed minister Lyman Beecher called intemperance “the sin of our land.”' },
+      { tab: '1851', date: '1851', text: 'By the 1850s, more than a dozen states had passed laws restricting the sale of alcohol, beginning with Maine in 1851.' }
+    ];
+    const tmI = s.tmI || 0, tmGuess = s.tmGuess || '', tmDec = s.tmDecade || '';
+    const tmCur = TM[tmI], tmWait = (tmI === 0 && !tmGuess) || (tmI === 3 && !tmDec);
+    const tmGroups = [ixSteps(TM, tmI, k => this.setState({ tmI: k }))];
+    if (tmI === 0) tmGroups.push({ head: 'Guess first · how much did one adult drink in a year?', headColor: IXB, hasNote: true, note: 'By 1830 Americans drank more than ever, in fashionable parlors as much as in taverns. Guess the yearly figure for the average adult, in pure alcohol.', minW: '180px', opts: [
+      ixOpt('About two gallons', '', tmGuess === 'two', () => this.setState({ tmGuess: 'two' })),
+      ixOpt('More than seven gallons', '', tmGuess === 'seven', () => this.setState({ tmGuess: 'seven' })),
+      ixOpt('More than twenty gallons', '', tmGuess === 'twenty', () => this.setState({ tmGuess: 'twenty' }))] });
+    if (tmI === 3) tmGroups.push({ head: 'Choose first · when did a state first restrict the sale of alcohol?', headColor: IXB, hasNote: true, note: 'Prohibition has roots well before the 1920s. Pick the decade in which the first state restricted the sale of alcohol.', minW: '140px', opts: [
+      ixOpt('The 1820s', '', tmDec === '1820s', () => this.setState({ tmDecade: '1820s' })),
+      ixOpt('The 1830s', '', tmDec === '1830s', () => this.setState({ tmDecade: '1830s' })),
+      ixOpt('The 1840s', '', tmDec === '1840s', () => this.setState({ tmDecade: '1840s' })),
+      ixOpt('The 1850s', '', tmDec === '1850s', () => this.setState({ tmDecade: '1850s' }))] });
+    const tmNotes = [];
+    if (tmI === 0 && tmGuess) tmNotes.push(ixNote('r', 'Potable water remained difficult to obtain in large quantities and nearly every social gathering, from birthdays to weddings, featured vast quantities of whiskey and hard apple cider.'));
+    if (tmI === 3 && tmDec) tmNotes.push(ixNote('i', 'The Temperance Movement was the most successful reformation effort of the mid-19th century.'));
+    if (tmI === 0 || tmI === 3) tmNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The figures revealed are the chapter’s.'));
+    const tmBtns = [];
+    if (!tmWait && tmI < TM.length - 1) tmBtns.push({ label: 'Next: ' + TM[tmI + 1].tab + ' →', onClick: () => this.setState({ tmI: tmI + 1 }) });
+    if (tmI > 0) tmBtns.push({ label: '← Go back', onClick: () => this.setState({ tmI: tmI - 1 }) });
+    if (tmI > 0 || tmGuess || tmDec) tmBtns.push({ label: 'Start over', onClick: () => this.setState({ tmI: 0, tmGuess: '', tmDecade: '' }) });
+    const TEMPER = ixBase({
+      kicker: 'Interactive · The temperance movement', title: 'How much was a nation drinking?', question: 'What makes a private habit into a public cause?',
+      intro: 'Guess the figure, then step through the workday, the pulpit, and the first state law.',
+      hasChoices: true, groups: tmGroups,
+      hasStatus: true, statusColor: IXG, statusHead: tmCur.date,
+      statusText: tmWait ? (tmI === 0 ? 'Make your guess above to see the figure.' : 'Choose a decade above to see the answer.') : tmCur.text,
+      notes: tmNotes,
+      hasButtons: tmBtns.length > 0, btns: tmBtns
+    });
+
+    // 3. Two strategies: sort the chapter's own passages between Walker and Douglass.
+    const TS = [
+      { k: 'p1', a: 'W', t: '_____ called his people to rise — and chastised them for their own servility while he did it.' },
+      { k: 'p2', a: 'W', t: '“Tell us no more about colonization,” _____ wrote, addressing White readers, “For America is as much our country as it is yours.”' },
+      { k: 'p3', a: 'W', t: '_____ reached for power.' },
+      { k: 'p4', a: 'D', t: '_____ chose the other road: the founding documents, moral suasion, the vote, every legal means — and respect earned in public.' },
+      { k: 'p5', a: 'D', t: '_____ founded his own paper, The North Star, in 1847, and he refused to settle for emancipation alone, urging free Black Americans to use petitions and every form of lawful protest to break slavery’s shackles and win equal standing.' },
+      { k: 'p6', a: 'D', t: 'Speaking at Rochester in July 1852, _____ asked what the Fourth of July could mean to the slave — and answered not by rejecting the Declaration but by holding the nation to it.' }
+    ];
+    const ts = s.ts || {}, tsN = TS.filter(x => ts[x.k]).length, tsDone = tsN === TS.length;
+    const tsName = v => v === 'W' ? 'Walker' : 'Douglass';
+    const tsGroups = TS.map((x, i) => ({ head: 'Passage ' + (i + 1) + ' of 6' + (tsDone ? (ts[x.k] === x.a ? ' · as the chapter has it' : ' · the chapter places this one with ' + tsName(x.a)) : ''), headColor: tsDone ? (ts[x.k] === x.a ? IXG : IXR) : IXB, hasNote: true, note: x.t, minW: '160px', opts: [
+      ixOpt('Walker', '', ts[x.k] === 'W', () => this.setState({ ts: { ...ts, [x.k]: 'W' } })),
+      ixOpt('Douglass', '', ts[x.k] === 'D', () => this.setState({ ts: { ...ts, [x.k]: 'D' } }))] }));
+    const tsRight = TS.filter(x => ts[x.k] === x.a).length;
+    const tsNotes = [ixNote('r', 'Walker and Frederick Douglass wanted the same thing and disagreed about how to get it, and the disagreement will return.')];
+    if (tsDone) tsNotes.push(ixNote('i', 'Walker reached for power; Douglass for morals and, increasingly, for law.'));
+    const TWOSTRAT = ixBase({
+      kicker: 'Interactive · Two strategies', title: 'Whose road is this?', question: 'When the goal is the same, what divides two men over how to reach it?',
+      intro: 'Every passage below is the chapter’s own, with the name removed. Place each one with Walker or with Douglass.',
+      hasChoices: true, groups: tsGroups,
+      hasStatus: true, statusColor: tsDone ? IXG : IXB,
+      statusHead: tsDone ? 'A century later' : 'Placed ' + tsN + ' of 6',
+      statusText: tsDone ? 'A century later, the same argument ran between Malcolm X and Martin Luther King Jr., and it is running still. You placed ' + tsRight + ' of 6 as the chapter does.' : 'Place every passage to open the last step.',
+      notes: tsNotes,
+      ...(tsDone ? ixChallenge('ix-ts', 'The chapter asks which method has worked best — in the women’s movement, the civil rights movement, or any campaign since. Which, and how would you know?') : {}),
+      hasButtons: tsN > 0, btns: [{ label: 'Start over', onClick: () => this.setState({ ts: {} }) }]
+    });
+
+    // 4. The road to Seneca Falls: a five-step sequence with two decisions.
+    const SF = [
+      { tab: '1840', date: '1840 · London', text: 'In 1840, Elizabeth Cady Stanton traveled to London, England to attend the World AntiSlavery Convention. There, Stanton met Lucretia Mott, a founder of the Philadelphia Female Anti-Slavery Society. During the first few days of the Convention, male delegates debated whether women should take part in the massive gathering. After women were relegated to separate meetings, Mott and Stanton discussed the hypocrisy of gender discrimination existing within a movement dedicated to universal equality, and decided to hold a convention about women’s rights upon their return home.' },
+      { tab: '1848', date: '1848 · Seneca Falls', text: 'There Stanton presented the Declaration of Sentiments, modeled on the Declaration of Independence. But the document added “women” to Jefferson’s axiom, “all men are created equal,” and in place of Jefferson’s list of crimes by George III, it indicted the “injuries and usurpations on the part of man toward woman.”' },
+      { tab: 'The vote', date: 'The vote', text: 'The vote headed the list of grievances, a right men had never let women exercise. It was at this moment during the Seneca Falls Convention that a significant amount of opposition was raised. For many women, the right to vote was a radical, overreaching proposition that threatened to discredit the entire movement.' },
+      { tab: 'Douglass', date: 'Douglass', text: 'But Frederick Douglass, who had been invited to participate in the convention, addressed the conflicted crowd and echoed Stanton’s demand for women’s suffrage. Days later he wrote in The North Star, “In respect to political rights, we hold woman to be justly entitled to all we claim for man. We go farther, and express our conviction that all political rights which it is expedient for man to exercise, it is equally so for women.”' },
+      { tab: 'After', date: 'After Seneca Falls', text: 'But even with Douglass’ and other prominent male support, women’s suffrage would not be realized for more than 70 years.' }
+    ];
+    const sfI = s.sfI || 0, sfVote = s.sfVote || '', sfYears = s.sfYears || '';
+    const sfCur = SF[sfI], sfWait = (sfI === 2 && !sfVote) || (sfI === 4 && !sfYears);
+    const sfGroups = [ixSteps(SF, sfI, k => this.setState({ sfI: k }))];
+    if (sfI === 2) sfGroups.push({ head: 'Decide first · which demand drew significant opposition?', headColor: IXB, hasNote: true, note: 'The Declaration of Sentiments went after inequality in all its parts: women locked out of education and most work, husbands in control of their wives’ property, wages, and, after a breakup, children, the married woman’s legal identity swallowed by her husband’s, and the home assigned to women as their “sphere of action.”', minW: '140px', opts: [
+      ixOpt('Education', '', sfVote === 'ed', () => this.setState({ sfVote: 'ed' })),
+      ixOpt('Property', '', sfVote === 'prop', () => this.setState({ sfVote: 'prop' })),
+      ixOpt('Wages', '', sfVote === 'wage', () => this.setState({ sfVote: 'wage' })),
+      ixOpt('The vote', '', sfVote === 'vote', () => this.setState({ sfVote: 'vote' }))] });
+    if (sfI === 4) sfGroups.push({ head: 'Predict first · how long until women’s suffrage was realized?', headColor: IXB, hasNote: true, note: 'Douglass and other prominent men had backed the demand at Seneca Falls. Predict how long the country took.', minW: '160px', opts: [
+      ixOpt('Within 10 years', '', sfYears === '10', () => this.setState({ sfYears: '10' })),
+      ixOpt('About 30 years', '', sfYears === '30', () => this.setState({ sfYears: '30' })),
+      ixOpt('More than 70 years', '', sfYears === '70', () => this.setState({ sfYears: '70' }))] });
+    const sfNotes = [];
+    if (sfI === 2 && sfVote) sfNotes.push(ixNote('i', 'The early women’s movement rallied around equal rights, and equal rights meant a claim on every definition of freedom the country recognized.'));
+    if (sfI === 2 || sfI === 4) sfNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The answers revealed are the chapter’s.'));
+    const sfBtns = [];
+    if (!sfWait && sfI < SF.length - 1) sfBtns.push({ label: 'Next: ' + SF[sfI + 1].tab + ' →', onClick: () => this.setState({ sfI: sfI + 1 }) });
+    if (sfI > 0) sfBtns.push({ label: '← Go back', onClick: () => this.setState({ sfI: sfI - 1 }) });
+    if (sfI > 0 || sfVote || sfYears) sfBtns.push({ label: 'Start over', onClick: () => this.setState({ sfI: 0, sfVote: '', sfYears: '' }) });
+    const SENECA = ixBase({
+      kicker: 'Interactive · The road to Seneca Falls', title: 'From London to the vote', question: 'Which demand was too much for a movement built on equal rights?',
+      intro: 'Step from the London convention of 1840 to Seneca Falls and after. Two steps ask you to decide before the chapter answers.',
+      hasChoices: true, groups: sfGroups,
+      hasStatus: true, statusColor: IXG, statusHead: sfCur.date,
+      statusText: sfWait ? (sfI === 2 ? 'Make your choice above to see the chapter’s answer.' : 'Make your prediction above to see the answer.') : sfCur.text,
+      notes: sfNotes,
+      hasButtons: sfBtns.length > 0, btns: sfBtns
+    });
+
     const inserts = {
-      'Context, 1820 — Three Engines': { pre: [F.timeline], 0: [{ isEngines: true }] },
-      'A War of Extermination': { 0: [F.boggs], 1: [F.order], 3: [{ isMissouri: true }] },
+      'Context, 1820 — Three Engines': { pre: [F.timeline] },
+      'A War of Extermination': { 0: [F.boggs], 1: [F.order], 3: [MISSOURI] },
       'Zion in Jackson County': { 1: [F.printing] },
       'Washington and Nauvoo': { 1: [F.temple, F.ticket] },
-      'The Temperance Movement': { pre: [F.alcohol], 0: [F.drunkard, { isTemper: true }] },
+      'The Temperance Movement': { pre: [F.alcohol], 0: [F.drunkard, TEMPER] },
       'Immediatism': { 0: [F.walker], 1: [F.liberator] },
-      'Two Strategies': { pre: [F.douglass], 0: [{ isStrategies: true }] },
-      'African American Abolitionists': { 0: [F.tubman], 1: [{ isRailroad: true }] },
+      'Two Strategies': { pre: [F.douglass], 0: [TWOSTRAT] },
+      'African American Abolitionists': { 0: [F.tubman] },
       'La Amistad': { 0: [F.cinquez] },
-      'The Seneca Falls Convention': { pre: [F.sentiments], 0: [{ isSeneca: true }] }
+      'The Seneca Falls Convention': { pre: [F.sentiments], 0: [SENECA] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
@@ -750,14 +900,6 @@ class Component extends DCLogic {
     const toc = tocRaw.map(t => ({ ...t, mark: t.mark || '', close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
-    const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
-    const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
-    const enData = [["The market", "The first was the Market Revolution, the subject of an earlier chapter, which carried most Americans out of a world where three of every four families grew enough to feed themselves and little more, and into a world of wages, cash, and the first business class — Americans who could spend money on anything they wanted, because for the first time they had money to spend."], ["The vote", "The second was the democratization of politics: the property tests fell, the franchise opened to nearly all white men, and an orphan from the Carolina backcountry became president, the country’s first zero-to-hero story."], ["The people", "The third was people — a boom in population and, by the 1840s, the largest wave of immigration the nation had yet seen."]];
-    const moData = [["July 4", "At the Fourth of July celebration at Far West in 1838, Rigdon warned that any mob that came against them would find “between us and them a war of extermination, for we will follow them, till the last drop of their blood is spilled, or else they will have to exterminate us.”"], ["Oct. 25", "On October 25 a company of Saints charged what they took for an anti-Mormon mob at Crooked River. They had attacked a lawfully mustered state militia."], ["The order", "Three days later Boggs wrote to his commanding general: “The Mormons must be treated as enemies, and must be exterminated or driven from the state if necessary for the public peace.”"], ["Oct. 30", "On October 30, more than two hundred vigilantes rode into the Latter-day Saint settlement at Haun’s Mill and killed seventeen men and boys, eighteen by some counts."], ["Nov. 1", "On November 1, Far West surrendered to some 2,500 state troops under Major General Samuel D. Lucas, who read the order aloud to the Saints’ negotiators."], ["1839", "Over the following months the Saints crossed some two hundred miles east to Quincy, Illinois, on foot and by wagon, or went by riverboat through St. Louis."], ["1976", "The order stood until 1976, when Missouri’s governor, Christopher S. Bond, rescinded it and expressed “deep regret for the injustice and undue suffering.”"]];
-    const tmData = [["1830", "By 1830, the average American adult consumed more than seven gallons of pure alcohol annually."], ["The workday", "Alcohol was normally consumed throughout the day, including while working."], ["The pulpit", "Famed minister Lyman Beecher called intemperance “the sin of our land.”"], ["1851", "By the 1850s, more than a dozen states had passed laws restricting the sale of alcohol, beginning with Maine in 1851."]];
-    const tsData = [["Walker", "Walker called his people to rise — and chastised them for their own servility while he did it."], ["Douglass", "Douglass, who escaped slavery in Maryland in 1838, was discovered by Garrison at an antislavery meeting on Nantucket in 1841, and became the movement’s most powerful speaker, chose the other road: the founding documents, moral suasion, the vote, every legal means — and respect earned in public."], ["A century later", "A century later, the same argument ran between Malcolm X and Martin Luther King Jr., and it is running still."]];
-    const ugData = [["The words", "Guides were known as conductors, safehouses were stations, and the runaways were called passengers."], ["The route", "“Trains” northward were conducted at night, using the stars to navigate."], ["The signals", "Safehouses, which were often owned by sympathetic Whites, used different signals, usually porchlights or chimney smoke, to communicate whether or not the passengers were safe to stay."], ["The danger", "The fugitives and conductors of the Underground Railroad faced constant threats from being tracked and captured by slave catchers and bounty hunters, who used bloodhounds to pursue the runaways."], ["Tubman", "Harriet Tubman, herself an escaped slave, became the Underground Railroad’s most famous conductor, making roughly thirteen journeys back into the South."]];
-    const sfData = [["1840", "After women were relegated to separate meetings, Mott and Stanton discussed the hypocrisy of gender discrimination existing within a movement dedicated to universal equality, and decided to hold a convention about women’s rights upon their return home."], ["1848", "There Stanton presented the Declaration of Sentiments, modeled on the Declaration of Independence."], ["The vote", "For many women, the right to vote was a radical, overreaching proposition that threatened to discredit the entire movement."], ["Douglass", "But Frederick Douglass, who had been invited to participate in the convention, addressed the conflicted crowd and echoed Stanton’s demand for women’s suffrage."]];
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
@@ -818,12 +960,6 @@ class Component extends DCLogic {
       minutes: d ? Math.round(d.words / 230) : '—', sectionCount: sections.length || '—',
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
-      enTabs: tlTabs(enData, 'en'), enSel: sel(enData, 'en'),
-      moTabs: tlTabs(moData, 'mo'), moSel: sel(moData, 'mo'),
-      tmTabs: tlTabs(tmData, 'tm'), tmSel: sel(tmData, 'tm'),
-      tsTabs: tlTabs(tsData, 'ts'), tsSel: sel(tsData, 'ts'),
-      ugTabs: tlTabs(ugData, 'ug'), ugSel: sel(ugData, 'ug'),
-      sfTabs: tlTabs(sfData, 'sf'), sfSel: sel(sfData, 'sf'),
       hasNotes: !!(d && d.notes && d.notes.length),
       noteGroups,
       fnShow: s.fn > 0, fnN: String(s.fn || ''), fnAria: 'Note ' + (s.fn || ''), fnText: (((d && d.notes) || []).find(x => x.n === s.fn) || { text: '' }).text,
