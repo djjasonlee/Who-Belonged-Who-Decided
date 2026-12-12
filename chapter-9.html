@@ -44,11 +44,17 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 ::selection{background:#efcf98;color:#16171a}
 ::highlight(lread){background-color:transparent;color:#ffdc8f;text-shadow:0 0 14px rgba(255,196,96,.9),0 0 4px rgba(255,196,96,.7)}
 .ix button{transition:box-shadow .25s ease,transform .25s ease}
-.ix button:hover,.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.ix button:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .lx button,.lx a,.gl{transition:box-shadow .25s ease,transform .25s ease}
-.lx button:hover,.lx button:focus-visible,.lx a:hover,.lx a:focus-visible,.gl:hover,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.lx button:focus-visible,.lx a:focus-visible,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.lx button:hover,.lx a:hover,.gl:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .hb{transition:box-shadow .25s ease,transform .25s ease}
-.hb:hover,.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}
+.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}@media (hover:hover){.hb:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}}
+/* Phones: thumb-sized targets in figures; small timeline markers get a larger invisible hit area. */
+@media (pointer:coarse),(max-width:640px){.ix button:not(.tlm):not(.fn){min-height:44px}}
+.tlm::after{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+.ix-swipe{display:none}@media (max-width:960px){.ix-swipe{display:block}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+textarea::placeholder{color:#8c9199;opacity:1}
 </style>
 </helmet>
 
@@ -213,13 +219,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
               <div style="display:flex;flex-direction:column;gap:8px">
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div role="heading" aria-level="3" style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
                 <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d0744d;margin-right:6px"></span>Interpretation</span>
               </div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
@@ -231,7 +237,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                       <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
                         <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
                       </sc-if>
-                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                      <div role="group" aria-label="{{ g.head }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
                         <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
                           <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
                             <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
@@ -244,6 +250,9 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-if>
 
+              <sc-if value="{{ b.hasEcho }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;color:#a3a7ae">{{ b.echo }}</div>
+              </sc-if>
               <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
                   <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
@@ -254,6 +263,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
                 <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
                   <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <sc-if value="{{ b.tableWide }}" hint-placeholder-val="{{ false }}"><div class="ix-swipe" style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae;margin:-4px 0 10px">Swipe sideways to see every column →</div></sc-if>
                   <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
                     <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
                       <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
@@ -308,7 +318,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isCamden }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Camden, August 16, 1780</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 9.11 · Camden, August 16, 1780</div>
               <sc-for list="{{ cmRows }}" as="cw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -319,12 +329,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">The militia broke on the first British volley and fled, while the Maryland and Delaware Continentals under Johann de Kalb stood their ground.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 29.</div>
             </div>
           </sc-if>
 
           <sc-if value="{{ b.isKings }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Kings Mountain, October 7, 1780</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 9.12 · Kings Mountain, October 7, 1780</div>
               <sc-for list="{{ kmRows }}" as="kw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -335,12 +346,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">The battle that followed had almost no British army in it. The only British officer present, Major Patrick Ferguson, commanded the Loyalists.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 32.</div>
             </div>
           </sc-if>
 
           <sc-if value="{{ b.isCowpens }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Cowpens, January 17, 1781</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 9.13 · Cowpens, January 17, 1781</div>
               <sc-for list="{{ cpRows }}" as="pw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -351,6 +363,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">The fighting ended by eight in the morning.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 37.</div>
             </div>
           </sc-if>
 
@@ -720,31 +733,33 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
-    const tab = on => ({ bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
-    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c9-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
+    const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
+    const tab = on => ({ pressed: on, bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
+    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c9-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? (/^(Chart|Figure) by the author/.test(credit) ? credit : 'Credit: ' + credit) : '', hasCredit: !!credit });
     const F = {
       trego: img('trego-valley-forge', '1200/616', '760px', 'Figure 9.3 · William B. T. Trego, The March to Valley Forge, December 19, 1777, painted in 1883, more than a century after the winter it shows.', 'Museum of the American Revolution, via Wikimedia Commons. Public domain'),
       reduced: img('colonies-reduced', '1400/2225', '460px', 'Figure 9.4 · The Colonies Reduced and Its Companion, etching and engraving, frontispiece to John Almon’s Political Register, London, December 1768. The upper image follows a design Benjamin Franklin conceived in 1766, while he lobbied for repeal of the Stamp Act: Britannia sits beside her severed limbs, labeled Virginia, Pennsylvania, New York, and New England. In the lower satire, America runs into the arms of Louis XV of France.', 'The Metropolitan Museum of Art, Bequest of Charles Allen Munn, 1924. Public domain'),
       leutze: img('leutze-crossing', '1400/816', '820px', 'Figure 9.1 · Emanuel Leutze, Washington Crossing the Delaware, 1851, painted seventy-five years after the crossing. It is the nineteenth century’s picture of the night, not a record of it.', 'The Metropolitan Museum of Art, Gift of John Stewart Kennedy, 1897'),
-      rifle: img('rifle-vs-smoothbore', '1400/437', '820px', 'Figure 9.2 · Why the riflemen could reach Burgoyne’s officers: the long rifle carried two to three times as far as the musket.', 'Figure by the author'),
-      forces: img('yorktown-forces', '1400/854', '720px', 'Figure 9.6 · The siege came down to arithmetic: some seventeen thousand allied troops (Washington’s Continentals, Rochambeau’s French regulars, and Lafayette’s corps) against eight to nine thousand under Cornwallis.', 'Figure by the author'),
+      rifle: img('rifle-vs-smoothbore', '1400/437', '820px', 'Figure 9.2 · Why the riflemen could reach Burgoyne’s officers: the long rifle carried two to three times as far as the musket.', 'Chart by the author from the chapter’s figures. Source: note 13.'),
+      forces: img('yorktown-forces', '1400/854', '720px', 'Figure 9.6 · The siege came down to arithmetic: some seventeen thousand allied troops (Washington’s Continentals, Rochambeau’s French regulars, and Lafayette’s corps) against eight to nine thousand under Cornwallis.', 'Chart by the author from the chapter’s figures. Source: note 41.'),
       hills: img('hills-yorktown-plan', '1400/2126', '560px', 'Figure 9.5 · Plan of York Town and Gloucester in Virginia, 1781, by John Hills, surveyor: the works Cornwallis built and lost. Its title calls the besiegers “the Combined Army of French and Rebels.”', 'Library of Congress, Geography and Map Division'),
       brant: img('brant-romney', '1400/1781', '560px', 'Figure 9.8 · Joseph Brant, Mohawk leader, in a mezzotint by John Raphael Smith, published 1779, after George Romney’s portrait of about 1776. It shows him as London wanted to see him.', 'Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-15712'),
       abigail: img('abigail-adams-stuart', '1400/1716', '520px', 'Figure 9.7 · Gilbert Stuart, Abigail Smith Adams (Mrs. John Adams), 1800/1815, oil on canvas. Stuart painted her more than two decades after she urged John to “Remember the Ladies.”', 'National Gallery of Art, Washington, Gift of Mrs. Robert Homans, 1954.7.2'),
       deverger: img('de-verger-soldiers', '1400/854', '820px', 'Figure 9.9 · Four soldiers at Yorktown, 1781, in a watercolor by Jean Baptiste Antoine de Verger, a French officer. The man at left serves in the First Rhode Island Regiment, whose ranks the state recruited from the enslaved. The artist’s rendering of his face is a Frenchman’s, not the soldier’s own.', 'Anne S.K. Brown Military Collection, Brown University Library, via the Library of Congress, World Digital Library'),
-      counts: img('african-americans-counts', '1400/830', '760px', 'Figure 9.10 · African Americans’ choices in the war, as the chapter counts them: more than five thousand with the Patriots, an estimated twenty thousand to the British lines, and Jefferson’s claim of thirty thousand fleeing in Virginia in 1781 alone. Estimates and a claim, not tallies.', 'Figure by the author')
+      counts: img('african-americans-counts', '1400/830', '760px', 'Figure 9.10 · African Americans’ choices in the war, as the chapter counts them: more than five thousand with the Patriots, an estimated twenty thousand to the British lines, and Jefferson’s claim of thirty thousand fleeing in Virginia in 1781 alone. Estimates and a claim, not tallies.', 'Chart by the author from the chapter’s figures. Source: notes 55 and 56.')
     };
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
     // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
-    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#d0744d';
     const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
     const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
-    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    // Echo the reader's answer beside the record's once a guess is made, as the witness figures do.
+    const ixEcho = (mine, rec, who) => mine ? { hasEcho: true, echo: 'You said: ' + mine + ' · ' + (mine === rec ? (who || 'The record') + ' agrees' : (who || 'The record') + ': ' + rec) } : { hasEcho: false, echo: '' };
+    const ixBase = o => ({ isIx: true, hasEcho: false, echo: '', hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o, tableWide: !!o.tableMin && o.tableMin !== '0' });
     const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
-    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    const ixSteps = (list, i, go) => ({ head: 'Step ' + (i + 1) + ' of ' + list.length, headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
     // 1. Benedict Arnold, 1777-1781.
     const AR = [
       { tab: 'Saratoga, 1777', date: 'Saratoga, 1777', text: 'Gates reluctantly provided Arnold with a mere two thousand of the twelve thousand available and with a warning that should Arnold need reinforcements, they would not be available. Capitalizing on the confusion of the British soldiers, Arnold charged into the chaos of devastating artillery and grape shot (a cannon-fired spray of iron balls).' },
@@ -773,13 +788,14 @@ class Component extends DCLogic {
     }
     if (arI === 0) arNotes.push(ixNote('s', 'The three answers are the activity’s. The numbers are the chapter’s.'));
     const arBtns = [];
-    if (!arWait && arI < AR.length - 1) arBtns.push({ label: 'Next: ' + AR[arI + 1].tab + ' →', onClick: () => this.setState({ arI: arI + 1 }) });
     if (arI > 0) arBtns.push({ label: '← Go back', onClick: () => this.setState({ arI: arI - 1 }) });
+    if (!arWait && arI < AR.length - 1) arBtns.push({ label: 'Next: ' + AR[arI + 1].tab + ' →', onClick: () => this.setState({ arI: arI + 1 }) });
     if (arI > 0 || arG || arM) arBtns.push({ label: 'Start over', onClick: () => this.setState({ arI: 0, arG: '', arM: '' }) });
+    const arEcho = arI === 0 ? ixEcho({ '2': 'Two thousand', '6': 'Six thousand', '12': 'All twelve thousand' }[arG], 'Two thousand') : arI === 4 ? ixEcho({ name: 'His name on it', none: 'No monument at all', deed: 'The deed without the name' }[arM], 'The deed without the name', 'The monument') : ixEcho('', '');
     const ARNOLD = ixBase({
       kicker: 'Interactive · Benedict Arnold, 1777–1781', title: 'The deed without the man', question: 'Who decides whose name belongs in the story of a revolution?',
       intro: 'Follow him from Saratoga to Richmond, then decide what the battlefield should say about him.',
-      hasChoices: true, groups: arGroups,
+      hasChoices: true, groups: arGroups, ...arEcho,
       hasStatus: true, statusColor: IXG, statusHead: arCur.date,
       statusText: arWait ? (arI === 0 ? 'Make your guess above to read the battle.' : 'Make your choice above to see what the victors decided.') : arCur.text,
       notes: arNotes,
@@ -800,7 +816,7 @@ class Component extends DCLogic {
     const wm = s.wm || {}, wmV = s.wmV || '';
     const wmN = WM.filter(x => wm[x.k]).length, wmDone = wmN === WM.length;
     const wmLab = v => (WMP.find(p => p[0] === v) || ['', ''])[1];
-    const wmGroups = WM.map((x, i) => ({ head: 'Item ' + (i + 1) + ' of 6' + (wmDone ? (wm[x.k] === x.a ? ' · as the chapter has it' : ' · the chapter places this under ' + wmLab(x.a)) : ''), headColor: wmDone ? (wm[x.k] === x.a ? IXG : IXR) : IXB, hasNote: true, note: x.t, minW: '140px', opts: WMP.map(([v, label]) => ixOpt(label, '', wm[x.k] === v, () => this.setState({ wm: { ...wm, [x.k]: v } }))) }));
+    const wmGroups = [3, 5, 1, 4, 0, 2].map(j => WM[j]).map((x, i) => ({ head: 'Item ' + (i + 1) + ' of 6' + (wmDone ? (wm[x.k] === x.a ? ' · as the chapter has it' : ' · the chapter places this under ' + wmLab(x.a)) : ''), headColor: wmDone ? (wm[x.k] === x.a ? IXG : IXR) : IXB, hasNote: true, note: x.t, minW: '140px', opts: WMP.map(([v, label]) => ixOpt(label, '', wm[x.k] === v, () => this.setState({ wm: { ...wm, [x.k]: v } }))) }));
     if (wmDone) wmGroups.push({ head: 'Predict · could any women vote after the war?', headColor: IXB, hasNote: true, note: 'By the end of the war, women’s sense of self-worth had grown immensely. Predict what that meant for the vote.', minW: '150px', opts: [
       ixOpt('Yes, somewhere', '', wmV === 'y', () => this.setState({ wmV: 'y' })),
       ixOpt('No, nowhere', '', wmV === 'n', () => this.setState({ wmV: 'n' }))] });
@@ -814,7 +830,7 @@ class Component extends DCLogic {
     const WOMEN = ixBase({
       kicker: 'Interactive · Women’s war', title: 'Four kinds of war work', question: 'What did a war fought for liberty change for the women who fought it?',
       intro: 'Place each kind of work where the chapter puts it, then make one prediction.',
-      hasChoices: true, groups: wmGroups,
+      hasChoices: true, groups: wmGroups, ...ixEcho(wmDone ? { y: 'Yes, somewhere', n: 'No, nowhere' }[wmV] : '', 'Yes, somewhere'),
       hasStatus: true, statusColor: wmDone && wmV ? IXG : IXB,
       statusHead: wmDone ? (wmV ? 'After the war' : 'Sorted, with ' + wmRight + ' of 6 as the chapter has them') : 'Sorted ' + wmN + ' of 6',
       statusText: wmDone ? (wmV ? 'By the end of the war, women’s sense of self-worth had grown immensely.' : 'Make the prediction below.') : 'Sort every item to go on.',
@@ -842,13 +858,13 @@ class Component extends DCLogic {
       sxNotes.push(ixNote('s', 'The two answers are the activity’s. The treaty and its result are the chapter’s.'));
     }
     const sxBtns = [];
-    if (!sxWait && sxI < SX.length - 1) sxBtns.push({ label: 'Next: ' + SX[sxI + 1].tab + ' →', onClick: () => this.setState({ sxI: sxI + 1 }) });
     if (sxI > 0) sxBtns.push({ label: '← Go back', onClick: () => this.setState({ sxI: sxI - 1 }) });
+    if (!sxWait && sxI < SX.length - 1) sxBtns.push({ label: 'Next: ' + SX[sxI + 1].tab + ' →', onClick: () => this.setState({ sxI: sxI + 1 }) });
     if (sxI > 0 || sxP) sxBtns.push({ label: 'Start over', onClick: () => this.setState({ sxI: 0, sxP: '' }) });
     const SIX = ixBase({
       kicker: 'Interactive · The Six Nations divide', title: 'A confederacy choosing sides', question: 'What does an alliance buy a nation that is not at the table?',
       intro: 'Follow the Confederacy from neutrality to the treaty, and predict the ending before you read it.',
-      hasChoices: true, groups: sxGroups,
+      hasChoices: true, groups: sxGroups, ...ixEcho(sxI === 3 ? { keep: 'They kept their lands', lost: 'They lost them along with the nations that fought against the Patriots' }[sxP] : '', 'They lost them along with the nations that fought against the Patriots'),
       hasStatus: true, statusColor: IXG, statusHead: sxCur.date,
       statusText: sxWait ? 'Make your prediction above to read the treaty.' : sxCur.text,
       notes: sxNotes,
@@ -882,13 +898,14 @@ class Component extends DCLogic {
     }
     if (rkI === 3 || rkI === 4) rkNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The offer, the answer and the figures are the chapter’s.'));
     const rkBtns = [];
-    if (!rkWait && rkI < RK.length - 1) rkBtns.push({ label: 'Next: ' + RK[rkI + 1].tab + ' →', onClick: () => this.setState({ rkI: rkI + 1 }) });
     if (rkI > 0) rkBtns.push({ label: '← Go back', onClick: () => this.setState({ rkI: rkI - 1 }) });
+    if (!rkWait && rkI < RK.length - 1) rkBtns.push({ label: 'Next: ' + RK[rkI + 1].tab + ' →', onClick: () => this.setState({ rkI: rkI + 1 }) });
     if (rkI > 0 || rkP || rkG) rkBtns.push({ label: 'Start over', onClick: () => this.setState({ rkI: 0, rkP: '', rkG: '' }) });
+    const rkEcho = rkI === 3 ? ixEcho({ y: 'They said yes', n: 'They said no' }[rkP], 'They said no') : rkI === 4 ? ixEcho({ p: 'The Patriots', b: 'The British' }[rkG], 'The British') : ixEcho('', '');
     const RANKS = ixBase({
       kicker: 'Interactive · Black soldiers and the Patriot ranks', title: 'Which army would have them', question: 'When both sides offer freedom, what is the offer actually worth?',
       intro: 'Step through the army’s changes of mind. Two steps ask you to decide before the chapter answers.',
-      hasChoices: true, groups: rkGroups,
+      hasChoices: true, groups: rkGroups, ...rkEcho,
       hasStatus: true, statusColor: IXG, statusHead: rkCur.date,
       statusText: rkWait ? (rkI === 3 ? 'Make your prediction above to see their answer.' : 'Make your guess above to see the figures.') : rkCur.text,
       notes: rkNotes,
@@ -899,16 +916,17 @@ class Component extends DCLogic {
       'Valley Forge': { 0: [F.trego] },
       'The Other Battlefield': { 0: [F.reduced] },
       'Crossing the Delaware': { 0: [F.leutze] },
-      'Saratoga': { 0: [F.rifle], 2: [ARNOLD] },
+      'Saratoga': { pre: [ARNOLD], 0: [F.rifle] },
       'Clinton’s Gamble': { 3: [{ isCamden: true }], 5: [{ isKings: true }] },
       'The Swamp Fox': { 2: [{ isCowpens: true }] },
       'Yorktown': { 0: [F.hills, F.forces] },
-      'Women and the Revolution': { 1: [WOMEN], 2: [F.abigail] },
-      'Native Nations and the Revolution': { 0: [F.brant, SIX] },
-      'African Americans and the Revolution': { 2: [F.deverger, RANKS], 3: [F.counts] }
+      'Women and the Revolution': { 0: [WOMEN], 2: [F.abigail] },
+      'Native Nations and the Revolution': { pre: [SIX], 0: [F.brant] },
+      'African Americans and the Revolution': { 1: [RANKS], 2: [F.deverger], 3: [F.counts] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
+      ((inserts[sec.title] || {}).pre || []).forEach(w => blocks.push(w));
       sec.paras.forEach((p, j) => {
         const last = blocks[blocks.length - 1];
         if (p.startsWith('— ') && last && last.isP) blocks[blocks.length - 1] = { isQuote: true, text: last.text, by: p.slice(2) };
@@ -927,9 +945,9 @@ class Component extends DCLogic {
     const toc = tocRaw.map(t => ({ ...t, close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
-    const cmRows = barRows([['Gates’s army', 3700, 'nearly 3,700', B], ['British under Cornwallis', 2200, 'roughly 2,200', R], ['American losses', 1000, 'above a thousand', B], ['British casualties', 333, 'a third of that', R]], 3700);
-    const kmRows = barRows([['Patriot militia, the Overmountain Men', 900, 'roughly nine hundred', B], ['Loyalist militia under Ferguson', 1000, 'more than a thousand', R], ['Patriot losses', 100, 'under a hundred', B], ['Loyalist casualties, including prisoners', 1000, 'over a thousand', R]], 1000);
-    const cpRows = barRows([['American casualties', 150, 'under 150', B], ['British losses, including prisoners', 870, 'approaching 870', R]], 870);
+    const cmRows = barRows([['Gates’s army', 3700, 'nearly 3,700 men', B], ['British under Cornwallis', 2200, 'roughly 2,200 men', R], ['American losses', 1000, 'above a thousand men', B], ['British casualties', 333, 'a third of that', R]], 3700);
+    const kmRows = barRows([['Patriot militia, the Overmountain Men', 900, 'roughly nine hundred men', B], ['Loyalist militia under Ferguson', 1000, 'more than a thousand men', R], ['Patriot losses', 100, 'under a hundred men', B], ['Loyalist casualties, including prisoners', 1000, 'over a thousand men', R]], 1000);
+    const cpRows = barRows([['American casualties', 150, 'under 150 men', B], ['British losses, including prisoners', 870, 'approaching 870 men', R]], 870);
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
@@ -1195,6 +1213,55 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 })();
 </script>
 <!-- site-search:end -->
+<script>
+// Phones: when a step button shortens a figure, bring the figure back into view instead of leaving the reader in the next section.
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    var card = b.closest('.ix');
+    var done = false;
+    function check() {
+      if (done) return; var r = card.getBoundingClientRect();
+      if (r.top < 0 && r.bottom < window.innerHeight * 0.5) {
+        done = true; var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.scrollY + r.top - 16, behavior: still ? 'auto' : 'smooth' });
+      }
+    }
+    [30, 120, 300].forEach(function (t) { setTimeout(check, t); });
+  }, true);
+})();
+</script>
+<script>
+// Screen readers: after a figure changes, read out the text that just appeared (the answer, the record, the next step).
+(function () {
+  var live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  function lines(card) {
+    var out = [], w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!n.textContent.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement; if (!p || p.closest('button,textarea,label,[aria-hidden="true"]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var n; while ((n = w.nextNode())) out.push(n.textContent.trim()); return out;
+  }
+  function watch(card) {
+    var before = {}; lines(card).forEach(function (t) { before[t] = 1; });
+    clearTimeout(card._ixT);
+    card._ixT = setTimeout(function () {
+      var fresh = lines(card).filter(function (t) { return !before[t]; });
+      if (!fresh.length) return; var msg = fresh.join(' ');
+      if (msg.length > 700) msg = msg.slice(0, 700).replace(/\s\S*$/, '') + '…';
+      live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60);
+    }, 400);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    watch(b.closest('.ix'));
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var r = e.target.closest && e.target.closest('.ix input[type="range"]'); if (r) watch(r.closest('.ix'));
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "912341899d2a428db50b18400c4eadb4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

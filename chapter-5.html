@@ -44,11 +44,17 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 ::selection{background:#efcf98;color:#16171a}
 ::highlight(lread){background-color:transparent;color:#ffdc8f;text-shadow:0 0 14px rgba(255,196,96,.9),0 0 4px rgba(255,196,96,.7)}
 .ix button{transition:box-shadow .25s ease,transform .25s ease}
-.ix button:hover,.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.ix button:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .lx button,.lx a,.gl{transition:box-shadow .25s ease,transform .25s ease}
-.lx button:hover,.lx button:focus-visible,.lx a:hover,.lx a:focus-visible,.gl:hover,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.lx button:focus-visible,.lx a:focus-visible,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.lx button:hover,.lx a:hover,.gl:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .hb{transition:box-shadow .25s ease,transform .25s ease}
-.hb:hover,.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}
+.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}@media (hover:hover){.hb:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}}
+/* Phones: thumb-sized targets in figures; small timeline markers get a larger invisible hit area. */
+@media (pointer:coarse),(max-width:640px){.ix button:not(.tlm):not(.fn){min-height:44px}}
+.tlm::after{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+.ix-swipe{display:none}@media (max-width:960px){.ix-swipe{display:block}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+textarea::placeholder{color:#8c9199;opacity:1}
 </style>
 </helmet>
 
@@ -205,7 +211,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isWhere }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Where the captives went</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 5.10 · Where the captives went</div>
               <sc-for list="{{ whRows }}" as="ww" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -216,6 +222,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">The vast majority arrived in the Spanish, Dutch, and Portuguese colonies of Brazil, Mexico, and the Caribbean.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 4.</div>
             </div>
           </sc-if>
 
@@ -223,13 +230,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
               <div style="display:flex;flex-direction:column;gap:8px">
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div role="heading" aria-level="3" style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
                 <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d0744d;margin-right:6px"></span>Interpretation</span>
               </div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
@@ -241,7 +248,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                       <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
                         <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
                       </sc-if>
-                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                      <div role="group" aria-label="{{ g.head }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
                         <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
                           <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
                             <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
@@ -254,6 +261,9 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-if>
 
+              <sc-if value="{{ b.hasEcho }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;color:#a3a7ae">{{ b.echo }}</div>
+              </sc-if>
               <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
                   <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
@@ -264,6 +274,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
                 <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
                   <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <sc-if value="{{ b.tableWide }}" hint-placeholder-val="{{ false }}"><div class="ix-swipe" style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae;margin:-4px 0 10px">Swipe sideways to see every column →</div></sc-if>
                   <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
                     <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
                       <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
@@ -319,7 +330,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isBarbados }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Barbados, 1708–1735</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 5.11 · Barbados, 1708–1735</div>
               <sc-for list="{{ bbRows }}" as="bw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -330,6 +341,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">In those years the island’s African population rose from 42,000 to 46,000. With sugar prices high and the cost of slaves low, many planters simply worked their slaves to death and bought more.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 8.</div>
             </div>
           </sc-if>
 
@@ -337,7 +349,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isChes }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Africans in the Chesapeake, 1640 to the 1680s</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 5.12 · Africans in the Chesapeake, 1640 to the 1680s</div>
               <sc-for list="{{ chRows }}" as="cw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -349,6 +361,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Only in the 1680s, when their number nearly tripled, did the trade turn decisively toward Africa.</div>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The 1660 figure is an upper bound: there were still fewer than a thousand in Virginia and Maryland together.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 18.</div>
             </div>
           </sc-if>
 
@@ -356,7 +369,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isRi }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Voyages to the African coast</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 5.13 · Voyages to the African coast</div>
               <sc-for list="{{ riRows }}" as="rw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -367,6 +380,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">New England’s own merchants and shipyards, not the Royal African Company, ran the North American branch of the trade, and Rhode Island ran most of that. Newport was the continent’s leading slaving port by 1730.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 35.</div>
             </div>
           </sc-if>
 
@@ -727,9 +741,9 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
-    const tab = on => ({ bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
-    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c5-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
+    const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
+    const tab = on => ({ pressed: on, bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
+    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c5-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? (/^(Chart|Figure) by the author/.test(credit) ? credit : 'Credit: ' + credit) : '', hasCredit: !!credit });
     const F = {
       brookes: img('brookes', '1400/1656', '620px', 'Figure 5.3 · Description of a Slave Ship (Brookes stowage plate): 482 on the plan, 609 actually carried', 'Princeton University Library'),
       ligon: img('ligon-barbados', '1400/1035', '820px', 'Figure 5.4 · Richard Ligon, A topographicall description … of Barbados. Map 1657; this copy 1673', 'Library of Congress, Geography and Map Division'),
@@ -781,12 +795,14 @@ class Component extends DCLogic {
       ['October 1705', 'Definition. “The child of an Indian and the child, grand child, or great grand child, of a negro shall be deemed, accounted, held and taken to be a mulatto.” Virginia defined the category in the same statute that barred it from power. That year a code also made enslavement the permanent condition of every non-Christian brought into the colony.']
     ];
     // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
-    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#d0744d';
     const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
     const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
-    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    // Echo the reader's answer beside the record's once a guess is made, as the witness figures do.
+    const ixEcho = (mine, rec, who) => mine ? { hasEcho: true, echo: 'You said: ' + mine + ' · ' + (mine === rec ? (who || 'The record') + ' agrees' : (who || 'The record') + ': ' + rec) } : { hasEcho: false, echo: '' };
+    const ixBase = o => ({ isIx: true, hasEcho: false, echo: '', hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o, tableWide: !!o.tableMin && o.tableMin !== '0' });
     const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
-    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    const ixSteps = (list, i, go) => ({ head: 'Step ' + (i + 1) + ' of ' + list.length, headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
     // 1. From the raid to seasoning: a guided reading with one estimate.
     const JN = jnData.map(c => ({ tab: c[0], text: c[1] }));
     const jnI = s.jnI || 0, jnE = s.jnE || '';
@@ -802,14 +818,15 @@ class Component extends DCLogic {
     }
     if (jnI > 0 || jnE) jnNotes.push(ixNote('r', 'The figures and quotations in each panel are the chapter’s own account of that stage.'));
     const jnBtns = [];
-    if (!jnWait && jnI < JN.length - 1) jnBtns.push({ label: 'Next: ' + JN[jnI + 1].tab + ' →', onClick: () => this.setState({ jnI: jnI + 1 }) });
     if (jnI > 0) jnBtns.push({ label: '← Go back', onClick: () => this.setState({ jnI: jnI - 1 }) });
+    if (!jnWait && jnI < JN.length - 1) jnBtns.push({ label: 'Next: ' + JN[jnI + 1].tab + ' →', onClick: () => this.setState({ jnI: jnI + 1 }) });
     if (jnI > 0 || jnE) jnBtns.push({ label: 'Start over', onClick: () => this.setState({ jnI: 0, jnE: '' }) });
     const JOURNEY = ixBase({
       kicker: 'Interactive · From the raid to seasoning', title: 'Seven stages, one voyage', question: 'What did each stage of this trade take from the people who survived it?',
       intro: 'Step through the voyage. At the first stage, make an estimate before the chapter gives its figure.',
       hasChoices: true, groups: jnGroups,
       hasStatus: true, statusColor: IXG, statusHead: JN[jnI].tab,
+      ...(jnI === 0 ? ixEcho({ '5': 'About 5 percent', '10': 'About 10 percent', '20': '20 percent or more' }[jnE], '20 percent or more') : ixEcho('', '')),
       statusText: jnWait ? 'Make your estimate above to read the chapter’s figure.' : JN[jnI].text,
       notes: jnNotes,
       hasButtons: jnBtns.length > 0, btns: jnBtns
@@ -817,7 +834,7 @@ class Component extends DCLogic {
 
     // 2. Two orders of the General Court, July 1640.
     const jlP1 = s.jlP1 || '', jlP2 = s.jlP2 || '', jlQ = s.jlQ || '';
-    const jlGroups = [{ head: 'July 9, 1640 · predict who was sentenced to serve for life', headColor: IXB, hasNote: true, note: 'That year two of Hugh Gwyn’s other servants — Victor, a Dutchman, and James Gregory, a Scot — ran away to Maryland with an African named John Punch.', minW: '160px', opts: [
+    const jlGroups = [{ head: 'July 9, 1640 · predict who was sentenced to serve for life', headColor: IXB, hasNote: true, note: 'That year three servants of the planter Hugh Gwyn — Victor, a Dutchman; James Gregory, a Scot; and John Punch, an African — ran away to Maryland.', minW: '160px', opts: [
       ixOpt('John Punch', '', jlP1 === 'punch', () => this.setState({ jlP1: 'punch' })),
       ixOpt('Victor, a Dutchman', '', jlP1 === 'victor', () => this.setState({ jlP1: 'victor' })),
       ixOpt('James Gregory, a Scot', '', jlP1 === 'gregory', () => this.setState({ jlP1: 'gregory' }))] }];
@@ -847,11 +864,12 @@ class Component extends DCLogic {
       intro: 'Read each offense, predict the sentence, then see what the court did.',
       hasChoices: true, groups: jlGroups,
       hasStatus: true, statusColor: jlQ ? IXG : IXB,
+      ...(jlQ ? ixEcho({ y: 'Yes, one rule', n: 'No single rule' }[jlQ], 'No single rule', 'The chapter') : jlP2 ? ixEcho({ emanuel: 'Emanuel, “a negro of Mr Reginolds”', miller: 'Christopher Miller, “a dutchman”' }[jlP2], 'Christopher Miller, “a dutchman”') : ixEcho({ punch: 'John Punch', victor: 'Victor, a Dutchman', gregory: 'James Gregory, a Scot' }[jlP1], 'John Punch')),
       statusHead: jlQ ? 'July 1640' : jlP1 && jlP2 ? 'Both predictions in' : 'The two orders',
       statusText: jlQ ? 'Either way, the General Court applied no single racial rule in July 1640.' : jlP1 && jlP2 ? 'All four sentences are below. Then rule on the question above.' : 'Make the prediction above to go on.',
       hasTable: !!(jlP1 && jlP2), tableHead: 'The four sentences', tableColor: IXG, tableCols: 'minmax(150px,1fr) minmax(170px,1fr) minmax(260px,2.2fr)', tableMin: '600px', cells: jlCells,
       notes: jlNotes,
-      ...ixChallenge('ix-jl', 'The harshest sentence that month fell on a Dutchman, and the life sentence fell on an African. What happens to the story that slavery began with John Punch when both orders are read together?'),
+      ...(jlQ ? ixChallenge('ix-jl', 'The harshest sentence that month fell on a Dutchman, and the life sentence fell on an African. What happens to the story that slavery began with John Punch when both orders are read together?') : {}),
       hasButtons: !!(jlP1 || jlP2 || jlQ), btns: [{ label: 'Start over', onClick: () => this.setState({ jlP1: '', jlP2: '', jlQ: '' }) }]
     });
 
@@ -874,28 +892,30 @@ class Component extends DCLogic {
       kyNotes.push(ixNote('s', 'The pairing is the activity’s. The act and its words are the chapter’s.'));
     }
     const kyBtns = [];
-    if (!kyWait && kyI < KY.length - 1) kyBtns.push({ label: 'Next: ' + KY[kyI + 1].tab + ' →', onClick: () => this.setState({ kyI: kyI + 1 }) });
     if (kyI > 0) kyBtns.push({ label: '← Go back', onClick: () => this.setState({ kyI: kyI - 1 }) });
+    if (!kyWait && kyI < KY.length - 1) kyBtns.push({ label: 'Next: ' + KY[kyI + 1].tab + ' →', onClick: () => this.setState({ kyI: kyI + 1 }) });
     if (kyI > 0 || kyR || Object.keys(kyM).length) kyBtns.push({ label: 'Start over', onClick: () => this.setState({ kyI: 0, kyR: '', kyM: {} }) });
     const KEY = ixBase({
       kicker: 'Interactive · Elizabeth Key’s suit, 1636–1667', title: 'Three grounds, four rulings', question: 'How long did it take to close every door she had won through?',
       intro: 'Step through thirty-one years. Rule on her suit before you read how four bodies ruled.',
       hasChoices: true, groups: kyGroups,
       hasStatus: true, statusColor: IXG, statusHead: KY[kyI].tab,
+      ...(kyI >= 3 && kyI <= 6 ? ixEcho({ for: 'For Elizabeth Key', against: 'Against her' }[kyR], kyI === 4 ? 'Against her' : 'For Elizabeth Key') : kyI === 7 || kyI === 8 ? ixEcho((GRD.filter(g => g[0] === kyM[kyI === 7 ? '1662' : '1667'])[0] || ['', ''])[1], kyI === 7 ? 'Her father had been free' : 'She was a Christian', 'The chapter') : ixEcho('', '')),
       statusText: kyI === 2 && !kyR ? 'Make your ruling above to go on.' : kyWait ? 'Make the match above to read the chapter’s closing line.' : KY[kyI].text,
       notes: kyNotes,
-      ...ixChallenge('ix-ky', 'Four bodies heard her case and did not agree. What made her three grounds strong enough to win in 1656 and worth closing by 1667?'),
+      ...(kyM['1667'] ? ixChallenge('ix-ky', 'Four bodies heard her case and did not agree. What made her three grounds strong enough to win in 1656 and worth closing by 1667?') : {}),
       hasButtons: kyBtns.length > 0, btns: kyBtns
     });
 
     // 4. Virginia's law of race, 1640-1705.
     const WRD = [['cond', 'Condition'], ['cat', 'Category'], ['def', 'Definition']];
     const lwOrd = s.lwOrd || [], lwM = s.lwM || {};
-    const lwLeft = lwData.map((c, i) => i).filter(i => lwOrd.indexOf(i) < 0);
+    const LWL = ['A court sentence, before any statute', 'A statute made bondage hereditary through the mother', 'A law that baptism could not free a slave', 'Indemnity for a master who killed a slave', 'Banishment for marrying across the line', 'The attorney general could not define “mulatto”', 'A statute defined “mulatto”'];
+    const lwLeft = [3, 6, 0, 5, 1, 4, 2].filter(i => lwOrd.indexOf(i) < 0);
     const lwDone = lwOrd.length === lwData.length;
     const lwMN = ['1662', '1691', '1705'].filter(k => lwM[k]).length, lwMDone = lwMN === 3;
     const lwGroups = [];
-    if (!lwDone) lwGroups.push({ head: 'Place the acts in order · pick the next one', headColor: IXB, hasNote: true, note: lwOrd.length ? 'Placed ' + lwOrd.length + ' of 7. Pick the act that came next.' : 'Pick the earliest act to begin. Each one opens in the chapter’s wording as you place it.', minW: '130px', opts: lwLeft.map(i => ixOpt(lwData[i][0], '', false, () => this.setState({ lwOrd: lwOrd.concat([i]) }))) });
+    if (!lwDone) lwGroups.push({ head: 'Place the acts in order · pick the next one', headColor: IXB, hasNote: true, note: lwOrd.length ? 'Placed ' + lwOrd.length + ' of 7. Pick the act that came next.' : 'Pick the earliest act to begin. Each one opens in the chapter’s wording as you place it.', minW: '220px', opts: lwLeft.map(i => ixOpt(LWL[i], '', false, () => this.setState({ lwOrd: lwOrd.concat([i]) }))) });
     if (lwDone) {
       lwGroups.push({ head: 'Match · the chapter’s word for 1662', headColor: IXB, hasNote: false, note: '', minW: '130px', opts: WRD.map(([v, label]) => ixOpt(label, '', lwM['1662'] === v, () => this.setState({ lwM: { ...lwM, '1662': v } }))) });
       lwGroups.push({ head: 'Match · the chapter’s word for 1691', headColor: IXB, hasNote: false, note: '', minW: '130px', opts: WRD.map(([v, label]) => ixOpt(label, '', lwM['1691'] === v, () => this.setState({ lwM: { ...lwM, '1691': v } }))) });
@@ -917,6 +937,7 @@ class Component extends DCLogic {
       intro: 'Put the seven acts in order, then match the chapter’s three words to their years.',
       hasChoices: true, groups: lwGroups,
       hasStatus: true, statusColor: lwMDone ? IXG : IXB,
+      ...(lwMDone ? ixEcho(['1662', '1691', '1705'].map(k => k + ' ' + WRD.filter(w => w[0] === lwM[k])[0][1]).join(', '), '1662 Condition, 1691 Category, 1705 Definition', 'The chapter') : ixEcho('', '')),
       statusHead: lwMDone ? '1662–1705' : lwDone ? 'All seven placed' : lwLast ? lwLast[0] : 'Seven acts',
       statusText: lwMDone ? 'Virginia’s law of race opened in 1662 with doubts and closed in 1705 with an act to clear them.' : lwDone ? 'The chapter’s order is below. Match the three words above to read the closing line.' : lwLast ? lwLast[1] : 'Place the first act to begin.',
       hasTable: lwDone, tableHead: 'The seven acts, in the chapter’s order', tableColor: IXG, tableCols: 'minmax(110px,150px) minmax(300px,1fr)', tableMin: '520px', cells: lwCells,
@@ -927,19 +948,20 @@ class Component extends DCLogic {
     const inserts = {
       'Race Before Racism': { 2: [{ isWhere: true }] },
       'Africa, 1600': { 0: [F.westafrica] },
-      'The Gold Coast': { 0: [F.elmina] },
+      'The Gold Coast': { pre: [JOURNEY], 0: [F.elmina] },
       'The Middle Passage': { 0: [F.brookes] },
-      'Arrival and Seasoning': { 0: [JOURNEY], 1: [{ isBarbados: true }] },
-      'Anthony Johnson and John Punch': { 1: [JULY] },
+      'Arrival and Seasoning': { 1: [{ isBarbados: true }] },
+      'Anthony Johnson and John Punch': { pre: [JULY] },
       'Barbados, 1640': { 0: [F.ligon] },
       'Disease': { 0: [{ isChes: true }] },
       'Bacon’s Rebellion, 1676': { 0: [F.bacon] },
-      'Some Doubts Have Arisen': { 0: [KEY], 1: [F.hening], 3: [LAWS] },
+      'Some Doubts Have Arisen': { pre: [KEY], 0: [LAWS], 1: [F.hening] },
       'Resistance': { 1: [F.mose] },
       'A Society with Slaves and a Slave Society': { 1: [{ isRi: true }], 2: [F.lay] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
+      ((inserts[sec.title] || {}).pre || []).forEach(w => blocks.push(w));
       sec.paras.forEach((p, j) => {
         const last = blocks[blocks.length - 1];
         if (p.startsWith('— ') && last && last.isP) blocks[blocks.length - 1] = { isQuote: true, text: last.text, by: p.slice(2) };
@@ -954,10 +976,10 @@ class Component extends DCLogic {
     const toc = tocRaw.map(t => ({ ...t, close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
-    const whRows = barRows([['Africans taken from their homelands', 12500000, 'an estimated 12.5 million'], ['Reached North America', 388000, 'only about 388,000']]);
-    const bbRows = barRows([['Africans imported by British planters on Barbados', 85000, 'about 85,000'], ['Increase in the island’s African population', 4000, 'only 4,000']]);
-    const chRows = barRows([['Virginia, 1640', 150, 'perhaps 150', B], ['Virginia, 1650', 300, 'about 300', B], ['Virginia and Maryland together, 1660', 1000, 'fewer than a thousand', B], ['The 1680s, from', 4500, 'roughly 4,500', G], ['The 1680s, to', 12000, '12,000', R]], 12000);
-    const riRows = barRows([['Rhode Island vessels', 514, '514 voyages'], ['All the other colonies together', 189, '189']]);
+    const whRows = barRows([['Africans taken from their homelands', 12500000, 'an estimated 12.5 million people'], ['Reached North America', 388000, 'only about 388,000 people']]);
+    const bbRows = barRows([['Africans imported by British planters on Barbados', 85000, 'about 85,000 people'], ['Increase in the island’s African population', 4000, 'only 4,000 people']]);
+    const chRows = barRows([['Virginia, 1640', 150, 'perhaps 150 people', B], ['Virginia, 1650', 300, 'about 300 people', B], ['Virginia and Maryland together, 1660', 1000, 'fewer than 1,000 people', B], ['The 1680s, from', 4500, 'roughly 4,500 people', G], ['The 1680s, to', 12000, '12,000 people', R]], 12000);
+    const riRows = barRows([['Rhode Island vessels', 514, '514 voyages'], ['All the other colonies together', 189, '189 voyages']]);
 
     const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
     const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
@@ -1228,6 +1250,55 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 })();
 </script>
 <!-- site-search:end -->
+<script>
+// Phones: when a step button shortens a figure, bring the figure back into view instead of leaving the reader in the next section.
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    var card = b.closest('.ix');
+    var done = false;
+    function check() {
+      if (done) return; var r = card.getBoundingClientRect();
+      if (r.top < 0 && r.bottom < window.innerHeight * 0.5) {
+        done = true; var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.scrollY + r.top - 16, behavior: still ? 'auto' : 'smooth' });
+      }
+    }
+    [30, 120, 300].forEach(function (t) { setTimeout(check, t); });
+  }, true);
+})();
+</script>
+<script>
+// Screen readers: after a figure changes, read out the text that just appeared (the answer, the record, the next step).
+(function () {
+  var live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  function lines(card) {
+    var out = [], w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!n.textContent.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement; if (!p || p.closest('button,textarea,label,[aria-hidden="true"]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var n; while ((n = w.nextNode())) out.push(n.textContent.trim()); return out;
+  }
+  function watch(card) {
+    var before = {}; lines(card).forEach(function (t) { before[t] = 1; });
+    clearTimeout(card._ixT);
+    card._ixT = setTimeout(function () {
+      var fresh = lines(card).filter(function (t) { return !before[t]; });
+      if (!fresh.length) return; var msg = fresh.join(' ');
+      if (msg.length > 700) msg = msg.slice(0, 700).replace(/\s\S*$/, '') + '…';
+      live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60);
+    }, 400);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    watch(b.closest('.ix'));
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var r = e.target.closest && e.target.closest('.ix input[type="range"]'); if (r) watch(r.closest('.ix'));
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "912341899d2a428db50b18400c4eadb4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

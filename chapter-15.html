@@ -44,11 +44,17 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 ::selection{background:#efcf98;color:#16171a}
 ::highlight(lread){background-color:transparent;color:#ffdc8f;text-shadow:0 0 14px rgba(255,196,96,.9),0 0 4px rgba(255,196,96,.7)}
 .ix button{transition:box-shadow .25s ease,transform .25s ease}
-.ix button:hover,.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.ix button:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .lx button,.lx a,.gl{transition:box-shadow .25s ease,transform .25s ease}
-.lx button:hover,.lx button:focus-visible,.lx a:hover,.lx a:focus-visible,.gl:hover,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.lx button:focus-visible,.lx a:focus-visible,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.lx button:hover,.lx a:hover,.gl:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .hb{transition:box-shadow .25s ease,transform .25s ease}
-.hb:hover,.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}
+.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}@media (hover:hover){.hb:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}}
+/* Phones: thumb-sized targets in figures; small timeline markers get a larger invisible hit area. */
+@media (pointer:coarse),(max-width:640px){.ix button:not(.tlm):not(.fn){min-height:44px}}
+.tlm::after{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+.ix-swipe{display:none}@media (max-width:960px){.ix-swipe{display:block}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+textarea::placeholder{color:#8c9199;opacity:1}
 </style>
 </helmet>
 
@@ -219,13 +225,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
               <div style="display:flex;flex-direction:column;gap:8px">
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div role="heading" aria-level="3" style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
                 <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d0744d;margin-right:6px"></span>Interpretation</span>
               </div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
@@ -237,7 +243,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                       <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
                         <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
                       </sc-if>
-                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                      <div role="group" aria-label="{{ g.head }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
                         <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
                           <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
                             <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
@@ -250,6 +256,9 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-if>
 
+              <sc-if value="{{ b.hasEcho }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;color:#a3a7ae">{{ b.echo }}</div>
+              </sc-if>
               <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
                   <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
@@ -260,6 +269,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
                 <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
                   <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <sc-if value="{{ b.tableWide }}" hint-placeholder-val="{{ false }}"><div class="ix-swipe" style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae;margin:-4px 0 10px">Swipe sideways to see every column →</div></sc-if>
                   <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
                     <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
                       <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
@@ -687,18 +697,18 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
-    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c15-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
+    const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
+    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c15-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? (/^(Chart|Figure) by the author/.test(credit) ? credit : 'Credit: ' + credit) : '', hasCredit: !!credit });
     const F = {
       timeline: img("reform-timeline", "1400/668", "760px", "Figure 15.1 · Reform and its opponents, 1829–1851, by the dates this chapter gives.", 'Figure by the author'),
-      eighth: img("one-in-eight", "1400/429", "640px", "Figure 15.16 · More than five million immigrants came between 1820 and 1860; by the Civil War about one American in eight had been born abroad.", 'Figure by the author'),
+      eighth: img("one-in-eight", "1400/429", "640px", "Figure 15.16 · More than five million immigrants came between 1820 and 1860; by the Civil War about one American in eight had been born abroad.", 'Chart by the author from the chapter’s figures. Source: note 2.'),
       printing: img("press-destruction-1833", "1800/1305", "720px", "Figure 15.2 · The destruction of the Mormon printing office at Independence, Missouri, July 1833, painted by C. C. A. Christensen under the direction of Charles B. Hancock, circa 1882–1884, and shown here in a Rinehart & Co. photograph of the painting.", "Wikimedia Commons (public domain)"),
       boggs: img("boggs-hawkins-letter", "1586/1993", "520px", "Figure 15.3 · Governor Lilburn W. Boggs to Col. Joseph Hawkins, October 26, 1838, ordering two thousand militia raised on reports that Latter-day Saints had burned Gallatin and driven settlers from Daviess County. Boggs issued the Extermination Order the next day.", "L. Tom Perry Special Collections, Brigham Young University, Joseph Hawkins papers, Vault MSS 724 (public domain)"),
       order: img("extermination-order-1838", "884/1391", "560px", "Figure 15.4 · The Extermination Order: Governor Lilburn W. Boggs to Maj. Gen. John B. Clark, October 27, 1838 (first of two pages). The sentence ordering that the Latter-day Saints be “exterminated or driven from the State” falls in the middle of the page.", "Missouri State Archives, Governors’ Records (public domain)"),
       ticket: img("smith-rigdon-ticket-1844", "597/890", "420px", "Figure 15.6 · The head of the 1844 ticket: Joseph Smith “of Nauvoo, Illinois” for president and Sidney Rigdon for vice president, above the motto Super hanc petram aedificabo, “upon this rock I will build.” Reproduced from a printed campaign pamphlet.", "Wikimedia Commons (public domain)"),
       temple: img("nauvoo-temple-1890", "1428/2207", "520px", "Figure 15.5 · “Joseph Smith’s Original Temple, Nauvoo, Ills.,” a lithograph copyrighted in 1890 by Chester B. Dike, more than four decades after the building burned in November 1848.", "Library of Congress, Prints and Photographs Division, cph 3a09124 (public domain)"),
       kingmx: img("king-malcolm-x-1964", "1800/1428", "640px", "Figure 15.15 · Martin Luther King Jr. and Malcolm X at the U.S. Capitol on March 26, 1964, after King’s press conference on the Senate debate over the Civil Rights Act. It was the only time the two men met. Photograph by Marion S. Trikosko.", "Marion S. Trikosko, U.S. News & World Report Magazine Photograph Collection, Library of Congress, LC-USZ6-1847 (no known restrictions on publication)"),
-      alcohol: img("alcohol-1830", "1400/775", "600px", "Figure 15.7 · By 1830 the average American adult drank more than seven gallons of pure alcohol a year, more than three times today’s figure.", 'Figure by the author'),
+      alcohol: img("alcohol-1830", "1400/775", "600px", "Figure 15.7 · By 1830 the average American adult drank more than seven gallons of pure alcohol a year, more than three times today’s figure.", 'Chart by the author from the chapter’s figures. Source: note 20.'),
       drunkard: img("drunkards-progress", "1310/1005", "720px", "Figure 15.8 · Nathaniel Currier’s The Drunkard’s Progress (1846): nine steps up to the glass with friends and down to “Death by suicide,” with a wife and child weeping beneath the arch. Currier sold it as a commercial print, adapted from a John Warner Barber engraving of 1826, to hang on a wall like a sermon.", "Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-32719"),
       walker: img("walkers-appeal", "1400/1232", "640px", "Figure 15.9 · The title page and frontispiece of an 1848 edition of David Walker’s Appeal, published nearly two decades after the pamphlet of 1829 with a sketch of his life by Henry Highland Garnet.", "Library of Congress, LC-DIG-ds-17775"),
       liberator: img("liberator-no1", "1320/1890", "480px", "Figure 15.10 · The Liberator, vol. 1, no. 1, Boston, January 1, 1831: the first issue of the weekly William Lloyd Garrison published with Isaac Knapp.", "Library of Congress, Chronicling America"),
@@ -711,12 +721,14 @@ class Component extends DCLogic {
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
     // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
-    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#d0744d';
     const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
     const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
-    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    // Echo the reader's answer beside the record's once a guess is made, as the witness figures do.
+    const ixEcho = (mine, rec, who) => mine ? { hasEcho: true, echo: 'You said: ' + mine + ' · ' + (mine === rec ? (who || 'The record') + ' agrees' : (who || 'The record') + ': ' + rec) } : { hasEcho: false, echo: '' };
+    const ixBase = o => ({ isIx: true, hasEcho: false, echo: '', hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o, tableWide: !!o.tableMin && o.tableMin !== '0' });
     const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
-    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    const ixSteps = (list, i, go) => ({ head: 'Step ' + (i + 1) + ' of ' + list.length, headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
 
     // 1. Missouri, 1838-1839: a dated sequence with two decisions.
     const MO = [
@@ -743,17 +755,18 @@ class Component extends DCLogic {
     if (moI === 5 && moEst) moNotes.push(ixNote('r', 'How many left remains disputed: the Saints’ memorials to Congress claimed as many as fifteen thousand, and the editors of the Joseph Smith Papers estimate eight to ten thousand.'));
     if (moI === 2 || moI === 5) moNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The order, the dates, and the figures are the chapter’s.'));
     const moBtns = [];
-    if (!moWait && moI < MO.length - 1) moBtns.push({ label: 'Next: ' + MO[moI + 1].tab + ' →', onClick: () => this.setState({ moI: moI + 1 }) });
     if (moI > 0) moBtns.push({ label: '← Go back', onClick: () => this.setState({ moI: moI - 1 }) });
+    if (!moWait && moI < MO.length - 1) moBtns.push({ label: 'Next: ' + MO[moI + 1].tab + ' →', onClick: () => this.setState({ moI: moI + 1 }) });
     if (moI > 0 || moWord || moEst) moBtns.push({ label: 'Start over', onClick: () => this.setState({ moI: 0, moWord: '', moEst: '' }) });
+    const missouriEcho = moI === 2 ? ixEcho({ destroy: 'Destroying a people', both: 'Driving a people beyond the borders as well as destroying them' }[moWord], 'Driving a people beyond the borders as well as destroying them', 'The chapter') : moI === 5 ? ixEcho({ low: 'Fewer than five thousand', mid: 'Eight to ten thousand', high: 'As many as fifteen thousand' }[moEst], 'Disputed. The Saints claimed as many as fifteen thousand; the Joseph Smith Papers estimate eight to ten thousand') : ixEcho('', '');
     const MISSOURI = ixBase({
       kicker: 'Interactive · Missouri, 1838–1839', title: 'Seven dates and one word', question: 'When does a state stop protecting a people and start removing them?',
       intro: 'Step through the sequence. Two steps stop and ask you to decide before the chapter answers.',
-      hasChoices: true, groups: moGroups,
+      hasChoices: true, groups: moGroups, ...missouriEcho,
       hasStatus: true, statusColor: IXG, statusHead: moCur.date,
       statusText: moWait ? (moI === 2 ? 'Make your choice above to read the order.' : 'Make your estimate above to see the figures.') : moCur.text,
       notes: moNotes,
-      ...(moI === MO.length - 1 ? ixChallenge('ix-mo', 'The chapter says Boggs’s own intentions remain uncertain. What evidence would settle what he meant, and would it change what happened at Haun’s Mill?') : {}),
+      ...(moI === MO.length - 1 && moWord && moEst ? ixChallenge('ix-mo', 'The chapter says Boggs’s own intentions remain uncertain. What evidence would settle what he meant, and would it change what happened at Haun’s Mill?') : {}),
       hasButtons: moBtns.length > 0, btns: moBtns
     });
 
@@ -781,13 +794,14 @@ class Component extends DCLogic {
     if (tmI === 3 && tmDec) tmNotes.push(ixNote('i', 'The Temperance Movement was the most successful reformation effort of the mid-19th century.'));
     if (tmI === 0 || tmI === 3) tmNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The figures revealed are the chapter’s.'));
     const tmBtns = [];
-    if (!tmWait && tmI < TM.length - 1) tmBtns.push({ label: 'Next: ' + TM[tmI + 1].tab + ' →', onClick: () => this.setState({ tmI: tmI + 1 }) });
     if (tmI > 0) tmBtns.push({ label: '← Go back', onClick: () => this.setState({ tmI: tmI - 1 }) });
+    if (!tmWait && tmI < TM.length - 1) tmBtns.push({ label: 'Next: ' + TM[tmI + 1].tab + ' →', onClick: () => this.setState({ tmI: tmI + 1 }) });
     if (tmI > 0 || tmGuess || tmDec) tmBtns.push({ label: 'Start over', onClick: () => this.setState({ tmI: 0, tmGuess: '', tmDecade: '' }) });
+    const temperEcho = tmI === 0 ? ixEcho({ two: 'About two gallons', seven: 'More than seven gallons', twenty: 'More than twenty gallons' }[tmGuess], 'More than seven gallons') : tmI === 3 ? ixEcho({ '1820s': 'The 1820s', '1830s': 'The 1830s', '1840s': 'The 1840s', '1850s': 'The 1850s' }[tmDec], 'The 1850s') : ixEcho('', '');
     const TEMPER = ixBase({
       kicker: 'Interactive · The temperance movement', title: 'How much was a nation drinking?', question: 'What makes a private habit into a public cause?',
       intro: 'Guess the figure, then step through the workday, the pulpit, and the first state law.',
-      hasChoices: true, groups: tmGroups,
+      hasChoices: true, groups: tmGroups, ...temperEcho,
       hasStatus: true, statusColor: IXG, statusHead: tmCur.date,
       statusText: tmWait ? (tmI === 0 ? 'Make your guess above to see the figure.' : 'Choose a decade above to see the answer.') : tmCur.text,
       notes: tmNotes,
@@ -796,11 +810,11 @@ class Component extends DCLogic {
 
     // 3. Two strategies: sort the chapter's own passages between Walker and Douglass.
     const TS = [
-      { k: 'p1', a: 'W', t: '_____ called his people to rise — and chastised them for their own servility while he did it.' },
       { k: 'p2', a: 'W', t: '“Tell us no more about colonization,” _____ wrote, addressing White readers, “For America is as much our country as it is yours.”' },
-      { k: 'p3', a: 'W', t: '_____ reached for power.' },
       { k: 'p4', a: 'D', t: '_____ chose the other road: the founding documents, moral suasion, the vote, every legal means — and respect earned in public.' },
       { k: 'p5', a: 'D', t: '_____ founded his own paper, The North Star, in 1847, and he refused to settle for emancipation alone, urging free Black Americans to use petitions and every form of lawful protest to break slavery’s shackles and win equal standing.' },
+      { k: 'p1', a: 'W', t: '_____ called his people to rise — and chastised them for their own servility while he did it.' },
+      { k: 'p3', a: 'W', t: '_____ reached for power.' },
       { k: 'p6', a: 'D', t: 'Speaking at Rochester in July 1852, _____ asked what the Fourth of July could mean to the slave — and answered not by rejecting the Declaration but by holding the nation to it.' }
     ];
     const ts = s.ts || {}, tsN = TS.filter(x => ts[x.k]).length, tsDone = tsN === TS.length;
@@ -847,13 +861,14 @@ class Component extends DCLogic {
     if (sfI === 2 && sfVote) sfNotes.push(ixNote('i', 'The early women’s movement rallied around equal rights, and equal rights meant a claim on every definition of freedom the country recognized.'));
     if (sfI === 2 || sfI === 4) sfNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The answers revealed are the chapter’s.'));
     const sfBtns = [];
-    if (!sfWait && sfI < SF.length - 1) sfBtns.push({ label: 'Next: ' + SF[sfI + 1].tab + ' →', onClick: () => this.setState({ sfI: sfI + 1 }) });
     if (sfI > 0) sfBtns.push({ label: '← Go back', onClick: () => this.setState({ sfI: sfI - 1 }) });
+    if (!sfWait && sfI < SF.length - 1) sfBtns.push({ label: 'Next: ' + SF[sfI + 1].tab + ' →', onClick: () => this.setState({ sfI: sfI + 1 }) });
     if (sfI > 0 || sfVote || sfYears) sfBtns.push({ label: 'Start over', onClick: () => this.setState({ sfI: 0, sfVote: '', sfYears: '' }) });
+    const senecaEcho = sfI === 2 ? ixEcho({ ed: 'Education', prop: 'Property', wage: 'Wages', vote: 'The vote' }[sfVote], 'The vote') : sfI === 4 ? ixEcho({ '10': 'Within 10 years', '30': 'About 30 years', '70': 'More than 70 years' }[sfYears], 'More than 70 years') : ixEcho('', '');
     const SENECA = ixBase({
       kicker: 'Interactive · The road to Seneca Falls', title: 'From London to the vote', question: 'Which demand was too much for a movement built on equal rights?',
       intro: 'Step from the London convention of 1840 to Seneca Falls and after. Two steps ask you to decide before the chapter answers.',
-      hasChoices: true, groups: sfGroups,
+      hasChoices: true, groups: sfGroups, ...senecaEcho,
       hasStatus: true, statusColor: IXG, statusHead: sfCur.date,
       statusText: sfWait ? (sfI === 2 ? 'Make your choice above to see the chapter’s answer.' : 'Make your prediction above to see the answer.') : sfCur.text,
       notes: sfNotes,
@@ -862,15 +877,15 @@ class Component extends DCLogic {
 
     const inserts = {
       'Context, 1820 — Three Engines': { pre: [F.timeline] },
-      'A War of Extermination': { 0: [F.boggs], 1: [F.order], 3: [MISSOURI] },
+      'A War of Extermination': { 0: [F.boggs, MISSOURI], 1: [F.order] },
       'Zion in Jackson County': { 1: [F.printing] },
       'Washington and Nauvoo': { 1: [F.temple, F.ticket] },
-      'The Temperance Movement': { pre: [F.alcohol], 0: [F.drunkard, TEMPER] },
+      'The Temperance Movement': { pre: [TEMPER, F.alcohol], 0: [F.drunkard] },
       'Immediatism': { 0: [F.walker], 1: [F.liberator] },
-      'Two Strategies': { pre: [F.douglass], 0: [TWOSTRAT] },
+      'Two Strategies': { pre: [F.douglass, TWOSTRAT] },
       'African American Abolitionists': { 0: [F.tubman] },
       'La Amistad': { 0: [F.cinquez] },
-      'The Seneca Falls Convention': { pre: [F.sentiments], 0: [SENECA] }
+      'The Seneca Falls Convention': { pre: [F.sentiments, SENECA] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
@@ -1165,6 +1180,55 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 })();
 </script>
 <!-- site-search:end -->
+<script>
+// Phones: when a step button shortens a figure, bring the figure back into view instead of leaving the reader in the next section.
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    var card = b.closest('.ix');
+    var done = false;
+    function check() {
+      if (done) return; var r = card.getBoundingClientRect();
+      if (r.top < 0 && r.bottom < window.innerHeight * 0.5) {
+        done = true; var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.scrollY + r.top - 16, behavior: still ? 'auto' : 'smooth' });
+      }
+    }
+    [30, 120, 300].forEach(function (t) { setTimeout(check, t); });
+  }, true);
+})();
+</script>
+<script>
+// Screen readers: after a figure changes, read out the text that just appeared (the answer, the record, the next step).
+(function () {
+  var live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  function lines(card) {
+    var out = [], w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!n.textContent.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement; if (!p || p.closest('button,textarea,label,[aria-hidden="true"]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var n; while ((n = w.nextNode())) out.push(n.textContent.trim()); return out;
+  }
+  function watch(card) {
+    var before = {}; lines(card).forEach(function (t) { before[t] = 1; });
+    clearTimeout(card._ixT);
+    card._ixT = setTimeout(function () {
+      var fresh = lines(card).filter(function (t) { return !before[t]; });
+      if (!fresh.length) return; var msg = fresh.join(' ');
+      if (msg.length > 700) msg = msg.slice(0, 700).replace(/\s\S*$/, '') + '…';
+      live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60);
+    }, 400);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    watch(b.closest('.ix'));
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var r = e.target.closest && e.target.closest('.ix input[type="range"]'); if (r) watch(r.closest('.ix'));
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "912341899d2a428db50b18400c4eadb4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

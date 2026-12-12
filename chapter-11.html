@@ -44,11 +44,17 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 ::selection{background:#efcf98;color:#16171a}
 ::highlight(lread){background-color:transparent;color:#ffdc8f;text-shadow:0 0 14px rgba(255,196,96,.9),0 0 4px rgba(255,196,96,.7)}
 .ix button{transition:box-shadow .25s ease,transform .25s ease}
-.ix button:hover,.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.ix button:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .lx button,.lx a,.gl{transition:box-shadow .25s ease,transform .25s ease}
-.lx button:hover,.lx button:focus-visible,.lx a:hover,.lx a:focus-visible,.gl:hover,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.lx button:focus-visible,.lx a:focus-visible,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.lx button:hover,.lx a:hover,.gl:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .hb{transition:box-shadow .25s ease,transform .25s ease}
-.hb:hover,.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}
+.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}@media (hover:hover){.hb:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}}
+/* Phones: thumb-sized targets in figures; small timeline markers get a larger invisible hit area. */
+@media (pointer:coarse),(max-width:640px){.ix button:not(.tlm):not(.fn){min-height:44px}}
+.tlm::after{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+.ix-swipe{display:none}@media (max-width:960px){.ix-swipe{display:block}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+textarea::placeholder{color:#8c9199;opacity:1}
 </style>
 </helmet>
 
@@ -219,13 +225,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
               <div style="display:flex;flex-direction:column;gap:8px">
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div role="heading" aria-level="3" style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
                 <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d0744d;margin-right:6px"></span>Interpretation</span>
               </div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
@@ -237,7 +243,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                       <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
                         <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
                       </sc-if>
-                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                      <div role="group" aria-label="{{ g.head }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
                         <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
                           <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
                             <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
@@ -250,6 +256,9 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-if>
 
+              <sc-if value="{{ b.hasEcho }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;color:#a3a7ae">{{ b.echo }}</div>
+              </sc-if>
               <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
                   <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
@@ -260,6 +269,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
                 <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
                   <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <sc-if value="{{ b.tableWide }}" hint-placeholder-val="{{ false }}"><div class="ix-swipe" style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae;margin:-4px 0 10px">Swipe sideways to see every column →</div></sc-if>
                   <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
                     <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
                       <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
@@ -314,7 +324,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isVote }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · The election of 1796, electoral votes</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 11.13 · The election of 1796, electoral votes</div>
               <sc-for list="{{ evRows }}" as="ew" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -325,12 +335,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">As runner-up, Jefferson became vice president. For the next four years, the president and vice president would answer to rival parties.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 19.</div>
             </div>
           </sc-if>
 
           <sc-if value="{{ b.isJudiciary }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · The Judiciary Act of 1801</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 11.14 · The Judiciary Act of 1801</div>
               <sc-for list="{{ jdRows }}" as="jw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -342,6 +353,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Nicknamed the Midnight Judges, these last minute appointees became the topic of serious debate.</div>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The act also cut the Supreme Court from six seats to five.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 32.</div>
             </div>
           </sc-if>
 
@@ -713,9 +725,9 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
-    const tab = on => ({ bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
-    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c11-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
+    const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
+    const tab = on => ({ pressed: on, bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
+    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c11-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? (/^(Chart|Figure) by the author/.test(credit) ? credit : 'Credit: ' + credit) : '', hasCredit: !!credit });
     const F = {
       inaugural: img("matteson-sadd-inaugural-1849", "1024/836", "820px", "Figure 11.1 · T. H. Matteson (painter) and H. S. Sadd (engraver), Washington Delivering His Inaugural Address, April 1789, in the Old City Hall, New-York, mezzotint, published by John Neale, 1849. The scene was imagined sixty years after the event.", "Library of Congress, Prints and Photographs Division, LC-DIG-pga-03236"),
       pinckney: img("pinckney-treaty-map", "1400/1375", "600px", "Figure 11.5 · Pinckney’s Treaty with Spain, the Treaty of San Lorenzo, opened the lower Mississippi to American boats and encouraged trade through the port of New Orleans.", "Base map data: Natural Earth"),
@@ -735,12 +747,14 @@ class Component extends DCLogic {
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
     // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
-    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#d0744d';
     const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
     const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
-    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    // Echo the reader's answer beside the record's once a guess is made, as the witness figures do.
+    const ixEcho = (mine, rec, who) => mine ? { hasEcho: true, echo: 'You said: ' + mine + ' · ' + (mine === rec ? (who || 'The record') + ' agrees' : (who || 'The record') + ': ' + rec) } : { hasEcho: false, echo: '' };
+    const ixBase = o => ({ isIx: true, hasEcho: false, echo: '', hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o, tableWide: !!o.tableMin && o.tableMin !== '0' });
     const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
-    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    const ixSteps = (list, i, go) => ({ head: 'Step ' + (i + 1) + ' of ' + list.length, headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
     // 1. Who held the war bonds: four steps, a guess and an argument.
     const BN = [
       { tab: 'The bond', date: 'The bond', text: 'To help fund the war effort, the Continental Congress issued war bonds (IOU’s), which could be redeemed after the war for a higher price.' },
@@ -768,13 +782,14 @@ class Component extends DCLogic {
     }
     if (bnI === 1) bnNotes.push(ixNote('s', 'The three answers are the activity’s. The fall in value is the chapter’s.'));
     const bnBtns = [];
-    if (!bnWait && bnI < BN.length - 1) bnBtns.push({ label: 'Next: ' + BN[bnI + 1].tab + ' →', onClick: () => this.setState({ bnI: bnI + 1 }) });
     if (bnI > 0) bnBtns.push({ label: '← Go back', onClick: () => this.setState({ bnI: bnI - 1 }) });
+    if (!bnWait && bnI < BN.length - 1) bnBtns.push({ label: 'Next: ' + BN[bnI + 1].tab + ' →', onClick: () => this.setState({ bnI: bnI + 1 }) });
     if (bnI > 0 || bnG || bnS) bnBtns.push({ label: 'Start over', onClick: () => this.setState({ bnI: 0, bnG: '', bnS: '' }) });
+    const bondsEcho = bnI === 1 ? ixEcho({ held: 'They held their value', half: 'To about half', tenth: 'To nearly a quarter to a tenth' }[bnG], 'To nearly a quarter to a tenth') : ixEcho('', '');
     const BONDS = ixBase({
       kicker: 'Interactive · Who held the war bonds?', title: 'Pennies on the dollar', question: 'When a debt changes hands, who is the government paying back?',
       intro: 'Step through the bonds from issue to sale, then take a side in the argument.',
-      hasChoices: true, groups: bnGroups,
+      hasChoices: true, groups: bnGroups, ...bondsEcho,
       hasStatus: true, statusColor: IXG, statusHead: bnCur.date,
       statusText: bnWait ? (bnI === 1 ? 'Make your guess above to see the value.' : 'Pick a side above to read the two positions.') : bnCur.text,
       notes: bnNotes,
@@ -804,13 +819,14 @@ class Component extends DCLogic {
     if (dnI === 3) dnNotes.push(ixNote('r', 'Hamilton’s joy over his successful political maneuvering would be short lived however, as his tax plan generated a violent, organized rebellion, eerily familiar to the former revolutionaries.'));
     if (dnI === 1 || dnI === 2) dnNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The bargain and what followed are the chapter’s.'));
     const dnBtns = [];
-    if (!dnWait && dnI < DN.length - 1) dnBtns.push({ label: 'Next: ' + DN[dnI + 1].tab + ' →', onClick: () => this.setState({ dnI: dnI + 1 }) });
     if (dnI > 0) dnBtns.push({ label: '← Go back', onClick: () => this.setState({ dnI: dnI - 1 }) });
+    if (!dnWait && dnI < DN.length - 1) dnBtns.push({ label: 'Next: ' + DN[dnI + 1].tab + ' →', onClick: () => this.setState({ dnI: dnI + 1 }) });
     if (dnI > 0 || dnT || dnB) dnBtns.push({ label: 'Start over', onClick: () => this.setState({ dnI: 0, dnT: '', dnB: '' }) });
+    const dinnerEcho = dnI === 1 ? ixEcho({ cap: 'The location of the capital', bank: 'The National Bank', tax: 'The tax plan' }[dnT], 'The location of the capital') : dnI === 2 ? ixEcho({ y: 'Yes, he signed it', n: 'No, he refused' }[dnB], 'Yes, he signed it') : ixEcho('', '');
     const DINNER = ixBase({
       kicker: 'Interactive · The bargain on the Potomac', title: 'A dinner and a capital', question: 'What is a national debt worth trading a capital city for?',
       intro: 'Work through the deal. Two steps ask you to decide before the chapter answers.',
-      hasChoices: true, groups: dnGroups,
+      hasChoices: true, groups: dnGroups, ...dinnerEcho,
       hasStatus: true, statusColor: IXG, statusHead: dnCur.date,
       statusText: dnWait ? (dnI === 1 ? 'Make your choice above to see what Virginia got.' : 'Make your prediction above to see what Washington did.') : dnCur.text,
       notes: dnNotes,
@@ -819,11 +835,11 @@ class Component extends DCLogic {
 
     // 3. Two treaties: sort the terms, then two questions.
     const TRS = [
-      { k: 't1', a: 'j', t: 'Britain agreed to cease antagonizing Native American violence in exchange for its status as a preferred trading partner.' },
       { k: 't2', a: 'j', t: 'Britain did not agree to stop seizing sailors and U.S. goods.' },
-      { k: 't3', a: 'j', t: '_____ commented on the negative reaction saying he could “find his way by night from Philadelphia to New York by the fires of my burning effigies.”' },
       { k: 't4', a: 'p', t: 'Spanish officials, uneasy about American traders and settlers swarming a vital borderland, closed the Mississippi to American boats.' },
-      { k: 't5', a: 'p', t: 'The Treaty of San Lorenzo, as it came to be known, enabled and encouraged American settlers to continue westward expansion, made frontier areas more attractive and lucrative, and encouraged trade through the port of New Orleans.' },
+      { k: 't5', a: 'p', t: 'This treaty enabled and encouraged American settlers to continue westward expansion, made frontier areas more attractive and lucrative, and encouraged trade through the port of New Orleans.' },
+      { k: 't1', a: 'j', t: 'Britain agreed to cease antagonizing Native American violence in exchange for its status as a preferred trading partner.' },
+      { k: 't3', a: 'j', t: '_____ commented on the negative reaction saying he could “find his way by night from Philadelphia to New York by the fires of my burning effigies.”' },
       { k: 't6', a: 'p', t: '_____’s Federalist ties paid a dividend as well: the treaty carried the party out of its New England base and into regions where it had never found much footing.' }
     ];
     const tr = s.tr || {}, trV = s.trV || '', trH = s.trH || '';
@@ -847,10 +863,11 @@ class Component extends DCLogic {
       trNotes.push(ixNote('i', 'Diplomatically, unlike the unfavorable concessions made in Jay’s Treaty, Pinckney’s efforts placed the United States in a stronger position in relation to European powers.'));
     }
     trNotes.push(ixNote('s', 'The two piles and the answer choices are the activity’s. Every term and figure is the chapter’s.'));
+    const treatiesEcho = trSorted && trH ? ixEcho({ j: 'Jay’s Treaty', p: 'Pinckney’s Treaty' }[trH], 'Pinckney’s Treaty') : trSorted && trV ? ixEcho({ u: 'Unanimously', t: 'Exactly the two-thirds required', r: 'It was rejected' }[trV], 'Exactly the two-thirds required') : ixEcho('', '');
     const TREATIES = ixBase({
       kicker: 'Interactive · Two treaties', title: 'Which treaty was which?', question: 'What does a weak country get when it negotiates with strong ones?',
       intro: 'Sort every term into the treaty it belongs to, then answer the two questions that follow.',
-      hasChoices: true, groups: trGroups,
+      hasChoices: true, groups: trGroups, ...treatiesEcho,
       hasStatus: true, statusColor: trSorted && trV && trH ? IXG : IXB,
       statusHead: trSorted ? (trV && trH ? 'Two treaties, two results' : 'Sorted, with ' + trRight + ' of 6 as the chapter has them') : 'Sorted ' + trN + ' of 6',
       statusText: trSorted ? (trV && trH ? 'While Jay’s Treaty decreased the possibility of a war between the United States and Great Britain, the unresolved issues continued to strain the relationship between the two countries, leading to the War of 1812.' : 'Answer the questions below.') : 'Sort every term to go on.',
@@ -884,13 +901,14 @@ class Component extends DCLogic {
     }
     if (alI === 0 || alI === 3) alNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The laws and the resolutions are the chapter’s.'));
     const alBtns = [];
-    if (!alWait && alI < AL.length - 1) alBtns.push({ label: 'Next: ' + AL[alI + 1].tab + ' →', onClick: () => this.setState({ alI: alI + 1 }) });
     if (alI > 0) alBtns.push({ label: '← Go back', onClick: () => this.setState({ alI: alI - 1 }) });
+    if (!alWait && alI < AL.length - 1) alBtns.push({ label: 'Next: ' + AL[alI + 1].tab + ' →', onClick: () => this.setState({ alI: alI + 1 }) });
     if (alI > 0 || alG || alA) alBtns.push({ label: 'Start over', onClick: () => this.setState({ alI: 0, alG: '', alA: '' }) });
+    const alienEcho = alI === 0 ? ixEcho({ '7': 'Seven years', '14': 'Fourteen years', '21': 'Twenty-one years' }[alG], 'Fourteen years') : alI === 3 ? ixEcho({ acc: 'Accept the laws', crt: 'Rely on the Federalist courts', nul: 'Have state legislatures declare the laws void' }[alA], 'Have state legislatures declare the laws void') : ixEcho('', '');
     const ALIEN = ixBase({
       kicker: 'Interactive · The laws of 1798, and the answer', title: 'Four laws and a reply', question: 'What can a state do about a federal law it calls unconstitutional?',
       intro: 'Step through the laws. Two steps ask you to decide before the chapter answers.',
-      hasChoices: true, groups: alGroups,
+      hasChoices: true, groups: alGroups, ...alienEcho,
       hasStatus: true, statusColor: IXG, statusHead: alCur.date,
       statusText: alWait ? (alI === 0 ? 'Make your guess above to read the law.' : 'Make your choice above to see the answer the opposition gave.') : alCur.text,
       notes: alNotes,
@@ -901,22 +919,23 @@ class Component extends DCLogic {
     const inserts = {
       'Everything a Precedent': { 0: [F.inaugural] },
       'Two Men, Two Americas': { 2: [F.rivals] },
-      'The Debt and the Defector': { 1: [BONDS] },
-      'The Dinner on the Potomac': { 0: [DINNER] },
+      'The Debt and the Defector': { pre: [BONDS] },
+      'The Dinner on the Potomac': { pre: [DINNER] },
       'The War of Words': { 0: [F.gazettes] },
       'The Whiskey Rebellion': { 0: [F.whiskey] },
-      'Two Treaties': { 1: [F.pinckney], 2: [TREATIES] },
+      'Two Treaties': { 0: [TREATIES], 1: [F.pinckney] },
       'The Farewell': { 0: [F.farewell] },
       'Complex Characters': { 0: [F.lee] },
       'Democracy’s First Test': { 1: [{ isVote: true }] },
       'Adams Alone': { 0: [F.graham] },
       'The XYZ Affair and the Quasi-War': { 2: [F.xyz, F.recruit] },
-      'The Alien and Sedition Acts': { 2: [F.pugilists, ALIEN], 3: [F.song] },
+      'The Alien and Sedition Acts': { 1: [ALIEN], 2: [F.pugilists], 3: [F.song] },
       'The Federalists Fall': { 0: [F.houston] },
       'The Midnight Appointments': { 1: [{ isJudiciary: true }] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
+      ((inserts[sec.title] || {}).pre || []).forEach(w => blocks.push(w));
       sec.paras.forEach((p, j) => {
         const last = blocks[blocks.length - 1];
         if (p.startsWith('— ') && last && last.isP) blocks[blocks.length - 1] = { isQuote: true, text: last.text, by: p.slice(2) };
@@ -941,8 +960,8 @@ class Component extends DCLogic {
     const toc = tocRaw.map(t => ({ ...t, mark: t.mark || '', close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
-    const evRows = barRows([['John Adams, Federalist', 71, '71', G], ['Thomas Jefferson, Republican', 68, '68', B]], 71);
-    const jdRows = barRows([['New justices of the peace for the capital', 42, 'forty-two', R], ['New circuit judges', 16, 'sixteen', B], ['Districts', 16, 'sixteen', B], ['Circuits', 6, 'six', G]], 42);
+    const evRows = barRows([['John Adams, Federalist', 71, '71 electoral votes', G], ['Thomas Jefferson, Republican', 68, '68 electoral votes', B]], 71);
+    const jdRows = barRows([['New justices of the peace for the capital', 42, 'forty-two justices', R], ['New circuit judges', 16, 'sixteen judges', B], ['Districts', 16, 'sixteen districts', B], ['Circuits', 6, 'six circuits', G]], 42);
     const selW = (data, key) => ({ date: data[s[key]][0], who: data[s[key]][1], text: data[s[key]][2] });
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
@@ -1209,6 +1228,55 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 })();
 </script>
 <!-- site-search:end -->
+<script>
+// Phones: when a step button shortens a figure, bring the figure back into view instead of leaving the reader in the next section.
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    var card = b.closest('.ix');
+    var done = false;
+    function check() {
+      if (done) return; var r = card.getBoundingClientRect();
+      if (r.top < 0 && r.bottom < window.innerHeight * 0.5) {
+        done = true; var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.scrollY + r.top - 16, behavior: still ? 'auto' : 'smooth' });
+      }
+    }
+    [30, 120, 300].forEach(function (t) { setTimeout(check, t); });
+  }, true);
+})();
+</script>
+<script>
+// Screen readers: after a figure changes, read out the text that just appeared (the answer, the record, the next step).
+(function () {
+  var live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  function lines(card) {
+    var out = [], w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!n.textContent.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement; if (!p || p.closest('button,textarea,label,[aria-hidden="true"]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var n; while ((n = w.nextNode())) out.push(n.textContent.trim()); return out;
+  }
+  function watch(card) {
+    var before = {}; lines(card).forEach(function (t) { before[t] = 1; });
+    clearTimeout(card._ixT);
+    card._ixT = setTimeout(function () {
+      var fresh = lines(card).filter(function (t) { return !before[t]; });
+      if (!fresh.length) return; var msg = fresh.join(' ');
+      if (msg.length > 700) msg = msg.slice(0, 700).replace(/\s\S*$/, '') + '…';
+      live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60);
+    }, 400);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    watch(b.closest('.ix'));
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var r = e.target.closest && e.target.closest('.ix input[type="range"]'); if (r) watch(r.closest('.ix'));
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "912341899d2a428db50b18400c4eadb4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

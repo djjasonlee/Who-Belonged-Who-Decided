@@ -44,11 +44,17 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 ::selection{background:#efcf98;color:#16171a}
 ::highlight(lread){background-color:transparent;color:#ffdc8f;text-shadow:0 0 14px rgba(255,196,96,.9),0 0 4px rgba(255,196,96,.7)}
 .ix button{transition:box-shadow .25s ease,transform .25s ease}
-.ix button:hover,.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.ix button:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .lx button,.lx a,.gl{transition:box-shadow .25s ease,transform .25s ease}
-.lx button:hover,.lx button:focus-visible,.lx a:hover,.lx a:focus-visible,.gl:hover,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.lx button:focus-visible,.lx a:focus-visible,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.lx button:hover,.lx a:hover,.gl:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .hb{transition:box-shadow .25s ease,transform .25s ease}
-.hb:hover,.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}
+.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}@media (hover:hover){.hb:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}}
+/* Phones: thumb-sized targets in figures; small timeline markers get a larger invisible hit area. */
+@media (pointer:coarse),(max-width:640px){.ix button:not(.tlm):not(.fn){min-height:44px}}
+.tlm::after{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+.ix-swipe{display:none}@media (max-width:960px){.ix-swipe{display:block}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+textarea::placeholder{color:#8c9199;opacity:1}
 </style>
 </helmet>
 
@@ -219,13 +225,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
               <div style="display:flex;flex-direction:column;gap:8px">
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div role="heading" aria-level="3" style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
                 <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d0744d;margin-right:6px"></span>Interpretation</span>
               </div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
@@ -237,7 +243,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                       <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
                         <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
                       </sc-if>
-                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                      <div role="group" aria-label="{{ g.head }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
                         <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
                           <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
                             <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
@@ -250,6 +256,9 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-if>
 
+              <sc-if value="{{ b.hasEcho }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;color:#a3a7ae">{{ b.echo }}</div>
+              </sc-if>
               <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
                   <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
@@ -260,6 +269,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
                 <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
                   <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <sc-if value="{{ b.tableWide }}" hint-placeholder-val="{{ false }}"><div class="ix-swipe" style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae;margin:-4px 0 10px">Swipe sideways to see every column →</div></sc-if>
                   <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
                     <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
                       <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
@@ -687,8 +697,8 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
-    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c14-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
+    const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
+    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c14-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? (/^(Chart|Figure) by the author/.test(credit) ? credit : 'Credit: ' + credit) : '', hasCredit: !!credit });
     const F = {
       waxhaws: img("brave-boy-waxhaws", "1024/786", "720px", "Figure 14.2 · The Brave Boy of the Waxhaws, a Currier & Ives lithograph published in New York in 1876, nearly a century after the encounter it shows. The print’s own legend dates the scene to 1780.", "Library of Congress, Prints and Photographs Division, LC-DIG-pga-06223"),
       county: img("county-election", "2000/1439", "720px", "Figure 14.1 · The County Election, an oil painting by George Caleb Bingham, 1852. Bingham shows a polling-day crowd on and around a courthouse porch, with men voting, campaigning, drinking, and sleeping it off. Every figure in the scene is male; the blue banner overhead reads “The Will of the People the Supreme Law.” The canvas measures 38 by 52 inches.", "Saint Louis Art Museum, Gift of Bank of America (public domain)"),
@@ -712,12 +722,14 @@ class Component extends DCLogic {
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
     // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
-    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#d0744d';
     const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
     const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
-    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    // Echo the reader's answer beside the record's once a guess is made, as the witness figures do.
+    const ixEcho = (mine, rec, who) => mine ? { hasEcho: true, echo: 'You said: ' + mine + ' · ' + (mine === rec ? (who || 'The record') + ' agrees' : (who || 'The record') + ': ' + rec) } : { hasEcho: false, echo: '' };
+    const ixBase = o => ({ isIx: true, hasEcho: false, echo: '', hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o, tableWide: !!o.tableMin && o.tableMin !== '0' });
     const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
-    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    const ixSteps = (list, i, go) => ({ head: 'Step ' + (i + 1) + ' of ' + list.length, headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
     // 1. Who could vote: three dates, each with an estimate before the answer.
     const BL = [
       { tab: '1800', date: '1800', text: 'As late as 1800, not a single northern state placed any voting restrictions on African American males.' },
@@ -745,13 +757,14 @@ class Component extends DCLogic {
     if (blI === 2 && blC) blNotes.push(ixNote('i', 'In essence, race and gender had replaced class as the boundaries between those Americans who were permitted to enjoy political freedom and those who were not.'));
     blNotes.push(ixNote('s', 'The answer choices at each step are supplied by the activity. The dates, the figures, and the New York requirement are the chapter’s.'));
     const blBtns = [];
-    if (!blWait && blI < BL.length - 1) blBtns.push({ label: 'Next: ' + BL[blI + 1].tab + ' →', onClick: () => this.setState({ blI: blI + 1 }) });
     if (blI > 0) blBtns.push({ label: '← Go back', onClick: () => this.setState({ blI: blI - 1 }) });
+    if (!blWait && blI < BL.length - 1) blBtns.push({ label: 'Next: ' + BL[blI + 1].tab + ' →', onClick: () => this.setState({ blI: blI + 1 }) });
     if (blI > 0 || blA || blB || blC) blBtns.push({ label: 'Start over', onClick: () => this.setState({ blI: 0, blA: '', blB: '', blC: '' }) });
+    const ballotEcho = blI === 0 ? ixEcho({ none: 'None of them', half: 'About half', all: 'Nearly all' }[blA], 'None of them') : blI === 1 ? ixEcho({ w: 'White voters only', b: 'Black voters only', both: 'Both, on the same terms' }[blB], 'Black voters only') : blI === 2 ? ixEcho({ '5': 'Five', '12': 'Twelve', '20': 'Twenty' }[blC], 'Five') : ixEcho('', '');
     const BALLOT = ixBase({
       kicker: 'Interactive · Who could vote', title: 'Three dates, one shrinking circle', question: 'Who gets written out of a franchise that is widening for everyone else?',
       intro: 'Guess before each date opens. The chapter answers after you choose.',
-      hasChoices: true, groups: blGroups,
+      hasChoices: true, groups: blGroups, ...ballotEcho,
       hasStatus: true, statusColor: IXG, statusHead: blCur.date,
       statusText: blWait ? 'Make your choice above to see the chapter’s answer.' : blCur.text,
       notes: blNotes,
@@ -779,17 +792,18 @@ class Component extends DCLogic {
     if (cbI === 2) cbNotes.push(ixNote('r', 'The corrupt bargain tarnished the reputations of both Adams and Clay. Adams tried to prove his innocence by including Jackson’s supporters in his administration, only to have them sabotage it.'));
     if (cbI === 1) cbNotes.push(ixNote('s', 'Standing in Clay’s place is the activity’s device. What each candidate brought to the choice, and what Clay did, are the chapter’s.'));
     const cbBtns = [];
-    if (!cbWait && cbI < CB.length - 1) cbBtns.push({ label: 'Next: ' + CB[cbI + 1].tab + ' →', onClick: () => this.setState({ cbI: cbI + 1 }) });
     if (cbI > 0) cbBtns.push({ label: '← Go back', onClick: () => this.setState({ cbI: cbI - 1 }) });
+    if (!cbWait && cbI < CB.length - 1) cbBtns.push({ label: 'Next: ' + CB[cbI + 1].tab + ' →', onClick: () => this.setState({ cbI: cbI + 1 }) });
     if (cbI > 0 || cbPick) cbBtns.push({ label: 'Start over', onClick: () => this.setState({ cbI: 0, cbPick: '' }) });
+    const bargainEcho = cbI === 1 ? ixEcho((CBC.find(c => c.k === cbPick) || { n: '' }).n, 'John Quincy Adams', 'Clay') : ixEcho('', '');
     const BARGAIN = ixBase({
       kicker: 'Interactive · The corrupt bargain, 1824', title: 'Clay holds the deciding hand', question: 'When no one wins, who decides, and what does the decision cost?',
       intro: 'Work through the election. At the House, you make Clay’s choice before the chapter tells you what he did.',
-      hasChoices: true, groups: cbGroups,
+      hasChoices: true, groups: cbGroups, ...bargainEcho,
       hasStatus: true, statusColor: IXG, statusHead: cbCur.date,
       statusText: cbWait ? 'Make Clay’s choice above to see what he did.' : cbCur.text,
       notes: cbNotes,
-      ...(cbI === CB.length - 1 ? ixChallenge('ix-cb', 'Jackson’s supporters called it a corrupt bargain. What evidence would settle whether one took place, and does this chapter give you any of it?') : {}),
+      ...(cbI === CB.length - 1 && cbPick ? ixChallenge('ix-cb', 'Jackson’s supporters called it a corrupt bargain. What evidence would settle whether one took place, and does this chapter give you any of it?') : {}),
       hasButtons: cbBtns.length > 0, btns: cbBtns
     });
 
@@ -820,13 +834,14 @@ class Component extends DCLogic {
     if (nuI === 2) nuNotes.push(ixNote('r', 'Jackson answered with a proclamation that treated nullification as treason by another name, asked Congress for a Force Bill authorizing the army to collect the revenue, and privately offered to hang the first nullifier he could reach.'));
     if (nuI === 1 || nuI === 3) nuNotes.push(ixNote('s', 'The matching and the three answers are the activity’s. The toasts, the dates, and the outcome are the chapter’s.'));
     const nuBtns = [];
-    if (!nuWait && nuI < NU.length - 1) nuBtns.push({ label: 'Next: ' + NU[nuI + 1].tab + ' →', onClick: () => this.setState({ nuI: nuI + 1 }) });
     if (nuI > 0) nuBtns.push({ label: '← Go back', onClick: () => this.setState({ nuI: nuI - 1 }) });
+    if (!nuWait && nuI < NU.length - 1) nuBtns.push({ label: 'Next: ' + NU[nuI + 1].tab + ' →', onClick: () => this.setState({ nuI: nuI + 1 }) });
     if (nuI > 0 || nuA || nuB || nuW) nuBtns.push({ label: 'Start over', onClick: () => this.setState({ nuI: 0, nuA: '', nuB: '', nuW: '' }) });
+    const nullifEcho = nuI === 1 ? ixEcho(nuA && nuB ? { j: 'Jackson', c: 'Calhoun' }[nuA] + ', then ' + { j: 'Jackson', c: 'Calhoun' }[nuB] : '', 'Jackson, then Calhoun') : nuI === 3 ? ixEcho({ sc: 'South Carolina', aj: 'Jackson', both: 'Both claimed victory' }[nuW], 'Both claimed victory') : ixEcho('', '');
     const NULLIF = ixBase({
       kicker: 'Interactive · Nullification, 1828–1833', title: 'Two toasts and a standoff', question: 'Can a state refuse a law and still belong to the Union?',
       intro: 'Step through the crisis. At the dinner you match the toasts, and at the end you call the result.',
-      hasChoices: true, groups: nuGroups,
+      hasChoices: true, groups: nuGroups, ...nullifEcho,
       hasStatus: true, statusColor: IXG, statusHead: nuCur.date,
       statusText: nuWait ? (nuI === 1 ? 'Match both toasts above to see the dinner.' : 'Make your call above to see the chapter’s answer.') : nuCur.text,
       notes: nuNotes,
@@ -857,13 +872,14 @@ class Component extends DCLogic {
     if (rmI === 3 && rmW) rmNotes.push(ixNote('r', 'Jackson, attentive to Georgia’s stubborn claims of state authority in an era when the states carried enormous weight, had no intention of enforcing the decision, and he reportedly said, “The court made its decision, now let them enforce it.”'));
     if (rmI === 1 || rmI === 3) rmNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The counts, the rulings, and what followed are the chapter’s.'));
     const rmBtns = [];
-    if (!rmWait && rmI < RM.length - 1) rmBtns.push({ label: 'Next: ' + RM[rmI + 1].tab + ' →', onClick: () => this.setState({ rmI: rmI + 1 }) });
     if (rmI > 0) rmBtns.push({ label: '← Go back', onClick: () => this.setState({ rmI: rmI - 1 }) });
+    if (!rmWait && rmI < RM.length - 1) rmBtns.push({ label: 'Next: ' + RM[rmI + 1].tab + ' →', onClick: () => this.setState({ rmI: rmI + 1 }) });
     if (rmI > 0 || rmV || rmW) rmBtns.push({ label: 'Start over', onClick: () => this.setState({ rmI: 0, rmV: '', rmW: '' }) });
+    const removalEcho = rmI === 1 ? ixEcho({ easy: 'It passed easily', '20': 'By about twenty votes', '5': 'By five votes' }[rmV], 'By five votes') : rmI === 3 ? ixEcho({ obey: 'Georgia obeyed the ruling', dc: 'Washington enforced it', defy: 'Georgia defied it, and Washington did not enforce it' }[rmW], 'Georgia defied it, and Washington did not enforce it') : ixEcho('', '');
     const REMOVAL = ixBase({
       kicker: 'Interactive · The road to removal', title: 'Five steps to the Trail', question: 'What is a treaty worth when a state refuses it and the president agrees?',
       intro: 'Step through the road from the Cherokee council to the removal. Two steps ask you to decide first.',
-      hasChoices: true, groups: rmGroups,
+      hasChoices: true, groups: rmGroups, ...removalEcho,
       hasStatus: true, statusColor: IXG, statusHead: rmCur.date,
       statusText: rmWait ? (rmI === 1 ? 'Make your guess above to see the counts.' : 'Make your choice above to see what followed.') : rmCur.text,
       notes: rmNotes,
@@ -872,14 +888,14 @@ class Component extends DCLogic {
 
     const inserts = {
       'Waxhaws': { 0: [F.waxhaws] },
-      'The Circle Closes': { 0: [F.county, BALLOT] },
+      'The Circle Closes': { pre: [BALLOT], 0: [F.county] },
       'The Rise': { 1: [F.orleans] },
-      '1824 — The Corrupt Bargain': { 2: [BARGAIN] },
+      '1824 — The Corrupt Bargain': { 1: [BARGAIN] },
       '1828 — The First Modern Campaign': { 0: [F.coffin] },
       'The People’s House, Literally': { 0: [F.levee] },
-      'Nullification': { 3: [NULLIF] },
+      'Nullification': { 1: [NULLIF] },
       'Misfire': { pre: [F.avery], 0: [F.duel, F.attempt] },
-      'Indian Removal': { 0: [F.phoenix, F.routes], 1: [F.ross], 2: [REMOVAL, F.npswc] },
+      'Indian Removal': { 0: [F.phoenix, F.routes], 1: [F.ross, REMOVAL], 2: [F.npswc] },
       'The Bank War': { 0: [F.king] },
       'Complex Characters: Andrew Jackson': { pre: [F.earl] },
       'Finney and the Perfect Society': { 0: [F.camp] }
@@ -1177,6 +1193,55 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 })();
 </script>
 <!-- site-search:end -->
+<script>
+// Phones: when a step button shortens a figure, bring the figure back into view instead of leaving the reader in the next section.
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    var card = b.closest('.ix');
+    var done = false;
+    function check() {
+      if (done) return; var r = card.getBoundingClientRect();
+      if (r.top < 0 && r.bottom < window.innerHeight * 0.5) {
+        done = true; var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.scrollY + r.top - 16, behavior: still ? 'auto' : 'smooth' });
+      }
+    }
+    [30, 120, 300].forEach(function (t) { setTimeout(check, t); });
+  }, true);
+})();
+</script>
+<script>
+// Screen readers: after a figure changes, read out the text that just appeared (the answer, the record, the next step).
+(function () {
+  var live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  function lines(card) {
+    var out = [], w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!n.textContent.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement; if (!p || p.closest('button,textarea,label,[aria-hidden="true"]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var n; while ((n = w.nextNode())) out.push(n.textContent.trim()); return out;
+  }
+  function watch(card) {
+    var before = {}; lines(card).forEach(function (t) { before[t] = 1; });
+    clearTimeout(card._ixT);
+    card._ixT = setTimeout(function () {
+      var fresh = lines(card).filter(function (t) { return !before[t]; });
+      if (!fresh.length) return; var msg = fresh.join(' ');
+      if (msg.length > 700) msg = msg.slice(0, 700).replace(/\s\S*$/, '') + '…';
+      live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60);
+    }, 400);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    watch(b.closest('.ix'));
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var r = e.target.closest && e.target.closest('.ix input[type="range"]'); if (r) watch(r.closest('.ix'));
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "912341899d2a428db50b18400c4eadb4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

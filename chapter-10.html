@@ -44,11 +44,17 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 ::selection{background:#efcf98;color:#16171a}
 ::highlight(lread){background-color:transparent;color:#ffdc8f;text-shadow:0 0 14px rgba(255,196,96,.9),0 0 4px rgba(255,196,96,.7)}
 .ix button{transition:box-shadow .25s ease,transform .25s ease}
-.ix button:hover,.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.ix button:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .lx button,.lx a,.gl{transition:box-shadow .25s ease,transform .25s ease}
-.lx button:hover,.lx button:focus-visible,.lx a:hover,.lx a:focus-visible,.gl:hover,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.lx button:focus-visible,.lx a:focus-visible,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.lx button:hover,.lx a:hover,.gl:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .hb{transition:box-shadow .25s ease,transform .25s ease}
-.hb:hover,.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}
+.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}@media (hover:hover){.hb:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}}
+/* Phones: thumb-sized targets in figures; small timeline markers get a larger invisible hit area. */
+@media (pointer:coarse),(max-width:640px){.ix button:not(.tlm):not(.fn){min-height:44px}}
+.tlm::after{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+.ix-swipe{display:none}@media (max-width:960px){.ix-swipe{display:block}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+textarea::placeholder{color:#8c9199;opacity:1}
 </style>
 </helmet>
 
@@ -211,7 +217,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isDebt }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · The debts of victory</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 10.8 · The debts of victory</div>
               <sc-for list="{{ dbRows }}" as="dw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -223,12 +229,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">The vast amount of war debt resulted in an economic depression.</div>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Continental currency had depreciated dramatically, and war bonds sold at 10–20 percent of their original value.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 13.</div>
             </div>
           </sc-if>
 
           <sc-if value="{{ b.isDelegates }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · The men in the room, 1787</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 10.10 · The men in the room, 1787</div>
               <sc-for list="{{ dlRows }}" as="lw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -240,6 +247,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Of the fifty-five men who participated, thirty-nine signed the Constitution.</div>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The proceedings took place behind closed doors.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures.</div>
             </div>
           </sc-if>
 
@@ -247,13 +255,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
               <div style="display:flex;flex-direction:column;gap:8px">
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div role="heading" aria-level="3" style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
                 <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d0744d;margin-right:6px"></span>Interpretation</span>
               </div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
@@ -265,7 +273,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                       <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
                         <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
                       </sc-if>
-                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                      <div role="group" aria-label="{{ g.head }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
                         <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
                           <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
                             <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
@@ -278,6 +286,9 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-if>
 
+              <sc-if value="{{ b.hasEcho }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;color:#a3a7ae">{{ b.echo }}</div>
+              </sc-if>
               <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
                   <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
@@ -301,7 +312,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 <div style="display:flex;flex-direction:column;gap:14px">
               <div style="display:flex;flex-wrap:wrap;gap:32px">
                 <div style="display:flex;flex-direction:column;gap:2px">
-                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:44px;line-height:1;color:#c2653f">{{ b.bigA }}</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:44px;line-height:1;color:#d0744d">{{ b.bigA }}</div>
                   <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ b.bigALabel }}</div>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:2px">
@@ -313,9 +324,9 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 <div style="display:flex;flex-direction:column;gap:6px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline">
                     <div style="font-family:'Newsreader',serif;font-size:17px;color:#dcd8d1">{{ sw.label }}</div>
-                    <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;color:#c2653f">{{ sw.value }}</div>
+                    <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;color:#d0744d">{{ sw.value }}</div>
                   </div>
-                  <div style="position:relative;height:12px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ sw.width }};min-width:3px;background:#c2653f;transition:width .5s ease"></div></div>
+                  <div style="position:relative;height:12px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ sw.width }};min-width:3px;background:#d0744d;transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
                 </div>
@@ -328,6 +339,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
                 <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
                   <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <sc-if value="{{ b.tableWide }}" hint-placeholder-val="{{ false }}"><div class="ix-swipe" style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae;margin:-4px 0 10px">Swipe sideways to see every column →</div></sc-if>
                   <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
                     <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
                       <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
@@ -382,7 +394,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isPress }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · The newspapers</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 10.11 · The newspapers</div>
               <sc-for list="{{ prRows }}" as="pw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -393,6 +405,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">The Anti-Federalists lacked recognizable, famous men, and the power of a national media campaign.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 48.</div>
             </div>
           </sc-if>
 
@@ -761,9 +774,9 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
-    const tab = on => ({ bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
-    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c10-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
+    const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
+    const tab = on => ({ pressed: on, bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
+    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c10-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? (/^(Chart|Figure) by the author/.test(credit) ? credit : 'Credit: ' + credit) : '', hasCredit: !!credit });
     const F = {
       newburgh: img("sterner-newburgh-saam", "2218/1536", "820px", "Figure 10.1 · Albert Sterner, Washington Prevents a Military Dictatorship, etching, 1932, from the portfolio The Bicentennial Pageant of George Washington. Sterner imagined Washington addressing his officers at Newburgh, New York, in March 1783, a century and a half after the event.", "Smithsonian American Art Museum, Gift of Herbert Brook, 1983.75.16. Public domain. Cropped for this edition"),
       census: img("banneker-almanack-census-1793", "1830/1410", "760px", "Figure 10.4 · Benjamin Banneker, Almanack and Ephemeris for 1793 (Philadelphia: Joseph Crukshank). Below Banneker’s initials, “B. B.,” at the end of his eclipse calculations, the almanac prints the first census returns by state; starred figures are estimates for states that had not yet reported. Virginia’s 747,610 includes 292,627 enslaved people, counted here in full. For seats in the House, the Constitution counted only three fifths of them.", "National Museum of African American History and Culture, 2014.63.31. CC0"),
@@ -771,7 +784,7 @@ class Component extends DCLogic {
       bill: img("bill-of-rights-1789", "1400/1489", "600px", "Figure 10.7 · The enrolled joint resolution Congress passed on September 25, 1789, proposing twelve amendments to the states. The states ratified ten by December 15, 1791, and those ten became the Bill of Rights.", "National Archives"),
       articles: img("articles-confederation", "1400/1260", "640px", "Articles of Confederation, sheet 1 (detail): “To all to whom these Presents shall come.”", "National Archives, NAID 301687"),
       shays: img("shays-shattuck", "1400/1556", "600px", "Figure 10.2 · Daniel Shays and Job Shattuck in a woodcut by an unknown artist, 1787. The print names him “Gen.,” a rank his followers gave him and the army never did; Shays left the Continental Army a captain.", "National Portrait Gallery, Smithsonian Institution"),
-      road: img("road-to-philadelphia", "1400/796", "760px", "The road to Philadelphia, 1785–1787: states represented at Mount Vernon, Annapolis, and Philadelphia (chart)", 'Figure by the author'),
+      road: img("road-to-philadelphia", "1400/796", "760px", "Figure 10.9 · The road to Philadelphia, 1785–1787: states represented at Mount Vernon, Annapolis, and Philadelphia (chart)", 'Chart by the author from the chapter’s figures. Source: notes 17 and 22.'),
       constitution: img("constitution-p1", "1400/1695", "600px", "Figure 10.5 · The first of the Constitution’s four parchment pages, containing Article I. Its census clause counts the enslaved as “three fifths of all other Persons.”", "National Archives"),
       threefifths: img("three-fifths-clause", "1600/210", "820px", "Article I, Section 2, from page 1 of the Constitution: “three fifths of all other Persons.”", "National Archives, NAID 1667751"),
       pillars: img("federal-pillars", "1400/964", "720px", "Figure 10.6 · The Massachusetts Centinel tracked ratification as a colonnade raised one state at a time: five pillars on January 16, 1788, with Massachusetts going up; eight on June 11; eleven on August 2, with North Carolina rising and Rhode Island’s pillar broken. Beside it: “The foundation good—it may yet be SAVED.”", "Library of Congress, Serial and Government Publications Division"),
@@ -782,16 +795,18 @@ class Component extends DCLogic {
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
     // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
-    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#d0744d';
     const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
     const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
-    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    // Echo the reader's answer beside the record's once a guess is made, as the witness figures do.
+    const ixEcho = (mine, rec, who) => mine ? { hasEcho: true, echo: 'You said: ' + mine + ' · ' + (mine === rec ? (who || 'The record') + ' agrees' : (who || 'The record') + ': ' + rec) } : { hasEcho: false, echo: '' };
+    const ixBase = o => ({ isIx: true, hasEcho: false, echo: '', hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o, tableWide: !!o.tableMin && o.tableMin !== '0' });
     const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
-    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    const ixSteps = (list, i, go) => ({ head: 'Step ' + (i + 1) + ' of ' + list.length, headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
     // 1. The vote on July 16, 1787: call every state, then see Madison's count.
     const VT = [['Massachusetts', 'split'], ['Connecticut', 'yes'], ['New Jersey', 'yes'], ['Pennsylvania', 'no'], ['Delaware', 'yes'], ['Maryland', 'yes'], ['Virginia', 'no'], ['North Carolina', 'yes'], ['South Carolina', 'no'], ['Georgia', 'no'], ['New York', 'out'], ['New Hampshire', 'out'], ['Rhode Island', 'out']];
     const VTW = { yes: 'Yes', no: 'No', split: 'Divided', out: 'Not voting' };
-    const VTST = { yes: { bg: 'rgba(239,207,152,.22)', border: '#efcf98', color: '#efcf98' }, no: { bg: 'rgba(194,101,63,.22)', border: '#c2653f', color: '#e59b7d' }, split: { bg: 'linear-gradient(90deg,rgba(239,207,152,.22) 50%,rgba(194,101,63,.22) 50%)', border: '#a3a7ae', color: '#dcd8d1' }, out: { bg: 'transparent', border: '#4a4e56', color: '#8c9199' } };
+    const VTST = { yes: { bg: 'rgba(239,207,152,.22)', border: '#efcf98', color: '#efcf98' }, no: { bg: 'rgba(194,101,63,.22)', border: '#d0744d', color: '#e59b7d' }, split: { bg: 'linear-gradient(90deg,rgba(239,207,152,.22) 50%,rgba(194,101,63,.22) 50%)', border: '#a3a7ae', color: '#dcd8d1' }, out: { bg: 'transparent', border: '#4a4e56', color: '#8c9199' } };
     const vtG = s.vtG || '', vtC = s.vtC || {}, vtN = VT.filter(x => vtC[x[0]]).length, vtAll = vtN === VT.length;
     const vtNext = (VT.find(x => !vtC[x[0]]) || VT[0])[0];
     const vtTiles = VT.map(([n, k]) => {
@@ -816,7 +831,7 @@ class Component extends DCLogic {
     const VOTE = ixBase({
       kicker: 'Interactive · The vote on July 16, 1787', title: 'Call the roll', question: 'How much of the Constitution rests on a single state’s vote?',
       intro: 'Guess the result, then call each state in turn and compare your call with the record.',
-      hasChoices: vtGroups.length > 0, groups: vtGroups,
+      hasChoices: vtGroups.length > 0, groups: vtGroups, ...ixEcho({ easy: 'It passed easily', one: 'It passed by a single state', fail: 'It failed' }[vtG], 'It passed by a single state'),
       hasStatus: true, statusColor: IXG,
       statusHead: vtAll ? 'The count' : (vtG ? 'Called ' + vtN + ' of 13' : 'July 16, 1787'),
       statusText: vtAll ? 'Five states voted yes, four voted no, and one was divided. The convention adopted the Connecticut Compromise by a single state. Three states were not in the room to vote. You called ' + vtRight + ' of 13 as Madison recorded them.' : (vtG ? 'Call every state to see Madison’s count.' : 'Make your guess above to open the roll.'),
@@ -856,10 +871,12 @@ class Component extends DCLogic {
     const sfNotes = [];
     if (sfPicked && sfGain) sfNotes.push(ixNote('r', 'The southern states held 48 of 105, 14 more than if the enslaved had not counted.'));
     sfNotes.push(ixNote('s', 'The predictions and the three answers are the activity’s. Every seat count is figured from the census.'));
+    const sfLab = k => (SF[+k] || {}).tab || '';
+    const sfEcho = sfGain ? ixEcho({ '0': 'None', '14': '14 more', '30': '30 more' }[sfGain], '14 more') : sfPicked ? ixEcho('South, ' + sfLab(sfS).toLowerCase() + '; North, ' + sfLab(sfNo).toLowerCase(), 'South, counted in full; North, not counted', 'The chapter') : ixEcho('', '');
     const SEATS = ixBase({
       kicker: 'Interactive · What the clause did to the House', title: 'Count the seats three ways', question: 'What is a compromise worth when you can count it in seats?',
       intro: 'Say what each side wanted, then switch between the three counting rules and read the seats.',
-      hasChoices: true, groups: sfGroups,
+      hasChoices: true, groups: sfGroups, ...sfEcho,
       hasStatus: sfPicked, statusColor: IXG, statusHead: sfPicked ? SF[sfI].date : '',
       statusText: sfPicked ? SF[sfI].text : '',
       hasBars: sfPicked, bars: sfBars, bigA: sfSouthN, bigALabel: 'House seats, Delaware and south', bigB: sfNorthN, bigBLabel: 'House seats, all other states',
@@ -889,8 +906,8 @@ class Component extends DCLogic {
       wtNotes.push(ixNote('i', 'The Confederacy’s wording does not, by itself, settle every question about the intentions of the framers in 1787.'));
     }
     const wtBtns = [];
-    if (!wtWait && wtI < WT.length - 1) wtBtns.push({ label: 'Next: ' + WT[wtI + 1].tab + ' →', onClick: () => this.setState({ wtI: wtI + 1 }) });
     if (wtI > 0) wtBtns.push({ label: '← Go back', onClick: () => this.setState({ wtI: wtI - 1 }) });
+    if (!wtWait && wtI < WT.length - 1) wtBtns.push({ label: 'Next: ' + WT[wtI + 1].tab + ' →', onClick: () => this.setState({ wtI: wtI + 1 }) });
     if (wtI > 0 || wtR) wtBtns.push({ label: 'Start over', onClick: () => this.setState({ wtI: 0, wtR: '' }) });
     const WITNESS = ixBase({
       kicker: 'Interactive · Three witnesses', title: 'What the silence meant', question: 'What does a document prove by the words it refuses to use?',
@@ -912,27 +929,28 @@ class Component extends DCLogic {
       { tab: '1791', date: '1791', text: 'The first ten amendments, the Bill of Rights, became official.' }
     ];
     const rtI = s.rtI || 0, rtG = s.rtG || '', rtP = s.rtP || '';
-    const rtCur = RT[rtI], rtWait = (rtI === 0 && !rtG) || (rtI === 3 && !rtP);
+    const rtCur = RT[rtI], rtWait = (rtI === 0 && !rtG) || (rtI === 2 && !rtP);
     const rtGroups = [ixSteps(RT, rtI, k => this.setState({ rtI: k }))];
     if (rtI === 0) rtGroups.push({ head: 'Guess first · how many of the 13 states were needed?', headColor: IXB, hasNote: true, note: 'The delegates had to set the bar for their own document. Guess it before you read it.', minW: '130px', opts: [
       ixOpt('7', '', rtG === '7', () => this.setState({ rtG: '7' })),
       ixOpt('9', '', rtG === '9', () => this.setState({ rtG: '9' })),
       ixOpt('All 13', '', rtG === '13', () => this.setState({ rtG: '13' }))] });
-    if (rtI === 3) rtGroups.push({ head: 'Decide first · which two states could it not work without?', headColor: IXB, hasNote: true, note: 'Nine states had ratified, and the Constitution was in force. Two states were still out, and everyone knew the plan needed them.', minW: '190px', opts: [
+    if (rtI === 2) rtGroups.push({ head: 'Decide first · which two states could it not work without?', headColor: IXB, hasNote: true, note: 'Nine states had ratified, and the Constitution was in force. Two states were still out, and everyone knew the plan needed them.', minW: '190px', opts: [
       ixOpt('Massachusetts and Pennsylvania', '', rtP === 'mp', () => this.setState({ rtP: 'mp' })),
       ixOpt('New York and Virginia', '', rtP === 'nv', () => this.setState({ rtP: 'nv' })),
       ixOpt('North Carolina and Rhode Island', '', rtP === 'nr', () => this.setState({ rtP: 'nr' }))] });
     const rtNotes = [];
-    if (rtI === 3 && rtP) rtNotes.push(ixNote('r', 'Virginia, New York, North Carolina, and Rhode Island left the convention opposed to the new plan, and everyone knew that unless New York and Virginia embraced the Constitution, it had no hope of ever working.'));
-    if (rtI === 0 || rtI === 3) rtNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The dates and the answers are the chapter’s.'));
+    if (rtI === 2 && rtP) rtNotes.push(ixNote('r', 'Virginia, New York, North Carolina, and Rhode Island left the convention opposed to the new plan, and everyone knew that unless New York and Virginia embraced the Constitution, it had no hope of ever working.'));
+    if (rtI === 0 || rtI === 2) rtNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The dates and the answers are the chapter’s.'));
     const rtBtns = [];
-    if (!rtWait && rtI < RT.length - 1) rtBtns.push({ label: 'Next: ' + RT[rtI + 1].tab + ' →', onClick: () => this.setState({ rtI: rtI + 1 }) });
     if (rtI > 0) rtBtns.push({ label: '← Go back', onClick: () => this.setState({ rtI: rtI - 1 }) });
+    if (!rtWait && rtI < RT.length - 1) rtBtns.push({ label: 'Next: ' + RT[rtI + 1].tab + ' →', onClick: () => this.setState({ rtI: rtI + 1 }) });
     if (rtI > 0 || rtG || rtP) rtBtns.push({ label: 'Start over', onClick: () => this.setState({ rtI: 0, rtG: '', rtP: '' }) });
+    const rtEcho = rtI === 0 ? ixEcho({ '7': '7', '9': '9', '13': 'All 13' }[rtG], '9') : rtI === 2 ? ixEcho({ mp: 'Massachusetts and Pennsylvania', nv: 'New York and Virginia', nr: 'North Carolina and Rhode Island' }[rtP], 'New York and Virginia') : ixEcho('', '');
     const RATIFY = ixBase({
       kicker: 'Interactive · The road to ratification, 1787–1791', title: 'Nine states and four years', question: 'How close did the Constitution come to never taking effect?',
       intro: 'Step through the four years. Two steps ask you to decide before the chapter answers.',
-      hasChoices: true, groups: rtGroups,
+      hasChoices: true, groups: rtGroups, ...rtEcho,
       hasStatus: true, statusColor: IXG, statusHead: rtCur.date,
       statusText: rtWait ? 'Make your choice above to see the chapter’s answer.' : rtCur.text,
       notes: rtNotes,
@@ -947,15 +965,16 @@ class Component extends DCLogic {
       'The Road to Philadelphia': { 0: [F.road] },
       'Philadelphia, May 1787': { 4: [F.crest] },
       'New Men': { 0: [{ isDelegates: true }] },
-      'The Great Compromise': { 0: [VOTE] },
-      'Three-Fifths': { 0: [F.threefifths], 1: [SEATS, F.census] },
-      'The Word That Isn’t There': { 0: [F.constitution], 2: [WITNESS] },
-      'The Campaign': { 0: [RATIFY] },
+      'The Great Compromise': { pre: [VOTE] },
+      'Three-Fifths': { pre: [SEATS], 0: [F.threefifths], 1: [F.census] },
+      'The Word That Isn’t There': { 0: [F.constitution, WITNESS] },
+      'The Campaign': { pre: [RATIFY] },
       'The Case Against': { 7: [F.pillars, { isPress: true }] },
       'The Bill of Rights': { 1: [F.bill], 2: [F.chair] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
+      ((inserts[sec.title] || {}).pre || []).forEach(w => blocks.push(w));
       sec.paras.forEach((p, j) => {
         const last = blocks[blocks.length - 1];
         if (p.startsWith('— ') && last && last.isP) blocks[blocks.length - 1] = { isQuote: true, text: last.text, by: p.slice(2) };
@@ -975,8 +994,8 @@ class Component extends DCLogic {
 
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
     const dbRows = barRows([['National government, domestic debt', 42, 'about $42 million', R], ['State governments, mostly war debts', 25, 'about $25 million', B], ['National government, foreign debt', 12, 'about $12 million', G]], 42);
-    const dlRows = barRows([['Took part in the convention', 55, 'fifty-five', G], ['Signed the Constitution', 39, 'thirty-nine', G], ['Attended every session', 33, 'thirty-three', B], ['Owned enslaved people', 25, 'twenty-five', R], ['Had served in the War for Independence', 22, 'twenty-two', B], ['Had signed the Declaration of Independence', 8, 'eight', B]], 55);
-    const prRows = barRows([['Newspapers in circulation', 100, 'near 100', B], ['Sided with ratification', 88, '88', G]], 100);
+    const dlRows = barRows([['Took part in the convention', 55, 'fifty-five men', G], ['Signed the Constitution', 39, 'thirty-nine men', G], ['Attended every session', 33, 'thirty-three men', B], ['Owned enslaved people', 25, 'twenty-five men', R], ['Had served in the War for Independence', 22, 'twenty-two men', B], ['Had signed the Declaration of Independence', 8, 'eight men', B]], 55);
+    const prRows = barRows([['Newspapers in circulation', 100, 'near 100 newspapers', B], ['Sided with ratification', 88, '88 newspapers', G]], 100);
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
@@ -1242,6 +1261,55 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 })();
 </script>
 <!-- site-search:end -->
+<script>
+// Phones: when a step button shortens a figure, bring the figure back into view instead of leaving the reader in the next section.
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    var card = b.closest('.ix');
+    var done = false;
+    function check() {
+      if (done) return; var r = card.getBoundingClientRect();
+      if (r.top < 0 && r.bottom < window.innerHeight * 0.5) {
+        done = true; var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.scrollY + r.top - 16, behavior: still ? 'auto' : 'smooth' });
+      }
+    }
+    [30, 120, 300].forEach(function (t) { setTimeout(check, t); });
+  }, true);
+})();
+</script>
+<script>
+// Screen readers: after a figure changes, read out the text that just appeared (the answer, the record, the next step).
+(function () {
+  var live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  function lines(card) {
+    var out = [], w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!n.textContent.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement; if (!p || p.closest('button,textarea,label,[aria-hidden="true"]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var n; while ((n = w.nextNode())) out.push(n.textContent.trim()); return out;
+  }
+  function watch(card) {
+    var before = {}; lines(card).forEach(function (t) { before[t] = 1; });
+    clearTimeout(card._ixT);
+    card._ixT = setTimeout(function () {
+      var fresh = lines(card).filter(function (t) { return !before[t]; });
+      if (!fresh.length) return; var msg = fresh.join(' ');
+      if (msg.length > 700) msg = msg.slice(0, 700).replace(/\s\S*$/, '') + '…';
+      live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60);
+    }, 400);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    watch(b.closest('.ix'));
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var r = e.target.closest && e.target.closest('.ix input[type="range"]'); if (r) watch(r.closest('.ix'));
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "912341899d2a428db50b18400c4eadb4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

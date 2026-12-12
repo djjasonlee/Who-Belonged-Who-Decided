@@ -44,11 +44,17 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 ::selection{background:#efcf98;color:#16171a}
 ::highlight(lread){background-color:transparent;color:#ffdc8f;text-shadow:0 0 14px rgba(255,196,96,.9),0 0 4px rgba(255,196,96,.7)}
 .ix button{transition:box-shadow .25s ease,transform .25s ease}
-.ix button:hover,.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.ix button:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .lx button,.lx a,.gl{transition:box-shadow .25s ease,transform .25s ease}
-.lx button:hover,.lx button:focus-visible,.lx a:hover,.lx a:focus-visible,.gl:hover,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.lx button:focus-visible,.lx a:focus-visible,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.lx button:hover,.lx a:hover,.gl:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .hb{transition:box-shadow .25s ease,transform .25s ease}
-.hb:hover,.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}
+.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}@media (hover:hover){.hb:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}}
+/* Phones: thumb-sized targets in figures; small timeline markers get a larger invisible hit area. */
+@media (pointer:coarse),(max-width:640px){.ix button:not(.tlm):not(.fn){min-height:44px}}
+.tlm::after{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+.ix-swipe{display:none}@media (max-width:960px){.ix-swipe{display:block}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+textarea::placeholder{color:#8c9199;opacity:1}
 </style>
 </helmet>
 
@@ -219,13 +225,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
               <div style="display:flex;flex-direction:column;gap:8px">
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div role="heading" aria-level="3" style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
                 <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d0744d;margin-right:6px"></span>Interpretation</span>
               </div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
@@ -237,7 +243,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                       <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
                         <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
                       </sc-if>
-                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                      <div role="group" aria-label="{{ g.head }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
                         <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
                           <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
                             <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
@@ -250,6 +256,9 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-if>
 
+              <sc-if value="{{ b.hasEcho }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;color:#a3a7ae">{{ b.echo }}</div>
+              </sc-if>
               <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
                   <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
@@ -260,6 +269,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
                 <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
                   <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <sc-if value="{{ b.tableWide }}" hint-placeholder-val="{{ false }}"><div class="ix-swipe" style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae;margin:-4px 0 10px">Swipe sideways to see every column →</div></sc-if>
                   <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
                     <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
                       <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
@@ -687,8 +697,8 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
-    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c13-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
+    const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
+    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c13-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? (/^(Chart|Figure) by the author/.test(credit) ? credit : 'Credit: ' + credit) : '', hasCredit: !!credit });
     const F = {
       lockdiag: img('lock-diagram', '1520/980', '760px', 'Figure 13.24 · How a canal lock lifts a boat. The boat enters, the lower gate closes, water from the upper level fills the chamber and raises the boat, and when the levels match the upper gate opens. Going down reverses the steps.', 'Diagram by the author'),
       fultoncard: img('fulton-card', '1400/780', '760px', 'Figure 13.8 · New York to Albany, 150 miles, before and after steam. Fulton’s boat made the trip in 32 hours in 1807, against the wind and under steam alone. A sloop might make it in 24 hours, but that was the exception; a week was much more likely.', 'Fulton’s published account, 1807, as reproduced by HistoryCentral; Scenic Hudson, “Sloops: the Special Boats that Transformed the Hudson”; figure by the author'),
@@ -696,7 +706,7 @@ class Component extends DCLogic {
       arteries: img('arteries-map', '1400/1060', '820px', 'Figure 13.3 · The arteries of the Market Revolution: the National Road, the Erie Canal, the Ohio and Mississippi rivers, and the first telegraph line, Washington to Baltimore.', 'Map by the author; base data Natural Earth (public domain). Routes approximate'),
       steamboat: img('fulton-steamboat-hollyer', '1478/742', '720px', 'Figure 13.27 · “First trip of Fulton’s steamboat to Albany, 1807,” engraving by Samuel Hollyer, copyright 1907. Hollyer drew the scene a century after the voyage, so it shows how later generations pictured it.', 'Library of Congress, Prints and Photographs Division (cph 3a05165)'),
       slater: img('slater-mill-axonometric', '1800/1432', '820px', 'Figure 13.12 · Slater Mill, Pawtucket, Rhode Island, in an exploded view of the mill’s framing and foundation beside the Blackstone River, showing the mill building of 1793 and its additions of 1801, 1818–1820, and 1828–1832. Slater began spinning in December 1790 in a nearby clothier’s shop; this building came three years later. Drawn by Karl N. Bodensiek.', 'Historic American Engineering Record (HAER RI-1), Library of Congress'),
-      lowellnums: img('lowell-numbers', '1400/720', '720px', 'Figure 13.17 · The Lowell mills in the chapter’s numbers: the span of the workday, and who filled the mills.', 'Figure by the author; figures from the chapter text'),
+      lowellnums: img('lowell-numbers', '1400/720', '720px', 'Figure 13.17 · The Lowell mills in the chapter’s numbers: the span of the workday, and who filled the mills.', 'Chart by the author from the chapter’s figures. Source: notes 25 and 28.'),
       note: img('bank-note-1816', '1800/740', '640px', 'Figure 13.2 · A $5 note of the Farmers and Mechanics Bank of Cincinnati, dated July 20, 1816. The bank failed three years later, in the Panic of 1819.', 'National Museum of American History, Smithsonian Institution'),
       lockport: img('lockport-excavation', '1400/1035', '640px', 'Figure 13.23 · Process of Excavation, Lockport. A lithograph printed by Imbert, catalogued as 1825, showing derricks lifting stone from the rock cut at Lockport. The print records the work; it does not identify the men doing it.', 'Library of Congress, Prints and Photographs Division'),
       erie: img('erie-canal-chart', '1400/840', '720px', 'Figure 13.22 · The scale of the Erie Canal: 363 miles, against about twenty-seven for the longest earlier American canal. On the Buffalo-to-New York route, freight cost 19.12 cents per ton-mile in 1817 and 1.68 cents once the canal was complete, a drop of about 91 percent. The figures describe that route, not every shipment everywhere.', 'Klein and Matthews, European Review of Economic History (2026); length from the chapter text'),
@@ -724,20 +734,22 @@ class Component extends DCLogic {
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
     // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
-    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#d0744d';
     const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
     const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
-    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    // Echo the reader's answer beside the record's once a guess is made, as the witness figures do.
+    const ixEcho = (mine, rec, who) => mine ? { hasEcho: true, echo: 'You said: ' + mine + ' · ' + (mine === rec ? (who || 'The record') + ' agrees' : (who || 'The record') + ': ' + rec) } : { hasEcho: false, echo: '' };
+    const ixBase = o => ({ isIx: true, hasEcho: false, echo: '', hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o, tableWide: !!o.tableMin && o.tableMin !== '0' });
     const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
-    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    const ixSteps = (list, i, go) => ({ head: 'Step ' + (i + 1) + ' of ' + list.length, headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
     // 1. What the National Road changed: four steps, with a sort and a judgement call.
     const NRS = [
       { k: 'wf', n: 'Western farmers', a: 'g', t: 'Western farmers could reach eastern markets more easily.' },
+      { k: 'of', n: 'Places left off the road', a: 'l', t: 'Places on the road rose; places left off it lagged.' },
       { k: 'em', n: 'Eastern merchants', a: 'g', t: 'Eastern merchants could reach western customers.' },
       { k: 'se', n: 'Settlers', a: 'g', t: 'Settlers could travel west with families and possessions instead of abandoning everything that could not be carried on a packhorse or flatboat.' },
-      { k: 'tn', n: 'Towns along the route', a: 'g', t: 'Towns along the route could attract businesses, inns, workshops, and the commercial traffic that followed the road.' },
-      { k: 'of', n: 'Places left off the road', a: 'l', t: 'Places on the road rose; places left off it lagged.' },
-      { k: 'nn', n: 'Native nations', a: 'l', t: 'Every improvement that made it easier for American families to move west made it harder for Native nations to hold the land those families claimed.' }
+      { k: 'nn', n: 'Native nations', a: 'l', t: 'Every improvement that made it easier for American families to move west made it harder for Native nations to hold the land those families claimed.' },
+      { k: 'tn', n: 'Towns along the route', a: 'g', t: 'Towns along the route could attract businesses, inns, workshops, and the commercial traffic that followed the road.' }
     ];
     const NR = [
       { tab: 'Distance', date: 'Distance', text: 'What the National Road changed was the cost of distance. Political information, newspapers, mail, and ideas could circulate across a wider geographic area. In short, the road reduced one of the costs of geographic separation. That changed the economic possibilities of every place it touched.' },
@@ -763,13 +775,14 @@ class Component extends DCLogic {
     if (nrI === 3 && nrU) nrNotes.push(ixNote('i', 'The federal government helped create economic opportunity by connecting the country. That connection, once made, raised new questions about who the connection served and who it left behind.'));
     if (nrI === 1 || nrI === 3) nrNotes.push(ixNote('s', 'The two piles and the yes-or-no are the activity’s. Every sentence revealed is the chapter’s.'));
     const nrBtns = [];
-    if (!nrWait && nrI < NR.length - 1) nrBtns.push({ label: 'Next: ' + NR[nrI + 1].tab + ' →', onClick: () => this.setState({ nrI: nrI + 1 }) });
     if (nrI > 0) nrBtns.push({ label: '← Go back', onClick: () => this.setState({ nrI: nrI - 1 }) });
+    if (!nrWait && nrI < NR.length - 1) nrBtns.push({ label: 'Next: ' + NR[nrI + 1].tab + ' →', onClick: () => this.setState({ nrI: nrI + 1 }) });
     if (nrI > 0 || nrN || nrU) nrBtns.push({ label: 'Start over', onClick: () => this.setState({ nrI: 0, nrS: {}, nrU: '' }) });
+    const roadEcho = nrI === 3 ? ixEcho({ y: 'Yes, one market made one people', n: 'No, it did not' }[nrU], 'No, it did not', 'The chapter') : ixEcho('', '');
     const ROAD = ixBase({
       kicker: 'Interactive · What the National Road changed', title: 'One road, four consequences', question: 'Who gains when the cost of distance falls, and who pays?',
       intro: 'Step through the four. One step asks you to sort, and the last asks you to decide before the chapter answers.',
-      hasChoices: true, groups: nrGroups,
+      hasChoices: true, groups: nrGroups, ...roadEcho,
       hasStatus: true, statusColor: IXG, statusHead: nrCur.date,
       statusText: nrWait ? (nrI === 1 ? 'Sort all six above to read the chapter’s sentences. Sorted ' + nrN + ' of 6.' : 'Answer above to see the chapter’s reading.') : nrCur.text,
       notes: nrNotes,
@@ -780,7 +793,7 @@ class Component extends DCLogic {
     // 2. Three rulings: decide each case before the Court does.
     const CT = [
       { k: 'gi', n: 'Gibbons', d: 'Robert Fulton and Robert Livingston had secured from New York a monopoly over steamboat navigation in the state’s waters. Thomas Gibbons, operating under a federal coastal-trade license, ran steamboats between New Jersey and New York. Aaron Ogden, who held rights under the New York monopoly, challenged Gibbons’s right to compete.',
-        o: [['mono', 'The New York monopoly'], ['fed', 'The federally licensed operator']], a: 'fed',
+        o: [['fed', 'The federally licensed operator'], ['mono', 'The New York monopoly']], a: 'fed',
         r: 'Chief Justice John Marshall ruled that interstate navigation fell within Congress’s constitutional power to regulate commerce among the states. Because New York’s monopoly conflicted with valid federal law governing coastal trade, the state restriction could not stand. Competition gained a constitutional foothold: a state-granted monopoly could not automatically exclude a federally licensed operator from interstate navigation.' },
       { k: 'dc', n: 'Dartmouth, 1819', d: 'Dartmouth College had operated since 1769 under a charter granted in the name of King George III. In 1816 New Hampshire’s legislature moved to take the college over, renaming the school Dartmouth University, enlarging its board, and putting it under state-appointed overseers. The old trustees went to court.',
         o: [['leg', 'The state legislature'], ['tru', 'The old trustees']], a: 'tru',
@@ -831,13 +844,14 @@ class Component extends DCLogic {
     if (lwI === 2) lwNotes.push(ixNote('s', 'The three lengths you choose from are the activity’s. The workday is the chapter’s.'));
     if (lwI === 0) lwNotes.push(ixNote('r', 'By 1840 Lowell’s mills employed more than eight thousand workers, most of them young women, some as young as ten, usually hired on one-year contracts.'));
     const lwBtns = [];
-    if (!lwWait && lwI < LW.length - 1) lwBtns.push({ label: 'Next: ' + LW[lwI + 1].tab + ' →', onClick: () => this.setState({ lwI: lwI + 1 }) });
     if (lwI > 0) lwBtns.push({ label: '← Go back', onClick: () => this.setState({ lwI: lwI - 1 }) });
+    if (!lwWait && lwI < LW.length - 1) lwBtns.push({ label: 'Next: ' + LW[lwI + 1].tab + ' →', onClick: () => this.setState({ lwI: lwI + 1 }) });
     if (lwI > 0 || lwG || lwC) lwBtns.push({ label: 'Start over', onClick: () => this.setState({ lwI: 0, lwG: '', lwC: '' }) });
+    const lowellEcho = lwI === 2 ? ixEcho({ '8': 'About eight hours', '10': 'About ten hours', '14': 'About fourteen hours' }[lwG], 'About fourteen hours') : ixEcho('', '');
     const LOWELL = ixBase({
       kicker: 'Interactive · The Lowell bargain', title: 'The wage and what it cost', question: 'What is a wage worth when it buys choices and takes the daylight?',
       intro: 'Step through the bargain. Guess the hours, then make the trade yourself.',
-      hasChoices: true, groups: lwGroups,
+      hasChoices: true, groups: lwGroups, ...lowellEcho,
       hasStatus: true, statusColor: IXG, statusHead: lwCur.date,
       statusText: lwWait ? (lwI === 2 ? 'Make your guess above to read the workday.' : 'Make your choice above to see what the women did.') : lwCur.text,
       notes: lwNotes,
@@ -869,13 +883,14 @@ class Component extends DCLogic {
     if (thI === 1) thNotes.push(ixNote('s', 'The three answers are the activity’s. The average is the chapter’s.'));
     if (thI === 3) thNotes.push(ixNote('i', 'The workers’ demand for a legal limit on the working day exposed a deeper disagreement about freedom itself: whether freedom meant the right to bargain individually, even under unequal conditions, or the right to collective protection against those conditions. The legislature chose the first definition and left the second unanswered.'));
     const thBtns = [];
-    if (!thWait && thI < TH.length - 1) thBtns.push({ label: 'Next: ' + TH[thI + 1].tab + ' →', onClick: () => this.setState({ thI: thI + 1 }) });
     if (thI > 0) thBtns.push({ label: '← Go back', onClick: () => this.setState({ thI: thI - 1 }) });
+    if (!thWait && thI < TH.length - 1) thBtns.push({ label: 'Next: ' + TH[thI + 1].tab + ' →', onClick: () => this.setState({ thI: thI + 1 }) });
     if (thI > 0 || thG || thV) thBtns.push({ label: 'Start over', onClick: () => this.setState({ thI: 0, thG: '', thV: '' }) });
+    const tenhourEcho = thI === 1 ? ixEcho({ '10': 'Ten hours a day', '12': 'Twelve hours and ten minutes', '14': 'Fourteen hours a day' }[thG], 'Twelve hours and ten minutes') : thI === 2 ? ixEcho({ pass: 'Pass the ten-hour law', no: 'Refuse to act' }[thV], 'Refuse to act', 'The committee') : ixEcho('', '');
     const TENHOUR = ixBase({
       kicker: 'Interactive · The ten-hour fight', title: 'Ten hours shall constitute a day’s work', question: 'Is freedom the right to bargain alone, or the right to be protected?',
       intro: 'Step through the fight. Guess the hours, then cast the committee’s vote yourself.',
-      hasChoices: true, groups: thGroups,
+      hasChoices: true, groups: thGroups, ...tenhourEcho,
       hasStatus: true, statusColor: IXG, statusHead: thCur.date,
       statusText: thWait ? (thI === 1 ? 'Make your guess above to see the average.' : 'Cast your vote above to see what the committee did.') : thCur.text,
       notes: thNotes,
@@ -885,18 +900,18 @@ class Component extends DCLogic {
     const inserts = {
       'The Credit System': { 0: [F.timeline, F.note] },
       'Roads and Rivers': { 0: [F.arteries], 3: [F.moselle, F.boilers] },
-      'The National Road': { 4: [ROAD] },
+      'The National Road': { 0: [ROAD] },
       'The Erie Canal': { 0: [F.lock] },
       'The Telegraph': { 0: [F.apparatus] },
       'The State Line': { 0: [F.fultoncard] },
       'General Incorporation': { 0: [F.incorp] },
       'The American Industrial Revolution': { 0: [F.textile, F.slater, F.loom] },
       'The Price of the Mill': { 0: [F.lowellnums] },
-      'Charles River Bridge': { 2: [COURT] },
+      'The Market Revolution and the Supreme Court': { 1: [COURT] },
       'The Reaper and the Plow': { 0: [F.plow] },
       'Interchangeable Parts': { 0: [F.musketlock, F.hall] },
-      'The Lowell Girls': { 0: [F.timetable, LOWELL] },
-      'The Labor Question': { 0: [F.workday, TENHOUR] },
+      'The Lowell Girls': { pre: [LOWELL], 0: [F.timetable] },
+      'The Labor Question': { pre: [TENHOUR], 0: [F.workday] },
       'The Cotton Complex': { 0: [F.gin, F.cotton] }
     };
     const sections = d ? d.sections.map((sec, i) => {
@@ -1191,6 +1206,55 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 })();
 </script>
 <!-- site-search:end -->
+<script>
+// Phones: when a step button shortens a figure, bring the figure back into view instead of leaving the reader in the next section.
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    var card = b.closest('.ix');
+    var done = false;
+    function check() {
+      if (done) return; var r = card.getBoundingClientRect();
+      if (r.top < 0 && r.bottom < window.innerHeight * 0.5) {
+        done = true; var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.scrollY + r.top - 16, behavior: still ? 'auto' : 'smooth' });
+      }
+    }
+    [30, 120, 300].forEach(function (t) { setTimeout(check, t); });
+  }, true);
+})();
+</script>
+<script>
+// Screen readers: after a figure changes, read out the text that just appeared (the answer, the record, the next step).
+(function () {
+  var live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  function lines(card) {
+    var out = [], w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!n.textContent.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement; if (!p || p.closest('button,textarea,label,[aria-hidden="true"]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var n; while ((n = w.nextNode())) out.push(n.textContent.trim()); return out;
+  }
+  function watch(card) {
+    var before = {}; lines(card).forEach(function (t) { before[t] = 1; });
+    clearTimeout(card._ixT);
+    card._ixT = setTimeout(function () {
+      var fresh = lines(card).filter(function (t) { return !before[t]; });
+      if (!fresh.length) return; var msg = fresh.join(' ');
+      if (msg.length > 700) msg = msg.slice(0, 700).replace(/\s\S*$/, '') + '…';
+      live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60);
+    }, 400);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    watch(b.closest('.ix'));
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var r = e.target.closest && e.target.closest('.ix input[type="range"]'); if (r) watch(r.closest('.ix'));
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "912341899d2a428db50b18400c4eadb4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

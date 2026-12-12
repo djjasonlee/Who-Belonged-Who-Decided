@@ -44,11 +44,17 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 ::selection{background:#efcf98;color:#16171a}
 ::highlight(lread){background-color:transparent;color:#ffdc8f;text-shadow:0 0 14px rgba(255,196,96,.9),0 0 4px rgba(255,196,96,.7)}
 .ix button{transition:box-shadow .25s ease,transform .25s ease}
-.ix button:hover,.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.ix button:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .lx button,.lx a,.gl{transition:box-shadow .25s ease,transform .25s ease}
-.lx button:hover,.lx button:focus-visible,.lx a:hover,.lx a:focus-visible,.gl:hover,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.lx button:focus-visible,.lx a:focus-visible,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.lx button:hover,.lx a:hover,.gl:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .hb{transition:box-shadow .25s ease,transform .25s ease}
-.hb:hover,.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}
+.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}@media (hover:hover){.hb:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}}
+/* Phones: thumb-sized targets in figures; small timeline markers get a larger invisible hit area. */
+@media (pointer:coarse),(max-width:640px){.ix button:not(.tlm):not(.fn){min-height:44px}}
+.tlm::after{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+.ix-swipe{display:none}@media (max-width:960px){.ix-swipe{display:block}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+textarea::placeholder{color:#8c9199;opacity:1}
 </style>
 </helmet>
 
@@ -207,13 +213,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
               <div style="display:flex;flex-direction:column;gap:8px">
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div role="heading" aria-level="3" style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
                 <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d0744d;margin-right:6px"></span>Interpretation</span>
               </div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
@@ -225,7 +231,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                       <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
                         <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
                       </sc-if>
-                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                      <div role="group" aria-label="{{ g.head }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
                         <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
                           <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
                             <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
@@ -238,6 +244,9 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-if>
 
+              <sc-if value="{{ b.hasEcho }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;color:#a3a7ae">{{ b.echo }}</div>
+              </sc-if>
               <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
                   <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
@@ -248,6 +257,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
                 <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
                   <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <sc-if value="{{ b.tableWide }}" hint-placeholder-val="{{ false }}"><div class="ix-swipe" style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae;margin:-4px 0 10px">Swipe sideways to see every column →</div></sc-if>
                   <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
                     <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
                       <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
@@ -302,7 +312,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isSalem }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Salem in numbers</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 6.17 · Salem in numbers</div>
               <sc-for list="{{ slRows }}" as="sw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -313,25 +323,26 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Those who confessed survived. The nineteen who refused, fourteen women and five men, went to the gallows still proclaiming their innocence, and Giles Corey, who would not enter a plea, died beneath a pile of stones.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 9.</div>
             </div>
           </sc-if>
 
           <sc-if value="{{ b.isServant }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 6.8 · What became of the Chesapeake servant</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 6.8 · What became of the Chesapeake servant</div>
               <div style="display:flex;gap:3px;min-height:150px">
                 <sc-for list="{{ svSegs }}" as="sg" hint-placeholder-count="3">
-                  <div style="flex:{{ sg.grow }} 1 0;min-width:0;background:{{ sg.bg }};color:{{ sg.fg }};display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 3px;font-family:'Newsreader',serif;font-weight:600;font-size:clamp(10.5px,2vw,22px);line-height:1.3;text-wrap:balance">{{ sg.text }}</div>
+                  <div style="flex:{{ sg.grow }} 1 0;min-width:0;background:{{ sg.bg }};color:{{ sg.fg }};display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 3px;font-family:'Newsreader',serif;font-weight:600;font-size:clamp(12px,2vw,22px);line-height:1.3;text-wrap:balance">{{ sg.text }}</div>
                 </sc-for>
               </div>
               <div style="font-family:'Newsreader',serif;font-style:italic;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Landless servants and laborers made up three-quarters of the population.</div>
-              <div style="font-family:'Inter',sans-serif;font-size:12px;color:#a9a59d">Fractions from Chapter 6, “The Chesapeake.” Bar drawn to scale.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 20. Bar drawn to scale.</div>
             </div>
           </sc-if>
 
           <sc-if value="{{ b.isMaryland }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Life and death in seventeenth-century Maryland</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 6.18 · Life and death in seventeenth-century Maryland</div>
               <sc-for list="{{ mdRows }}" as="mw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -342,12 +353,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Settlers died as fast as they did in Virginia.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 21.</div>
             </div>
           </sc-if>
 
           <sc-if value="{{ b.isIsland }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 6.10 · Barbados, 1684</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 6.10 · Barbados, 1684</div>
               <sc-for list="{{ biRows }}" as="bw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -358,15 +370,16 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">By 1680, 175 planters dominated the island’s economy, owning more than half of its land, thousands of indentured servants, and more than half of its slaves; that year there were seventeen slaves for every servant.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 25.</div>
             </div>
           </sc-if>
 
           <sc-if value="{{ b.isRegions }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 6.11 · Four regions, four social orders</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 6.11 · Four regions, four social orders</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ rgTabs }}" as="gt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ gt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ gt.border }};background:{{ gt.bg }};color:{{ gt.color }}">{{ gt.label }}</button>
+                  <button type="button" aria-pressed="{{ gt.pressed }}" onClick="{{ gt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ gt.border }};background:{{ gt.bg }};color:{{ gt.color }}">{{ gt.label }}</button>
                 </sc-for>
               </div>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 28px">
@@ -374,6 +387,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 <div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">What it lived on</div><div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ rgSel.econ }}</div></div>
                 <div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">What it became</div><div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#efcf98">{{ rgSel.order }}</div></div>
               </div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures.</div>
             </div>
           </sc-if>
 
@@ -737,9 +751,9 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
-    const tab = on => ({ bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
-    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c6-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
+    const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
+    const tab = on => ({ pressed: on, bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
+    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c6-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? (/^(Chart|Figure) by the author/.test(credit) ? credit : 'Credit: ' + credit) : '', hasCredit: !!credit });
     const F = {
       boughton: img('boughton-pilgrims-going-to-church', '800/433', '620px', 'Figure 6.1 · George Henry Boughton, Pilgrims Going to Church, oil on canvas, 1867. Boughton painted Plymouth’s Separatists, armed and walking to worship through snow, more than two centuries later. Massachusetts Bay’s Puritans were a different body, but the picture fixed an image of New England worship', 'New-York Historical Society. Public domain'),
       williams: img('williams-narragansetts', '694/493', '560px', 'Figure 6.2 · Roger Williams meeting the Narragansetts, engraving by James Charles Armytage, first published 1856. Williams negotiated for the land at the head of Narragansett Bay with sachems Canonicus and Miantonomo', 'New York Public Library Digital Gallery (image 806876), via Wikimedia Commons. Public domain'),
@@ -759,12 +773,14 @@ class Component extends DCLogic {
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
     // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
-    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#d0744d';
     const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
     const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
-    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    // Echo the reader's answer beside the record's once a guess is made, as the witness figures do.
+    const ixEcho = (mine, rec, who) => mine ? { hasEcho: true, echo: 'You said: ' + mine + ' · ' + (mine === rec ? (who || 'The record') + ' agrees' : (who || 'The record') + ': ' + rec) } : { hasEcho: false, echo: '' };
+    const ixBase = o => ({ isIx: true, hasEcho: false, echo: '', hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o, tableWide: !!o.tableMin && o.tableMin !== '0' });
     const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
-    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    const ixSteps = (list, i, go) => ({ head: 'Step ' + (i + 1) + ' of ' + list.length, headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
     // 1. Dissent and its limits, 1631-1663: two trials, two rulings.
     const DS = [
       { tab: '1631', date: '1631', text: 'Roger Williams, a London-born, Cambridge-educated minister who had become a Separatist, arrived in the Massachusetts Bay Colony in 1631 seeking like-minded believers. At the outset the Puritans welcomed him, but they soon judged his views too radical—especially his respect for Native peoples and his insistence that political authority must be separated from religious authority.' },
@@ -796,14 +812,15 @@ class Component extends DCLogic {
       dsNotes.push(ixNote('r', 'By asserting that the Spirit addressed her soul independently of that order, Hutchinson placed her own illumination above the colony’s ordained authority. The court heard heresy, and the sentence of banishment followed.'));
     }
     const dsBtns = [];
-    if (!dsWait && dsI < DS.length - 1) dsBtns.push({ label: 'Next: ' + DS[dsI + 1].tab + ' →', onClick: () => this.setState({ dsI: dsI + 1 }) });
     if (dsI > 0) dsBtns.push({ label: '← Go back', onClick: () => this.setState({ dsI: dsI - 1 }) });
+    if (!dsWait && dsI < DS.length - 1) dsBtns.push({ label: 'Next: ' + DS[dsI + 1].tab + ' →', onClick: () => this.setState({ dsI: dsI + 1 }) });
     if (dsI > 0 || dsW || dsH) dsBtns.push({ label: 'Start over', onClick: () => this.setState({ dsI: 0, dsW: '', dsH: '' }) });
     const DISSENT = ixBase({
       kicker: 'Interactive · Dissent and its limits, 1631–1663', title: 'Two defendants, one court', question: 'How much disagreement can a colony built on conscience allow?',
       intro: 'Step through thirty-two years. Twice the court asks you to rule before the chapter tells you what it did.',
       hasChoices: true, groups: dsGroups,
       hasStatus: true, statusColor: IXG, statusHead: dsCur.date,
+      ...(dsI === 2 ? ixEcho({ stay: 'Let him stay', ban: 'Banish him' }[dsW], 'Banish him') : dsI === 4 ? ixEcho({ stay: 'Let her stay', ban: 'Banish her' }[dsH], 'Banish her') : ixEcho('', '')),
       statusText: dsWait ? 'Make your ruling above to read the court’s.' : dsCur.text,
       notes: dsNotes,
       ...(dsI === DS.length - 1 ? ixChallenge('ix-ds', 'The same colony that banished Williams in 1635 chartered a neighbor in 1663 where no one could be questioned over religion. What changed in those years, and what did not?') : {}),
@@ -813,10 +830,10 @@ class Component extends DCLogic {
     // 2. The thinkers and their books: match each man to his book.
     const THB = [['bc', 'Francis Bacon'], ['lo', 'John Locke'], ['mo', 'Montesquieu'], ['ro', 'Jean-Jacques Rousseau']];
     const TH = [
-      { k: 'b1', a: 'bc', bk: 'Novum Organum, 1620', t: 'The “new instrument” of learning urged its readers to view the world empirically and obtain knowledge through their own inquiry.' },
-      { k: 'b2', a: 'lo', bk: 'Two Treatises of Government, published anonymously in 1689', t: 'The natural state of man was to be free. Civil rulers derived their authority from the consent of the governed and held their power as a public trust, and rebellion was justified if a government failed to protect the natural rights of life, liberty, and property.' },
       { k: 'b3', a: 'mo', bk: 'The Spirit of the Laws, 1748', t: 'Despotism rested on fear and a republic on virtue. An ideal government contained a separation of powers, the makers of the law kept separate from those who executed it, with no one person to be judge, jury, and executioner.' },
-      { k: 'b4', a: 'ro', bk: 'The Social Contract, 1762', t: 'A people and its government were bound in a compact. The people, not the government, were the source of political power, popular sovereignty, and the whole citizenry contributed to the “general will.”' }
+      { k: 'b1', a: 'bc', bk: 'Novum Organum, 1620', t: 'The “new instrument” of learning urged its readers to view the world empirically and obtain knowledge through their own inquiry.' },
+      { k: 'b4', a: 'ro', bk: 'The Social Contract, 1762', t: 'A people and its government were bound in a compact. The people, not the government, were the source of political power, popular sovereignty, and the whole citizenry contributed to the “general will.”' },
+      { k: 'b2', a: 'lo', bk: 'Two Treatises of Government, published anonymously in 1689', t: 'The natural state of man was to be free. Civil rulers derived their authority from the consent of the governed and held their power as a public trust, and rebellion was justified if a government failed to protect the natural rights of life, liberty, and property.' }
     ];
     const th = s.th || {}, thN = TH.filter(x => th[x.k]).length, thDone = thN === TH.length;
     const thLab = v => (THB.find(r => r[0] === v) || ['', ''])[1];
@@ -861,14 +878,15 @@ class Component extends DCLogic {
     if (anI === 2) anNotes.push(ixNote('i', 'The settlement had grown, but its land had not.'));
     if (anI === 0 || anI === 1) anNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. Every Andover figure is the chapter’s.'));
     const anBtns = [];
-    if (!anWait && anI < AN.length - 1) anBtns.push({ label: 'Next: ' + AN[anI + 1].tab + ' →', onClick: () => this.setState({ anI: anI + 1 }) });
     if (anI > 0) anBtns.push({ label: '← Go back', onClick: () => this.setState({ anI: anI - 1 }) });
+    if (!anWait && anI < AN.length - 1) anBtns.push({ label: 'Next: ' + AN[anI + 1].tab + ' →', onClick: () => this.setState({ anI: anI + 1 }) });
     if (anI > 0 || anC || anM || anS) anBtns.push({ label: 'Start over', onClick: () => this.setState({ anI: 0, anC: '', anM: '', anS: '' }) });
     const ANDOVER = ixBase({
       kicker: 'Interactive · Andover: the land that did not grow', title: 'Three numbers, one town', question: 'What happens to a family farm when every generation doubles?',
       intro: 'Guess each figure before the chapter gives it. The result opens once all three are in.',
       hasChoices: true, groups: anGroups,
       hasStatus: true, statusColor: IXG, statusHead: anCur.date,
+      ...(anI === 0 ? ixEcho({ '3': 'About 3', '5': 'About 5', '7': 'About 7' }[anC], 'About 7') : anI === 1 && anM && anS ? ixEcho({ '21': 'About 21', '24': 'About 24', '27': 'Nearly 27' }[anM] + ', ' + { q: 'About a quarter', h: 'About half', f: 'Nearly four-fifths' }[anS], 'Nearly 27, Nearly four-fifths') : ixEcho('', '')),
       statusText: anWait ? 'Make your guess above to read the figures.' : anCur.text,
       notes: anNotes,
       hasButtons: anBtns.length > 0, btns: anBtns
@@ -877,11 +895,11 @@ class Component extends DCLogic {
     // 4. Old Lights and New Lights.
     const OLP = [['ol', 'Old Lights'], ['nl', 'New Lights']];
     const OL = [
-      { k: 'o1', a: 'ol', t: 'The wealthier merchant classes.' },
       { k: 'o2', a: 'nl', t: 'The younger converts, farmers and laborers.' },
-      { k: 'o3', a: 'ol', t: 'Kept to the structured and hierarchical tradition.' },
       { k: 'o4', a: 'nl', t: 'Went to the new: a more inclusive, egalitarian, and individual-centered worship that sought a more personal and emotional connection with God.' },
-      { k: 'o5', a: 'ol', t: 'Labeled the other side agitators and “enthusiasts,” a word that meant mindless, fanatical, even Satanic, and a threat to the social order.' }
+      { k: 'o5', a: 'ol', t: 'Labeled the other side agitators and “enthusiasts,” a word that meant mindless, fanatical, even Satanic, and a threat to the social order.' },
+      { k: 'o1', a: 'ol', t: 'The wealthier merchant classes.' },
+      { k: 'o3', a: 'ol', t: 'Kept to the structured and hierarchical tradition.' }
     ];
     const ol = s.ol || {}, olP = s.olP || '';
     const olN = OL.filter(x => ol[x.k]).length, olDone = olN === OL.length;
@@ -901,6 +919,7 @@ class Component extends DCLogic {
       hasChoices: true, groups: olGroups,
       hasStatus: true, statusColor: olDone && olP ? IXG : IXB,
       statusHead: olDone ? (olP ? 'Where it went' : 'Placed, with ' + olRight + ' of 5 as the chapter has them') : 'Placed ' + olN + ' of 5',
+      ...(olDone ? ixEcho({ f: 'It faded out', c: 'It stayed inside the churches', p: 'It spilled into politics' }[olP], 'It spilled into politics') : ixEcho('', '')),
       statusText: olDone ? (olP ? 'The division soon spilled into politics.' : 'Make the prediction below.') : 'Place every description to go on.',
       notes: olNotes,
       ...(olDone && olP ? ixChallenge('ix-ol', 'One side called the other mindless and a threat to the social order. What was actually at stake for the merchants in how their neighbors worshipped?') : {}),
@@ -908,7 +927,7 @@ class Component extends DCLogic {
     });
 
     const inserts = {
-      'Dissent: Roger Williams and Anne Hutchinson': { 0: [F.boughton], 2: [F.williams], 5: [F.hutch], 7: [F.murder], 8: [DISSENT] },
+      'Dissent: Roger Williams and Anne Hutchinson': { 0: [F.boughton], 1: [DISSENT], 2: [F.williams], 5: [F.hutch], 7: [F.murder] },
       'Salem, 1692': { 0: [F.trial, { isSalem: true }] },
       'Puritans and Indians': { 0: [F.rowlandson] },
       'Pennsylvania': { 1: [F.contention] },
@@ -916,11 +935,12 @@ class Component extends DCLogic {
       'Maryland': { 0: [{ isMaryland: true }, F.moll] },
       'The British West Indies': { 0: [{ isIsland: true }] },
       'Four Regions, One Crown': { 0: [{ isRegions: true }] },
-      'The Enlightenment': { 2: [F.locke], 3: [THINKERS] },
-      'The Great Awakening': { 2: [ANDOVER], 4: [F.whitefield], 6: [LIGHTS] }
+      'The Enlightenment': { pre: [THINKERS], 2: [F.locke] },
+      'The Great Awakening': { 1: [ANDOVER], 4: [F.whitefield], 5: [LIGHTS] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
+      ((inserts[sec.title] || {}).pre || []).forEach(w => blocks.push(w));
       sec.paras.forEach((p, j) => {
         const last = blocks[blocks.length - 1];
         if (p.startsWith('— ') && last && last.isP) blocks[blocks.length - 1] = { isQuote: true, text: last.text, by: p.slice(2) };
@@ -935,7 +955,7 @@ class Component extends DCLogic {
     const toc = tocRaw.map(t => ({ ...t, close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
-    const slRows = barRows([['New Englanders accused of witchcraft, 1620–1725', 344, '344', G], ['Accused in the single year of 1692', 200, 'nearly 200', B], ['Charged by midsummer 1692', 150, 'nearly 150', B], ['Hanged', 19, 'nineteen', R]]);
+    const slRows = barRows([['New Englanders accused of witchcraft, 1620–1725', 344, '344 people', G], ['Accused in the single year of 1692', 200, 'nearly 200 people', B], ['Charged by midsummer 1692', 150, 'nearly 150 people', B], ['Hanged', 19, 'nineteen people', R]]);
     const svRows = barRows([['Died before completing their contracts', 50, 'half the men', R], ['Remained landless', 25, 'another quarter', B], ['Achieved property and respectability', 25, 'only a quarter', G]], 100);
     const svSegs = [{ grow: 50, bg: '#771C1C', fg: '#fff', text: 'half the men died before completing their contracts' }, { grow: 25, bg: '#D4A820', fg: '#1F3A64', text: 'a quarter remained landless' }, { grow: 25, bg: '#1F3A64', fg: '#fff', text: 'a quarter achieved property and respectability' }];
     const mdRows = barRows([['Marriages in one county that ended within eight years with the death of a husband or wife', 50, 'half', B], ['Men who did not live to fifty', 70, 'nearly 70 percent', R], ['Children born in Maryland who reached adulthood', 50, 'only half', G]], 100);
@@ -1215,6 +1235,55 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 })();
 </script>
 <!-- site-search:end -->
+<script>
+// Phones: when a step button shortens a figure, bring the figure back into view instead of leaving the reader in the next section.
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    var card = b.closest('.ix');
+    var done = false;
+    function check() {
+      if (done) return; var r = card.getBoundingClientRect();
+      if (r.top < 0 && r.bottom < window.innerHeight * 0.5) {
+        done = true; var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.scrollY + r.top - 16, behavior: still ? 'auto' : 'smooth' });
+      }
+    }
+    [30, 120, 300].forEach(function (t) { setTimeout(check, t); });
+  }, true);
+})();
+</script>
+<script>
+// Screen readers: after a figure changes, read out the text that just appeared (the answer, the record, the next step).
+(function () {
+  var live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  function lines(card) {
+    var out = [], w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!n.textContent.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement; if (!p || p.closest('button,textarea,label,[aria-hidden="true"]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var n; while ((n = w.nextNode())) out.push(n.textContent.trim()); return out;
+  }
+  function watch(card) {
+    var before = {}; lines(card).forEach(function (t) { before[t] = 1; });
+    clearTimeout(card._ixT);
+    card._ixT = setTimeout(function () {
+      var fresh = lines(card).filter(function (t) { return !before[t]; });
+      if (!fresh.length) return; var msg = fresh.join(' ');
+      if (msg.length > 700) msg = msg.slice(0, 700).replace(/\s\S*$/, '') + '…';
+      live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60);
+    }, 400);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    watch(b.closest('.ix'));
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var r = e.target.closest && e.target.closest('.ix input[type="range"]'); if (r) watch(r.closest('.ix'));
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "912341899d2a428db50b18400c4eadb4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

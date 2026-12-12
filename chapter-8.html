@@ -44,11 +44,17 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 ::selection{background:#efcf98;color:#16171a}
 ::highlight(lread){background-color:transparent;color:#ffdc8f;text-shadow:0 0 14px rgba(255,196,96,.9),0 0 4px rgba(255,196,96,.7)}
 .ix button{transition:box-shadow .25s ease,transform .25s ease}
-.ix button:hover,.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.ix button:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .lx button,.lx a,.gl{transition:box-shadow .25s ease,transform .25s ease}
-.lx button:hover,.lx button:focus-visible,.lx a:hover,.lx a:focus-visible,.gl:hover,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.lx button:focus-visible,.lx a:focus-visible,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.lx button:hover,.lx a:hover,.gl:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .hb{transition:box-shadow .25s ease,transform .25s ease}
-.hb:hover,.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}
+.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}@media (hover:hover){.hb:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}}
+/* Phones: thumb-sized targets in figures; small timeline markers get a larger invisible hit area. */
+@media (pointer:coarse),(max-width:640px){.ix button:not(.tlm):not(.fn){min-height:44px}}
+.tlm::after{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+.ix-swipe{display:none}@media (max-width:960px){.ix-swipe{display:block}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+textarea::placeholder{color:#8c9199;opacity:1}
 </style>
 </helmet>
 
@@ -195,7 +201,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isSugar }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Duty per gallon of molasses</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 8.12 · Duty per gallon of molasses</div>
               <sc-for list="{{ suRows }}" as="sw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -207,6 +213,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">A lower tax, honestly collected, set off alarms that a higher, ignored one never had.</div>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The Sugar Act’s collections went to pay for its own enforcement: the agents, the patrol boats, the apparatus.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 5.</div>
             </div>
           </sc-if>
 
@@ -214,13 +221,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
               <div style="display:flex;flex-direction:column;gap:8px">
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div role="heading" aria-level="3" style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
                 <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d0744d;margin-right:6px"></span>Interpretation</span>
               </div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
@@ -232,7 +239,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                       <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
                         <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
                       </sc-if>
-                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                      <div role="group" aria-label="{{ g.head }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
                         <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
                           <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
                             <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
@@ -245,6 +252,9 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-if>
 
+              <sc-if value="{{ b.hasEcho }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;color:#a3a7ae">{{ b.echo }}</div>
+              </sc-if>
               <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
                   <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
@@ -255,6 +265,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
                 <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
                   <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <sc-if value="{{ b.tableWide }}" hint-placeholder-val="{{ false }}"><div class="ix-swipe" style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae;margin:-4px 0 10px">Swipe sideways to see every column →</div></sc-if>
                   <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
                     <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
                       <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
@@ -309,7 +320,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isBoston }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Boston, 1769</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 8.13 · Boston, 1769</div>
               <sc-for list="{{ boRows }}" as="bw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -320,15 +331,16 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">For months, redcoats occupied pubs, theaters, and social halls; took part-time jobs from colonists who desperately needed the work; and bullied Bostonians in the streets.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 12.</div>
             </div>
           </sc-if>
 
           <sc-if value="{{ b.isVerdict }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The engraving and the trial</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The engraving and the trial</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ vdTabs }}" as="vt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ vt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ vt.border }};background:{{ vt.bg }};color:{{ vt.color }}">{{ vt.label }}</button>
+                  <button type="button" aria-pressed="{{ vt.pressed }}" onClick="{{ vt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ vt.border }};background:{{ vt.bg }};color:{{ vt.color }}">{{ vt.label }}</button>
                 </sc-for>
               </div>
               <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
@@ -341,11 +353,11 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isWitB }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Weigh the witnesses · Did Captain Preston give the order to fire?</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Weigh the witnesses · Did Captain Preston give the order to fire?</div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">King Street, March 5, 1770. Soldiers fired into a crowd, and five Bostonians died. Captain Thomas Preston stood trial that fall. Read each witness. Then make your call before you see how the jury ruled.</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ wbTabs }}" as="wbt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ wbt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ wbt.border }};background:{{ wbt.bg }};color:{{ wbt.color }}">{{ wbt.label }}</button>
+                  <button type="button" aria-pressed="{{ wbt.pressed }}" onClick="{{ wbt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ wbt.border }};background:{{ wbt.bg }};color:{{ wbt.color }}">{{ wbt.label }}</button>
                 </sc-for>
               </div>
               <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ wbSel.kind }}</div>
@@ -358,7 +370,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Your ruling</div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px">
                   <sc-for list="{{ wbBtns }}" as="wbr" hint-placeholder-count="3">
-                    <button type="button" onClick="{{ wbr.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:11px 16px;border-radius:999px;cursor:pointer;border:1px solid {{ wbr.border }};background:{{ wbr.bg }};color:{{ wbr.color }}">{{ wbr.label }}</button>
+                    <button type="button" aria-pressed="{{ wbr.pressed }}" onClick="{{ wbr.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:11px 16px;border-radius:999px;cursor:pointer;border:1px solid {{ wbr.border }};background:{{ wbr.bg }};color:{{ wbr.color }}">{{ wbr.label }}</button>
                   </sc-for>
                 </div>
               </div>
@@ -377,11 +389,11 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isWitL }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Weigh the witnesses · Who fired first on Lexington green?</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Weigh the witnesses · Who fired first on Lexington green?</div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Dawn, April 19, 1775. British regulars met seventy-odd militiamen on Lexington green. When the volleys stopped, eight militiamen were dead. Read each witness. Then make your call.</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ wlTabs }}" as="wlt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ wlt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ wlt.border }};background:{{ wlt.bg }};color:{{ wlt.color }}">{{ wlt.label }}</button>
+                  <button type="button" aria-pressed="{{ wlt.pressed }}" onClick="{{ wlt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ wlt.border }};background:{{ wlt.bg }};color:{{ wlt.color }}">{{ wlt.label }}</button>
                 </sc-for>
               </div>
               <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ wlSel.kind }}</div>
@@ -394,7 +406,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Your ruling</div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px">
                   <sc-for list="{{ wlBtns }}" as="wlr" hint-placeholder-count="3">
-                    <button type="button" onClick="{{ wlr.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:11px 16px;border-radius:999px;cursor:pointer;border:1px solid {{ wlr.border }};background:{{ wlr.bg }};color:{{ wlr.color }}">{{ wlr.label }}</button>
+                    <button type="button" aria-pressed="{{ wlr.pressed }}" onClick="{{ wlr.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:11px 16px;border-radius:999px;cursor:pointer;border:1px solid {{ wlr.border }};background:{{ wlr.bg }};color:{{ wlr.color }}">{{ wlr.label }}</button>
                   </sc-for>
                 </div>
               </div>
@@ -428,7 +440,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isBunker }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Breed’s and Bunker Hill, June 17, 1775</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 8.14 · Breed’s and Bunker Hill, June 17, 1775</div>
               <sc-for list="{{ bkRows }}" as="kw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -440,6 +452,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">The British held the hill. It was the costliest engagement they would fight in the entire war.</div>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Howe lost every member of his staff.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 38.</div>
             </div>
           </sc-if>
 
@@ -809,9 +822,9 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
-    const tab = on => ({ bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
-    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c8-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
+    const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
+    const tab = on => ({ pressed: on, bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
+    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c8-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? (/^(Chart|Figure) by the author/.test(credit) ? credit : 'Credit: ' + credit) : '', hasCredit: !!credit });
     const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
     const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
     const F = {
@@ -831,12 +844,14 @@ class Component extends DCLogic {
     const three = (key, conflict) => ({ isThree: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
     // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
-    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#d0744d';
     const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
     const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
-    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    // Echo the reader's answer beside the record's once a guess is made, as the witness figures do.
+    const ixEcho = (mine, rec, who) => mine ? { hasEcho: true, echo: 'You said: ' + mine + ' · ' + (mine === rec ? (who || 'The record') + ' agrees' : (who || 'The record') + ': ' + rec) } : { hasEcho: false, echo: '' };
+    const ixBase = o => ({ isIx: true, hasEcho: false, echo: '', hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o, tableWide: !!o.tableMin && o.tableMin !== '0' });
     const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
-    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    const ixSteps = (list, i, go) => ({ head: 'Step ' + (i + 1) + ' of ' + list.length, headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
     // 1. The pattern, 1765-1766: sort the four stages.
     const CYP = [['pro', 'Provocation'], ['res', 'Resistance'], ['ret', 'Retreat'], ['rea', 'Reassertion']];
     const CY = [
@@ -848,7 +863,7 @@ class Component extends DCLogic {
     const cy = s.cy || {}, cyE = s.cyE || '';
     const cyN = CY.filter(x => cy[x.k]).length, cyDone = cyN === CY.length;
     const cyLab = v => (CYP.find(p => p[0] === v) || ['', ''])[1];
-    const cyGroups = CY.map((x, i) => ({ head: 'Event ' + (i + 1) + ' of 4' + (cyDone ? (cy[x.k] === x.a ? ' · as the chapter has it' : ' · the chapter calls this ' + cyLab(x.a)) : ''), headColor: cyDone ? (cy[x.k] === x.a ? IXG : IXR) : IXB, hasNote: true, note: x.t, minW: '140px', opts: CYP.map(([v, label]) => ixOpt(label, '', cy[x.k] === v, () => this.setState({ cy: { ...cy, [x.k]: v } }))) }));
+    const cyGroups = [2, 3, 1, 0].map(j => CY[j]).map((x, i) => ({ head: 'Event ' + (i + 1) + ' of 4' + (cyDone ? (cy[x.k] === x.a ? ' · as the chapter has it' : ' · the chapter calls this ' + cyLab(x.a)) : ''), headColor: cyDone ? (cy[x.k] === x.a ? IXG : IXR) : IXB, hasNote: true, note: x.t, minW: '140px', opts: CYP.map(([v, label]) => ixOpt(label, '', cy[x.k] === v, () => this.setState({ cy: { ...cy, [x.k]: v } }))) }));
     if (cyDone) cyGroups.push({ head: 'Answer · did the repeal end the argument?', headColor: IXB, hasNote: true, note: 'Parliament backed down on the tax. Decide what that settled before you read the chapter’s answer.', minW: '150px', opts: [
       ixOpt('Yes, it ended it', '', cyE === 'y', () => this.setState({ cyE: 'y' })),
       ixOpt('No, it did not', '', cyE === 'n', () => this.setState({ cyE: 'n' }))] });
@@ -859,7 +874,7 @@ class Component extends DCLogic {
     const CYCLE = ixBase({
       kicker: 'Interactive · The pattern, 1765–1766', title: 'Four moves, one pattern', question: 'What does a government teach when it backs down and insists at the same time?',
       intro: 'Place each event in the stage it belongs to, then answer one question.',
-      hasChoices: true, groups: cyGroups,
+      hasChoices: true, groups: cyGroups, ...ixEcho(cyDone ? { y: 'Yes, it ended it', n: 'No, it did not' }[cyE] : '', 'No, it did not', 'The chapter'),
       hasStatus: true, statusColor: cyDone && cyE ? IXG : IXB,
       statusHead: cyDone ? (cyE ? 'The pattern' : 'Placed, with ' + cyRight + ' of 4 as the chapter has them') : 'Placed ' + cyN + ' of 4',
       statusText: cyDone ? (cyE ? 'The first crisis had ended in what looked like a colonial victory.' : 'Answer the question below.') : 'Place every event to go on.',
@@ -884,8 +899,8 @@ class Component extends DCLogic {
     }
     const TEA = ixBase({
       kicker: 'Interactive · Two readings of the Tea Party', title: 'Turf or principle', question: 'Does knowing what a protest was worth to its organizers change what it meant?',
-      intro: 'Read both accounts of the same night, then rule between them.',
-      hasChoices: true, groups: teGroups,
+      intro: 'In 1773 Lord North moved to rescue the failing East India Company by granting it exclusive access to American ports — cutting the price of legal tea below the smuggled Dutch competition, and keeping the Townshend threepence in place. Read both accounts of the same night, then rule between them.',
+      hasChoices: true, groups: teGroups, ...ixEcho({ t: 'Turf', p: 'Principle', b: 'Both' }[te], 'Both', 'The chapter'),
       hasStatus: true, statusColor: te ? IXG : IXB,
       statusHead: te ? 'The chapter’s answer' : 'Two readings',
       statusText: te ? 'They were, not incidentally, the men whose smuggling fortunes the act was built to destroy.' : 'Rule above to see the chapter’s answer.',
@@ -919,13 +934,14 @@ class Component extends DCLogic {
     }
     if (jrI === 1 || jrI === 3) jrNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The dates, the single vote, the six hundred and the ten are the chapter’s.'));
     const jrBtns = [];
-    if (!jrWait && jrI < JR.length - 1) jrBtns.push({ label: 'Next: ' + JR[jrI + 1].tab + ' →', onClick: () => this.setState({ jrI: jrI + 1 }) });
     if (jrI > 0) jrBtns.push({ label: '← Go back', onClick: () => this.setState({ jrI: jrI - 1 }) });
+    if (!jrWait && jrI < JR.length - 1) jrBtns.push({ label: 'Next: ' + JR[jrI + 1].tab + ' →', onClick: () => this.setState({ jrI: jrI + 1 }) });
     if (jrI > 0 || jrV || jrF) jrBtns.push({ label: 'Start over', onClick: () => this.setState({ jrI: 0, jrV: '', jrF: '' }) });
+    const jrEcho = jrI === 1 ? ixEcho({ pass: 'It passed easily', one: 'It failed by a single vote', bad: 'It failed badly' }[jrV], 'It failed by a single vote') : jrI === 3 ? ixEcho({ '0': 'None', '10': 'Only ten', half: 'About half' }[jrF], 'Only ten') : ixEcho('', '');
     const RECORD = ixBase({
       kicker: 'Interactive · Jefferson’s record on slavery', title: 'The nation and the house', question: 'Can a man write a principle into law and refuse it at his own door?',
       intro: 'Step through four moments in one lifetime. Two of them ask you to guess first.',
-      hasChoices: true, groups: jrGroups,
+      hasChoices: true, groups: jrGroups, ...jrEcho,
       hasStatus: true, statusColor: IXG, statusHead: jrCur.date,
       statusText: jrWait ? 'Make your guess above to read the chapter’s answer.' : jrCur.text,
       notes: jrNotes,
@@ -943,7 +959,7 @@ class Component extends DCLogic {
     ];
     const wd = s.wd || {}, wdN = WD.filter(x => wd[x.k]).length, wdDone = wdN === WD.length;
     const wdLab = v => (WDR.find(r => r[0] === v) || ['', ''])[1];
-    const wdGroups = WD.map((x, i) => ({ head: 'What they did with it · ' + (i + 1) + ' of 4' + (wdDone ? (wd[x.k] === x.a ? ' · as the chapter has it' : ' · the chapter gives this to ' + wdLab(x.a)) : ''), headColor: wdDone ? (wd[x.k] === x.a ? IXG : IXR) : IXB, hasNote: true, note: x.t, minW: '150px', opts: WDR.map(([v, label]) => ixOpt(label, '', wd[x.k] === v, () => this.setState({ wd: { ...wd, [x.k]: v } }))) }));
+    const wdGroups = [1, 3, 0, 2].map(j => WD[j]).map((x, i) => ({ head: 'What they did with it · ' + (i + 1) + ' of 4' + (wdDone ? (wd[x.k] === x.a ? ' · as the chapter has it' : ' · the chapter gives this to ' + wdLab(x.a)) : ''), headColor: wdDone ? (wd[x.k] === x.a ? IXG : IXR) : IXB, hasNote: true, note: x.t, minW: '150px', opts: WDR.map(([v, label]) => ixOpt(label, '', wd[x.k] === v, () => this.setState({ wd: { ...wd, [x.k]: v } }))) }));
     const wdRight = WD.filter(x => wd[x.k] === x.a).length;
     const wdNotes = [];
     if (wdDone) wdNotes.push(ixNote('i', 'In essence, the men who wrote “all men are created equal” meant it narrowly. The people they left out took them at their word.'));
@@ -961,10 +977,10 @@ class Component extends DCLogic {
 
     const inserts = {
       'The Sugar Act': { 0: [{ isSugar: true }] },
-      'The Stamp Act': { 1: [F.malcom], 3: [CYCLE] },
+      'The Stamp Act': { 1: [F.malcom], 2: [CYCLE] },
       'The Townshend Acts': { 1: [{ isBoston: true }] },
       'The Boston Massacre': { pre: [F.massacre, { isWitB: true }], 0: [three('lmp-massacre-', 'The Boston Massacre')] },
-      'The Tea Act': { 0: [TEA] },
+      'The Tea Act': { pre: [TEA] },
       'The Boston Tea Party': { 0: [F.tea] },
       'Lexington and Concord': { pre: [{ isWitL: true }], 0: [F.wollen], 3: [F.dunmore], 4: [F.jamaica] },
       'Breed’s and Bunker Hill': { 0: [F.pyle, { isBunker: true }] },
@@ -972,8 +988,8 @@ class Component extends DCLogic {
       'Common Sense': { 0: [F.paine] },
       'Independence': { 0: [F.committee] },
       'The clause that was cut': { 0: [F.draft] },
-      'Jefferson’s Record': { 0: [RECORD] },
-      'What the words did next': { 3: [WORDS] }
+      'Jefferson’s Record': { pre: [RECORD] },
+      'What the words did next': { 0: [WORDS] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
@@ -995,9 +1011,9 @@ class Component extends DCLogic {
     const toc = tocRaw.map(t => ({ ...t, close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
-    const suRows = barRows([['Molasses Act, 1733 — largely evaded', 6, 'six pence', B], ['Sugar Act, 1764 — strictly enforced', 3, 'three pence', R]], 6);
+    const suRows = barRows([['Molasses Act, 1733 — largely evaded', 6, 'six pence per gallon', B], ['Sugar Act, 1764 — strictly enforced', 3, 'three pence per gallon', R]], 6);
     const boRows = barRows([['Townspeople of Boston', 15000, 'about fifteen thousand', G], ['British soldiers', 4000, 'near four thousand', R]], 15000);
-    const bkRows = barRows([['British troops sent up the hill', 2200, 'some 2,200', R], ['British killed or wounded', 1054, '1,054', R], ['Militiamen in the works', 500, 'perhaps five hundred', B], ['American losses', 400, 'over four hundred', B]], 2200);
+    const bkRows = barRows([['British troops sent up the hill', 2200, 'some 2,200', R], ['British killed or wounded', 1054, '1,054 men', R], ['Militiamen in the works', 500, 'perhaps five hundred', B], ['American losses', 400, 'over four hundred', B]], 2200);
     const vdData = [
       ['The engraving', 'Paul Revere’s The Bloody Massacre carried the scene through the colonies and converted moderates into radicals wholesale.'],
       ['The defense', 'John Adams took the soldiers’ defense when no one else would, and walked a Boston jury through the testimony: the ice and oyster shells and clubs, the soldier knocked to the ground, the voices in the dark.'],
@@ -1277,6 +1293,55 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 })();
 </script>
 <!-- site-search:end -->
+<script>
+// Phones: when a step button shortens a figure, bring the figure back into view instead of leaving the reader in the next section.
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    var card = b.closest('.ix');
+    var done = false;
+    function check() {
+      if (done) return; var r = card.getBoundingClientRect();
+      if (r.top < 0 && r.bottom < window.innerHeight * 0.5) {
+        done = true; var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.scrollY + r.top - 16, behavior: still ? 'auto' : 'smooth' });
+      }
+    }
+    [30, 120, 300].forEach(function (t) { setTimeout(check, t); });
+  }, true);
+})();
+</script>
+<script>
+// Screen readers: after a figure changes, read out the text that just appeared (the answer, the record, the next step).
+(function () {
+  var live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  function lines(card) {
+    var out = [], w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!n.textContent.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement; if (!p || p.closest('button,textarea,label,[aria-hidden="true"]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var n; while ((n = w.nextNode())) out.push(n.textContent.trim()); return out;
+  }
+  function watch(card) {
+    var before = {}; lines(card).forEach(function (t) { before[t] = 1; });
+    clearTimeout(card._ixT);
+    card._ixT = setTimeout(function () {
+      var fresh = lines(card).filter(function (t) { return !before[t]; });
+      if (!fresh.length) return; var msg = fresh.join(' ');
+      if (msg.length > 700) msg = msg.slice(0, 700).replace(/\s\S*$/, '') + '…';
+      live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60);
+    }, 400);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    watch(b.closest('.ix'));
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var r = e.target.closest && e.target.closest('.ix input[type="range"]'); if (r) watch(r.closest('.ix'));
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "912341899d2a428db50b18400c4eadb4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

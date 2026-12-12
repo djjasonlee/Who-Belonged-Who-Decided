@@ -45,11 +45,17 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
 ::selection{background:#efcf98;color:#16171a}
 ::highlight(lread){background-color:transparent;color:#ffdc8f;text-shadow:0 0 14px rgba(255,196,96,.9),0 0 4px rgba(255,196,96,.7)}
 .ix button{transition:box-shadow .25s ease,transform .25s ease}
-.ix button:hover,.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.ix button:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .lx button,.lx a,.gl{transition:box-shadow .25s ease,transform .25s ease}
-.lx button:hover,.lx button:focus-visible,.lx a:hover,.lx a:focus-visible,.gl:hover,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.lx button:focus-visible,.lx a:focus-visible,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.lx button:hover,.lx a:hover,.gl:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .hb{transition:box-shadow .25s ease,transform .25s ease}
-.hb:hover,.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}
+.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}@media (hover:hover){.hb:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}}
+/* Phones: thumb-sized targets in figures; small timeline markers get a larger invisible hit area. */
+@media (pointer:coarse),(max-width:640px){.ix button:not(.tlm):not(.fn){min-height:44px}}
+.tlm::after{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+.ix-swipe{display:none}@media (max-width:960px){.ix-swipe{display:block}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+textarea::placeholder{color:#8c9199;opacity:1}
 </style>
 </helmet>
 
@@ -221,13 +227,13 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
               <div style="display:flex;flex-direction:column;gap:8px">
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div role="heading" aria-level="3" style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
                 <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d0744d;margin-right:6px"></span>Interpretation</span>
               </div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
@@ -239,7 +245,7 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
                       <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
                         <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
                       </sc-if>
-                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                      <div role="group" aria-label="{{ g.head }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
                         <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
                           <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
                             <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
@@ -252,6 +258,9 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
                 </div>
               </sc-if>
 
+              <sc-if value="{{ b.hasEcho }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;color:#a3a7ae">{{ b.echo }}</div>
+              </sc-if>
               <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
                   <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
@@ -272,6 +281,7 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
               <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
                 <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
                   <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <sc-if value="{{ b.tableWide }}" hint-placeholder-val="{{ false }}"><div class="ix-swipe" style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae;margin:-4px 0 10px">Swipe sideways to see every column →</div></sc-if>
                   <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
                     <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
                       <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
@@ -332,7 +342,7 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
 
           <sc-if value="{{ b.isKpw }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Native losses in King Philip’s War</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 4.9 · Native losses in King Philip’s War</div>
               <sc-for list="{{ kpRows }}" as="kw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -344,6 +354,7 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Together those losses came to some eight thousand people, between roughly forty and eighty percent of the region’s Native population, depending on the prewar estimate.</div>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Plymouth and Massachusetts Bay lost close to eight percent of their adult male population to the war.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 25.</div>
             </div>
           </sc-if>
 
@@ -700,13 +711,13 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
-    const tab = on => ({ bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
-    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c4-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
+    const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
+    const tab = on => ({ pressed: on, bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
+    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c4-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? (/^(Chart|Figure) by the author/.test(credit) ? credit : 'Credit: ' + credit) : '', hasCredit: !!credit });
     const F = {
       smithmap: img('smith-map', '1400/1106', '820px', 'Figure 4.1 · John Smith, Virginia, engraved by William Hole', 'Library of Congress, Prints and Photographs Division'),
       pocahontas: img('pocahontas', '1265/1800', '440px', 'Figure 4.3 · Pocahontas, Matoaka als Rebecca; Simon van de Passe', 'National Portrait Gallery, Smithsonian Institution'),
-      tobacco: img('tobacco-chart', '1400/849', '820px', 'Figure 4.4 · Virginia’s tobacco crop on the chapter’s figures: more than 200,000 pounds in 1624, fifteen million by 1664, and about thirty million by the 1680s. The hatched bar applies the chapter’s “doubled again” to the 1664 figure.', 'Figure by the author'),
+      tobacco: img('tobacco-chart', '1400/849', '820px', 'Figure 4.4 · Virginia’s tobacco crop on the chapter’s figures: more than 200,000 pounds in 1624, fifteen million by 1664, and about thirty million by the 1680s. The hatched bar applies the chapter’s “doubled again” to the 1664 figure.', 'Chart by the author from the chapter’s figures.'),
       compact: img('compact', '1278/1800', '460px', 'Figure 4.5 · The Mayflower Compact as printed in Mourt’s Relation (London, 1622), the first published account of Plymouth.', 'Mourt’s Relation, 1622. Library of Congress, Rare Book and Special Collections Division'),
       captivity: img('smith-captivity', '1640/1417', '680px', 'Figure 4.2 · John Smith’s captivity among the Powhatan, 1607, in an engraving of about 1628.', 'J. Theodor de Bry, published 1655, per the holder record. Wellcome Collection, London, L0005693. CC BY 4.0. Sharpened and toned for this edition'),
       winslow: img('winslow-letter', '1278/1800', '460px', 'Figure 4.6 · Winslow’s letter, Mourt’s Relation, pp. 60-61', 'Boston Public Library, via Internet Archive'),
@@ -749,12 +760,14 @@ class Component extends DCLogic {
       ['1970', 'Frank James, an Aquinnah Wampanoag known as Wamsutta, delivers his rejected remarks on Cole’s Hill beside the statue. Native people have gathered there every Thanksgiving since for a National Day of Mourning.']
     ];
     // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
-    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#d0744d';
     const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
     const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
-    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasSlider: false, sliderLabel: '', sliderOut: '', sliderVal: 0, sliderOn: () => {}, hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    // Echo the reader's answer beside the record's once a guess is made, as the witness figures do.
+    const ixEcho = (mine, rec, who) => mine ? { hasEcho: true, echo: 'You said: ' + mine + ' · ' + (mine === rec ? (who || 'The record') + ' agrees' : (who || 'The record') + ': ' + rec) } : { hasEcho: false, echo: '' };
+    const ixBase = o => ({ isIx: true, hasEcho: false, echo: '', hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasSlider: false, sliderLabel: '', sliderOut: '', sliderVal: 0, sliderOn: () => {}, hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o, tableWide: !!o.tableMin && o.tableMin !== '0' });
     const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
-    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    const ixSteps = (list, i, go) => ({ head: 'Step ' + (i + 1) + ' of ' + list.length, headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
     // 1. The headright arithmetic.
     const hrG = s.hrG || '';
     const HEADRIGHT = ixBase({
@@ -765,6 +778,7 @@ class Component extends DCLogic {
         ixOpt('200 acres', '', hrG === '200', () => this.setState({ hrG: '200' })),
         ixOpt('250 acres', '', hrG === '250', () => this.setState({ hrG: '250' }))] }],
       hasStatus: true, statusColor: hrG ? IXG : IXB,
+      ...ixEcho({ '150': '150 acres', '200': '200 acres', '250': '250 acres' }[hrG], '200 acres'),
       statusHead: hrG ? '200 acres' : 'Three servants',
       statusText: hrG ? 'Fifty acres for the freeman who paid his own passage, and fifty more for each of the three servants he imported. The slider is open below.' : 'Work out the total above to open the slider.',
       hasSlider: !!hrG, sliderLabel: hrLabel, sliderOut: hrAcres, sliderVal: s.hr, sliderOn: e => this.setState({ hr: +e.target.value }),
@@ -772,7 +786,7 @@ class Component extends DCLogic {
         ixNote('r', 'Servants exchanged free passage for seven years of service and were promised land and “full rights of Englishmen” upon finishing out the contract.'),
         ixNote('s', 'The slider’s totals are not from a document. They come from the chapter’s rule: fifty acres, plus fifty for every servant imported.')
       ] : [ixNote('s', 'The three answers are the activity’s. The rule is the chapter’s.')],
-      ...ixChallenge('ix-hr', 'The man who paid the passage took the acres, and the servant was promised land only after seven years. Who did the headright system actually reward?'),
+      ...(hrG ? ixChallenge('ix-hr', 'The man who paid the passage took the acres, and the servant was promised land only after seven years. Who did the headright system actually reward?') : {}),
       hasButtons: !!hrG, btns: [{ label: 'Start over', onClick: () => this.setState({ hrG: '', hr: 3 }) }]
     });
 
@@ -794,14 +808,15 @@ class Component extends DCLogic {
     if ((pwI === 0 && pwS) || (pwI === pwLast && pwE)) pwNotes.push(ixNote('s', 'The three figures offered are the activity’s. The number in the panel is the chapter’s.'));
     if (!pwWait) pwNotes.push(ixNote('r', 'Each panel is the chapter’s own account of that year.'));
     const pwBtns = [];
-    if (!pwWait && pwI < pwLast) pwBtns.push({ label: 'Next: ' + PW[pwI + 1].tab + ' →', onClick: () => this.setState({ pwI: pwI + 1 }) });
     if (pwI > 0) pwBtns.push({ label: '← Go back', onClick: () => this.setState({ pwI: pwI - 1 }) });
+    if (!pwWait && pwI < pwLast) pwBtns.push({ label: 'Next: ' + PW[pwI + 1].tab + ' →', onClick: () => this.setState({ pwI: pwI + 1 }) });
     if (pwI > 0 || pwS || pwE) pwBtns.push({ label: 'Start over', onClick: () => this.setState({ pwI: 0, pwS: '', pwE: '' }) });
     const POWTL = ixBase({
-      kicker: 'Interactive · The Powhatan and the English, 1607–1685', title: 'Seventy-eight years on one river', question: 'How does a confederation of thirty tribes end up at 2,500 people?',
+      kicker: 'Interactive · The Powhatan and the English, 1607–1685', title: 'Seventy-eight years on one river', question: 'What did seventy-eight years beside Jamestown cost a confederation of thirty tribes?',
       intro: 'Step through the years. At the first and last steps, guess the figure before the chapter gives it.',
       hasChoices: true, groups: pwGroups,
       hasStatus: true, statusColor: IXG, statusHead: PW[pwI].tab,
+      ...(pwI === 0 ? ixEcho({ '38': 'Thirty-eight', '60': 'Sixty', '81': 'Eighty-one' }[pwS], 'Thirty-eight') : pwI === pwLast ? ixEcho({ '2500': '2,500', '7500': '7,500', '12000': '12,000' }[pwE], '2,500') : ixEcho('', '')),
       statusText: pwWait ? 'Make your guess above to read the panel.' : PW[pwI].text,
       notes: pwNotes,
       hasButtons: pwBtns.length > 0, btns: pwBtns
@@ -822,31 +837,32 @@ class Component extends DCLogic {
     if (MSQ[msI] && msC[msI]) msNotes.push(ixNote('s', 'Your choice is part of the activity. What follows is what he did.'));
     msNotes.push(ixNote('i', 'The record shows a politician, though every line of it comes from English writers, chiefly Winslow and Bradford, so his reasons have to be read from what he did.'));
     const msBtns = [];
-    if (!msWait && msI < MS.length - 1) msBtns.push({ label: 'Next: ' + MS[msI + 1].tab + ' →', onClick: () => this.setState({ msI: msI + 1 }) });
     if (msI > 0) msBtns.push({ label: '← Go back', onClick: () => this.setState({ msI: msI - 1 }) });
+    if (!msWait && msI < MS.length - 1) msBtns.push({ label: 'Next: ' + MS[msI + 1].tab + ' →', onClick: () => this.setState({ msI: msI + 1 }) });
     if (msI > 0 || Object.keys(msC).length) msBtns.push({ label: 'Start over', onClick: () => this.setState({ msI: 0, msC: {} }) });
     const MASSTL = ixBase({
       kicker: 'Interactive · Massasoit, 1621–1970', title: 'A sachem’s choices, and what came after', question: 'What does the record of a Native leader look like when English writers kept all of it?',
       intro: 'Step through the years. At three steps, choose before you read what he did.',
       hasChoices: true, groups: msGroups,
       hasStatus: true, statusColor: IXG, statusHead: MS[msI].tab,
+      ...(MSQ[msI] ? ixEcho((MSQ[msI].opts.filter(o => o[0] === msC[msI])[0] || ['', ''])[1], { 1: 'Demand Tisquantum under the treaty', 2: 'Warn Plymouth', 4: 'Sell the land' }[msI]) : ixEcho('', '')),
       statusText: msWait ? 'Make your choice above to read what he did.' : MS[msI].text,
       notes: msNotes,
-      ...ixChallenge('ix-ms', 'If your people were devastated by an inexplicable disease and faced the threat of rival conquest, what would you have done?'),
+      ...(msC[1] && msC[2] && msC[4] ? ixChallenge('ix-ms', 'If your people were devastated by an inexplicable disease and faced the threat of rival conquest, what would you have done?') : {}),
       hasButtons: msBtns.length > 0, btns: msBtns
     });
 
     // 4. Three foundings.
     const FDL = [
-      { k: 'j-who', f: 0, field: 'Who came', text: fdData[0].who },
       { k: 'p-why', f: 1, field: 'What they came for', text: fdData[1].why },
-      { k: 'm-need', f: 2, field: 'What they needed from Native people', text: fdData[2].need },
+      { k: 'j-need', f: 0, field: 'What they needed from Native people', text: fdData[0].need },
       { k: 'p-who', f: 1, field: 'Who came', text: fdData[1].who },
       { k: 'm-why', f: 2, field: 'What they came for', text: fdData[2].why },
-      { k: 'j-need', f: 0, field: 'What they needed from Native people', text: fdData[0].need },
-      { k: 'm-who', f: 2, field: 'Who came', text: fdData[2].who },
+      { k: 'j-who', f: 0, field: 'Who came', text: fdData[0].who },
       { k: 'j-why', f: 0, field: 'What they came for', text: fdData[0].why },
-      { k: 'p-need', f: 1, field: 'What they needed from Native people', text: fdData[1].need }
+      { k: 'm-need', f: 2, field: 'What they needed from Native people', text: fdData[2].need },
+      { k: 'p-need', f: 1, field: 'What they needed from Native people', text: fdData[1].need },
+      { k: 'm-who', f: 2, field: 'Who came', text: fdData[2].who }
     ];
     const fdA = s.fdA || {};
     const fdN = FDL.filter(x => x.k in fdA).length, fdDone = fdN === FDL.length;
@@ -876,17 +892,17 @@ class Component extends DCLogic {
     });
 
     const inserts = {
-      'Jamestown, 1607': { 0: [F.smithmap, F.captivity], 1: [F.pocahontas] },
+      'Jamestown, 1607': { pre: [POWTL], 0: [F.smithmap, F.captivity], 1: [F.pocahontas] },
       'Tobacco': { 0: [F.tobacco], 1: [HEADRIGHT] },
-      'The Powhatan Wars': { 2: [POWTL] },
       'Plymouth, 1620': { 1: [F.compact], 3: [F.winslow] },
-      'Complex Characters': { 0: [F.massasoit], 5: [MASSTL] },
-      'Massachusetts Bay, 1630': { 0: [THREE] },
+      'Complex Characters': { 0: [F.massasoit, MASSTL] },
+      'Massachusetts Bay, 1630': { pre: [THREE] },
       'King Philip’s War, 1675–76': { 3: [{ isKpw: true }] },
       'The Balance, Broken Early': { 0: [F.balance] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
+      ((inserts[sec.title] || {}).pre || []).forEach(w => blocks.push(w));
       sec.paras.forEach((p, j) => {
         const last = blocks[blocks.length - 1];
         if (p.startsWith('— ') && last && last.isP) blocks[blocks.length - 1] = { isQuote: true, text: last.text, by: p.slice(2), bySegs: segsOf(p).map((x, i) => i === 0 ? { ...x, t: x.t.slice(2) } : x) };
@@ -914,10 +930,10 @@ class Component extends DCLogic {
 
 
     const kpRows = [
-      ['Dead of sickness or starvation', 3000, 'more than three thousand', R],
+      ['Dead of sickness or starvation', 3000, 'more than three thousand people', R],
       ['Killed or dead of wounds', 2000, 'about two thousand men', G],
-      ['Escaped to other nations to the north and west', 2000, 'about two thousand', B],
-      ['Sold into slavery and transported to the British Caribbean', 1000, 'another thousand', '#c8c4bc']
+      ['Escaped to other nations to the north and west', 2000, 'about two thousand people', B],
+      ['Sold into slavery and transported to the British Caribbean', 1000, 'another thousand people', '#c8c4bc']
     ].map(r => ({ label: r[0], value: r[2], width: (r[1] / 3000 * 100) + '%', color: r[3] }));
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
@@ -1184,6 +1200,55 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 })();
 </script>
 <!-- site-search:end -->
+<script>
+// Phones: when a step button shortens a figure, bring the figure back into view instead of leaving the reader in the next section.
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    var card = b.closest('.ix');
+    var done = false;
+    function check() {
+      if (done) return; var r = card.getBoundingClientRect();
+      if (r.top < 0 && r.bottom < window.innerHeight * 0.5) {
+        done = true; var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.scrollY + r.top - 16, behavior: still ? 'auto' : 'smooth' });
+      }
+    }
+    [30, 120, 300].forEach(function (t) { setTimeout(check, t); });
+  }, true);
+})();
+</script>
+<script>
+// Screen readers: after a figure changes, read out the text that just appeared (the answer, the record, the next step).
+(function () {
+  var live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  function lines(card) {
+    var out = [], w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!n.textContent.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement; if (!p || p.closest('button,textarea,label,[aria-hidden="true"]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var n; while ((n = w.nextNode())) out.push(n.textContent.trim()); return out;
+  }
+  function watch(card) {
+    var before = {}; lines(card).forEach(function (t) { before[t] = 1; });
+    clearTimeout(card._ixT);
+    card._ixT = setTimeout(function () {
+      var fresh = lines(card).filter(function (t) { return !before[t]; });
+      if (!fresh.length) return; var msg = fresh.join(' ');
+      if (msg.length > 700) msg = msg.slice(0, 700).replace(/\s\S*$/, '') + '…';
+      live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60);
+    }, 400);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    watch(b.closest('.ix'));
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var r = e.target.closest && e.target.closest('.ix input[type="range"]'); if (r) watch(r.closest('.ix'));
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "912341899d2a428db50b18400c4eadb4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

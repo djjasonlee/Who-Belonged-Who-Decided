@@ -44,11 +44,17 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 ::selection{background:#efcf98;color:#16171a}
 ::highlight(lread){background-color:transparent;color:#ffdc8f;text-shadow:0 0 14px rgba(255,196,96,.9),0 0 4px rgba(255,196,96,.7)}
 .ix button{transition:box-shadow .25s ease,transform .25s ease}
-.ix button:hover,.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.ix button:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.ix button:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .lx button,.lx a,.gl{transition:box-shadow .25s ease,transform .25s ease}
-.lx button:hover,.lx button:focus-visible,.lx a:hover,.lx a:focus-visible,.gl:hover,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}
+.lx button:focus-visible,.lx a:focus-visible,.gl:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}@media (hover:hover){.lx button:hover,.lx a:hover,.gl:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 18px 2px rgba(239,207,152,.35);transform:translateY(-1px)}}
 .hb{transition:box-shadow .25s ease,transform .25s ease}
-.hb:hover,.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}
+.hb:focus-visible{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}@media (hover:hover){.hb:hover{box-shadow:0 0 0 1px rgba(239,207,152,.45),0 0 24px 2px rgba(239,207,152,.32);transform:translateY(-1px)}}
+/* Phones: thumb-sized targets in figures; small timeline markers get a larger invisible hit area. */
+@media (pointer:coarse),(max-width:640px){.ix button:not(.tlm):not(.fn){min-height:44px}}
+.tlm::after{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+.ix-swipe{display:none}@media (max-width:960px){.ix-swipe{display:block}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+textarea::placeholder{color:#8c9199;opacity:1}
 </style>
 </helmet>
 
@@ -250,13 +256,13 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
               <div style="display:flex;flex-direction:column;gap:8px">
                 <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div role="heading" aria-level="3" style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
                 <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
                 <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
-                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d0744d;margin-right:6px"></span>Interpretation</span>
               </div>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
@@ -268,7 +274,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                       <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
                         <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
                       </sc-if>
-                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                      <div role="group" aria-label="{{ g.head }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
                         <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
                           <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
                             <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
@@ -281,6 +287,9 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-if>
 
+              <sc-if value="{{ b.hasEcho }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;color:#a3a7ae">{{ b.echo }}</div>
+              </sc-if>
               <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
                   <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
@@ -306,6 +315,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
               <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
                 <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
                   <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <sc-if value="{{ b.tableWide }}" hint-placeholder-val="{{ false }}"><div class="ix-swipe" style="font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae;margin:-4px 0 10px">Swipe sideways to see every column →</div></sc-if>
                   <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
                     <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
                       <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
@@ -362,7 +372,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 
           <sc-if value="{{ b.isTrade }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Enslaved Africans landed in the Americas, to 1700</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 2.8 · Enslaved Africans landed in the Americas, to 1700</div>
               <sc-for list="{{ tradeRows }}" as="tw" hint-placeholder-count="3">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -373,6 +383,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-for>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Over the whole trade, historians and anthropologists estimate that between ten and fifteen million West and Central Africans were captured, enslaved, and brought to the New World.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 8.</div>
             </div>
           </sc-if>
 
@@ -733,9 +744,9 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
-    const tab = on => ({ bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
-    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c2-' + key, src: key === 'columbus' ? 'columbus.jpg' : '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
+    const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
+    const tab = on => ({ pressed: on, bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
+    const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c2-' + key, src: key === 'columbus' ? 'columbus.jpg' : '' + key + '.jpg', ratio, maxW, caption, credit: credit ? (/^(Chart|Figure) by the author/.test(credit) ? credit : 'Credit: ' + credit) : '', hasCredit: !!credit });
     const F = {
       smallpox: img('smallpox', '1400/1033', '680px', 'Figure 2.1 · Smallpox at Tenochtitlán, from Book XII of the Florentine Codex, the Nahua account of the conquest compiled under Bernardino de Sahagún, 1577.', 'Biblioteca Medicea Laurenziana, Florence, via the World Digital Library, Library of Congress'),
       newcrops: img("fuchs-gerard-maize-potato", "1326/1000", "820px", "Figures 2.10 and 2.11 · Left: Maize, woodcut from Leonhart Fuchs, De historia stirpium (Basel, 1542), p. 825. Fuchs labels the plant Turcicum frumentum and Türckisch Korn, “Turkish grain”; maize came from Mesoamerica. Right: “Potatoes of Virginia,” woodcut from John Gerard, The Herball, or Generall Historie of Plantes (London, 1597), p. 781. Gerard writes that the plant “groweth naturally in America” and that he received its roots from Virginia; the potato itself came from the Andes.", "Left: Smithsonian Libraries, via the Internet Archive. Right: Missouri Botanical Garden, via the Internet Archive. Both public domain. Cropped for this edition"),
@@ -800,12 +811,14 @@ class Component extends DCLogic {
       ['May 20, 1506', 'Dies still insisting he had reached Asia, having never set foot on the North American mainland.']
     ];
     // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
-    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#d0744d';
     const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
     const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
-    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasBars: false, bars: [], hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    // Echo the reader's answer beside the record's once a guess is made, as the witness figures do.
+    const ixEcho = (mine, rec, who) => mine ? { hasEcho: true, echo: 'You said: ' + mine + ' · ' + (mine === rec ? (who || 'The record') + ' agrees' : (who || 'The record') + ': ' + rec) } : { hasEcho: false, echo: '' };
+    const ixBase = o => ({ isIx: true, hasEcho: false, echo: '', hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasBars: false, bars: [], hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o, tableWide: !!o.tableMin && o.tableMin !== '0' });
     const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
-    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    const ixSteps = (list, i, go) => ({ head: 'Step ' + (i + 1) + ' of ' + list.length, headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
     // 1. The collapse, in this chapter's figures.
     const POPE = [
       [['50k', 'About 50,000'], ['32k', 'About 32,000'], ['5k', 'About 5,000']],
@@ -842,17 +855,18 @@ class Component extends DCLogic {
     if (vlI === 2) vlNotes.push(ixNote('i', VL[2].text));
     if (vlI === 3) vlNotes.push(ixNote('r', VL[3].text));
     const vlBtns = [];
-    if (!vlWait && vlI < VL.length - 1) vlBtns.push({ label: 'Next: ' + VL[vlI + 1].label + ' →', onClick: () => this.setState({ vlI: vlI + 1 }) });
     if (vlI > 0) vlBtns.push({ label: '← Go back', onClick: () => this.setState({ vlI: vlI - 1 }) });
+    if (!vlWait && vlI < VL.length - 1) vlBtns.push({ label: 'Next: ' + VL[vlI + 1].label + ' →', onClick: () => this.setState({ vlI: vlI + 1 }) });
     if (vlI > 0 || vlR) vlBtns.push({ label: 'Start over', onClick: () => this.setState({ vlI: 0, vlR: '' }) });
     const VALLADOLID = ixBase({
       kicker: 'Interactive · Valladolid, 1550', title: 'Two arguments, no decision', question: 'What was actually in dispute at Valladolid, and what was not?',
       intro: 'Read both men, rule for one of them, then read what the junta did.',
       hasChoices: true, groups: vlGroups,
       hasStatus: true, statusColor: IXG, statusHead: VL[vlI].head,
+      ...(vlI === 3 ? ixEcho({ sep: 'For Sepúlveda', lc: 'For Las Casas' }[vlR], 'No collective decision') : ixEcho('', '')),
       statusText: vlWait ? 'Make your ruling above to go on.' : vlI === 2 ? 'The chapter’s reading is below, under Interpretation.' : vlI === 3 ? 'The chapter’s account is below, under Historical record.' : VL[vlI].text + (VL[vlI].quote ? ' ' + VL[vlI].quote : ''),
       notes: vlNotes,
-      ...ixChallenge('ix-vl', 'Both men took it for granted that the Indians must become Christians. What could a debate framed that way never put in question?'),
+      ...(vlI >= 2 ? ixChallenge('ix-vl', 'Both men took it for granted that the Indians must become Christians. What could a debate framed that way never put in question?') : {}),
       hasButtons: vlBtns.length > 0, btns: vlBtns
     });
 
@@ -860,7 +874,7 @@ class Component extends DCLogic {
     const EXL = [];
     exData.forEach((g, gi) => g.items.forEach(it => EXL.push({ k: gi + '-' + it[0], g: gi, label: it[0], note: it[1] })));
     const EXORD = [];
-    (function () { const q = exData.map((g, gi) => EXL.filter(x => x.g === gi)); let n = 0; while (EXORD.length < EXL.length) { q.forEach(list => { if (list[n]) EXORD.push(list[n]); }); n++; } })();
+    ['Horse', 'Turkey', 'Tomato', 'Smallpox', 'Oranges', 'Potato', 'Llama and alpaca', 'Tobacco', 'Pig and sheep', 'Cacao', 'Dog', 'Malaria and yellow fever', 'Guinea pig', 'Sugarcane', 'Gold and silver', 'Muscovy duck', 'Measles and influenza'].forEach(l => EXL.filter(x => x.label === l).forEach(x => EXORD.push(x)));
     const exA = s.exA || {};
     const exN = EXORD.filter(x => x.k in exA).length, exDone = exN === EXORD.length;
     const exCur = EXORD.filter(x => !(x.k in exA))[0];
@@ -900,32 +914,34 @@ class Component extends DCLogic {
     if (coI === 3 && coP) coNotes.push(ixNote('s', 'The three answers offered are the activity’s. Everything in the panel is the chapter’s.'));
     if (!coWait) coNotes.push(ixNote('r', 'Each panel is the chapter’s own account of that date, with his journal in its own words.'));
     const coBtns = [];
-    if (!coWait && coI < CO.length - 1) coBtns.push({ label: 'Next: ' + CO[coI + 1].tab + ' →', onClick: () => this.setState({ coI: coI + 1 }) });
     if (coI > 0) coBtns.push({ label: '← Go back', onClick: () => this.setState({ coI: coI - 1 }) });
+    if (!coWait && coI < CO.length - 1) coBtns.push({ label: 'Next: ' + CO[coI + 1].tab + ' →', onClick: () => this.setState({ coI: coI + 1 }) });
     if (coI > 0 || coP) coBtns.push({ label: 'Start over', onClick: () => this.setState({ coI: 0, coP: '' }) });
     const COLUMBUS = ixBase({
       kicker: 'Interactive · Columbus, 1492–1506', title: 'Fourteen years, nine entries', question: 'What did he write down, and who was meant to read it?',
       intro: 'Step through the dates. At one step, predict what he did before the panel opens.',
       hasChoices: true, groups: coGroups,
       hasStatus: true, statusColor: IXG, statusHead: CO[coI].tab,
+      ...(coI === 3 ? ixEcho({ sail: 'Sail on to see for himself', unknown: 'Record it as unknown', swear: 'Have the crew swear it was the Asian mainland' }[coP], 'Have the crew swear it was the Asian mainland') : ixEcho('', '')),
       statusText: coWait ? 'Make your prediction above to read the panel.' : CO[coI].text,
       notes: coNotes,
-      ...ixChallenge('ix-co', 'When he praised the Taíno in a journal meant for the Crown, did he describe what he saw or what his sponsors wanted to hear?'),
+      ...(coP ? ixChallenge('ix-co', 'When he praised the Taíno in a journal meant for the Crown, did he describe what he saw or what his sponsors wanted to hear?') : {}),
       hasButtons: coBtns.length > 0, btns: coBtns
     });
 
     const inserts = {
       'Inter Caetera and the Doctrine of Discovery': { 1: [F.demarcation] },
       'The Atlantic Slave Trade': { 3: [{ isTrade: true }] },
-      'Conquest': { 0: [F.tenochtitlan, F.malintzin], 1: [POP] },
+      'Conquest': { 0: [F.tenochtitlan, F.malintzin, POP] },
       'The Encomienda, the Requerimiento, and Las Casas': { 1: [F.debry] },
-      'The Valladolid Debate': { 0: [F.sepulveda], 1: [VALLADOLID], 2: [F.lascasas] },
+      'The Valladolid Debate': { 0: [F.sepulveda, VALLADOLID], 2: [F.lascasas] },
       'New Spain and the Caste System': { 1: [F.casta] },
-      'Biological Impact': { 1: [F.newcrops, EXCHANGE] },
-      'Complex Characters': { 0: [F.columbus], 4: [COLUMBUS] }
+      'Biological Impact': { pre: [EXCHANGE], 1: [F.newcrops] },
+      'Complex Characters': { 0: [F.columbus], 1: [COLUMBUS] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
+      ((inserts[sec.title] || {}).pre || []).forEach(w => blocks.push(w));
       sec.paras.forEach((p, j) => {
         const last = blocks[blocks.length - 1];
         if (p.startsWith('— ') && last && last.isP) blocks[blocks.length - 1] = { isQuote: true, text: last.text, by: p.slice(2) };
@@ -949,9 +965,9 @@ class Component extends DCLogic {
 
 
     const tradeRows = [
-      ['Spanish America, direct from Africa, 1520–1640', 530000, 'some 530,000', G],
-      ['Spanish America, by 1700', 590000, 'roughly 590,000', B],
-      ['The Americas as a whole, by 1700', 1800000, 'about 1.8 million', R]
+      ['Spanish America, direct from Africa, 1520–1640', 530000, 'some 530,000 people', G],
+      ['Spanish America, by 1700', 590000, 'roughly 590,000 people', B],
+      ['The Americas as a whole, by 1700', 1800000, 'about 1.8 million people', R]
     ].map(r => ({ label: r[0], value: r[2], width: (r[1] / 1800000 * 100) + '%', color: r[3] }));
 
 
@@ -994,6 +1010,7 @@ class Component extends DCLogic {
     const lNowOwn = !!(lNow && s.lOwn[lNow.id]);
     const lTotalMin = lList.reduce((a, tr) => a + lMin(tr.text), 0);
     return {
+      tradeRows,
       tocBtnShow: !s.wide && !!s.pastHero && !s.tocOpen, tocPanelShow: !s.wide && !!s.tocOpen, tocHeading: 'Chapter 2 · Contents',
       tocOpenFn: () => this.setState({ tocOpen: true }), tocCloseFn: () => this.setState({ tocOpen: false }),
       tocBtnBottom: s.lIdx >= 0 ? 'calc(150px + env(safe-area-inset-bottom, 0px))' : 'calc(18px + env(safe-area-inset-bottom, 0px))',
@@ -1238,6 +1255,55 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 })();
 </script>
 <!-- site-search:end -->
+<script>
+// Phones: when a step button shortens a figure, bring the figure back into view instead of leaving the reader in the next section.
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    var card = b.closest('.ix');
+    var done = false;
+    function check() {
+      if (done) return; var r = card.getBoundingClientRect();
+      if (r.top < 0 && r.bottom < window.innerHeight * 0.5) {
+        done = true; var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.scrollY + r.top - 16, behavior: still ? 'auto' : 'smooth' });
+      }
+    }
+    [30, 120, 300].forEach(function (t) { setTimeout(check, t); });
+  }, true);
+})();
+</script>
+<script>
+// Screen readers: after a figure changes, read out the text that just appeared (the answer, the record, the next step).
+(function () {
+  var live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  function lines(card) {
+    var out = [], w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!n.textContent.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement; if (!p || p.closest('button,textarea,label,[aria-hidden="true"]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var n; while ((n = w.nextNode())) out.push(n.textContent.trim()); return out;
+  }
+  function watch(card) {
+    var before = {}; lines(card).forEach(function (t) { before[t] = 1; });
+    clearTimeout(card._ixT);
+    card._ixT = setTimeout(function () {
+      var fresh = lines(card).filter(function (t) { return !before[t]; });
+      if (!fresh.length) return; var msg = fresh.join(' ');
+      if (msg.length > 700) msg = msg.slice(0, 700).replace(/\s\S*$/, '') + '…';
+      live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60);
+    }, 400);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ix button'); if (!b || b.classList.contains('fn')) return;
+    watch(b.closest('.ix'));
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var r = e.target.closest && e.target.closest('.ix input[type="range"]'); if (r) watch(r.closest('.ix'));
+  }, true);
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "912341899d2a428db50b18400c4eadb4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
