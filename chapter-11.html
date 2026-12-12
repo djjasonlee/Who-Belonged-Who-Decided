@@ -89,7 +89,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">9</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">7</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">13</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
@@ -215,85 +215,100 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </figure>
           </sc-if>
 
-          <sc-if value="{{ b.isCabinet }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The first cabinet</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ cbTabs }}" as="bt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ bt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ bt.border }};background:{{ bt.bg }};color:{{ bt.color }}">{{ bt.label }}</button>
-                </sc-for>
+          <sc-if value="{{ b.isIx }}" hint-placeholder-val="{{ false }}">
+            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ cbSel.who }}</div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ cbSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ cbSel.text }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Washington authorized four departments and appointed the men to lead them.</div>
-            </div>
-          </sc-if>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
-          <sc-if value="{{ b.isTwoMen }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Two men, two Americas</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ tmTabs }}" as="mt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ mt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ mt.border }};background:{{ mt.bg }};color:{{ mt.color }}">{{ mt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ tmSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ tmSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Hamilton and Jefferson’s views of governmental power would quickly divide Congress, the states, and the nation.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ b.groups }}" as="g" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ g.headColor }}">{{ g.head }}</div>
+                      <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                        <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
+                            <sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ o.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isBonds }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Who held the war bonds?</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ bnTabs }}" as="nt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ nt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ nt.border }};background:{{ nt.bg }};color:{{ nt.color }}">{{ nt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ bnSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ bnSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Imagine Apple stock was used to pay the soldiers of the Revolutionary War, but the stock crashed.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
+                  <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;max-width:680px">{{ b.statusText }}</div>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isDinner }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The bargain on the Potomac</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ dnTabs }}" as="dt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ dt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ dt.border }};background:{{ dt.bg }};color:{{ dt.color }}">{{ dt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ dnSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ dnSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Hamilton’s economic plans bore early fruit.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
+                    <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
+                      <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isTreaties }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Two treaties</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ trTabs }}" as="rt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ rt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ rt.border }};background:{{ rt.bg }};color:{{ rt.color }}">{{ rt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ trSel.who }}</div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ trSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ trSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Pinckney’s efforts placed the United States in a stronger position in relation to European powers.</div>
+              <sc-if value="{{ b.hasTimeline }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px solid #2c2f36;padding-top:14px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">{{ b.tlHead }}</div>
+                  <sc-for list="{{ b.tl }}" as="t" hint-placeholder-count="5">
+                    <div style="display:grid;grid-template-columns:minmax(96px,120px) 1fr;gap:4px 16px;align-items:baseline">
+                      <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#c8c4bc;font-variant-numeric:tabular-nums">{{ t.date }}</div>
+                      <div style="border-left:3px solid {{ t.color }};padding-left:12px;display:flex;flex-direction:column;gap:2px">
+                        <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ t.color }}">{{ t.track }}</span>
+                        <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.5;color:#dcd8d1">{{ t.text }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-for list="{{ b.notes }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ n.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ n.color }}">{{ n.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ n.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
+
+              <sc-if value="{{ b.hasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ b.challenge }}</div>
+                  <textarea aria-label="{{ b.challenge }}" value="{{ b.chVal }}" onChange="{{ b.chChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Your answer is saved in this browser only.</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ b.btns }}" as="bt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ bt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ bt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
 
@@ -310,22 +325,6 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">As runner-up, Jefferson became vice president. For the next four years, the president and vice president would answer to rival parties.</div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isAlien }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The laws of 1798, and the answer</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ alTabs }}" as="lt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ lt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ lt.border }};background:{{ lt.bg }};color:{{ lt.color }}">{{ lt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ alSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ alSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">These resolutions would later serve as the primary argument for states’ rights.</div>
             </div>
           </sc-if>
 
@@ -493,7 +492,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, cb: 0, tm: 0, bn: 0, dn: 0, tr: 0, al: 0, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
+  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, bnI: 0, bnG: '', bnS: '', dnI: 0, dnT: '', dnB: '', tr: {}, trV: '', trH: '', alI: 0, alG: '', alA: '', fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch11-notes') || '{}') }); } catch (e) {}
@@ -735,21 +734,184 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+    // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
+    const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
+    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
+    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    // 1. Who held the war bonds: four steps, a guess and an argument.
+    const BN = [
+      { tab: 'The bond', date: 'The bond', text: 'To help fund the war effort, the Continental Congress issued war bonds (IOU’s), which could be redeemed after the war for a higher price.' },
+      { tab: 'The crash', date: 'The crash', text: 'Following the American victory, a combination of mixed state currencies and large debts caused the value of the war bond to plummet to nearly a quarter to a tenth of its original value.' },
+      { tab: 'The sale', date: 'The sale', text: 'In desperation, many veterans sold their depreciated securities to speculative merchants and businessmen. In other words, imagine Apple stock was used to pay the soldiers of the Revolutionary War, but the stock crashed. Soldiers then sold their stocks for pennies on the dollar to stock traders who believed the price would eventually rise to its original level.' },
+      { tab: 'The argument', date: 'The argument', text: 'Tens of thousands of citizens, including many of the Founding Fathers, owned war bonds, and demanded to be compensated.' }
+    ];
+    const bnI = s.bnI || 0, bnG = s.bnG || '', bnS = s.bnS || '';
+    const bnCur = BN[bnI], bnWait = (bnI === 1 && !bnG) || (bnI === 3 && !bnS);
+    const bnGroups = [ixSteps(BN, bnI, k => this.setState({ bnI: k }))];
+    if (bnI === 1) bnGroups.push({ head: 'Guess first · how far did the bonds fall?', headColor: IXB, hasNote: true, note: 'The war is won and the bonds are still outstanding. Guess what they were worth before you read it.', minW: '180px', opts: [
+      ixOpt('They held their value', '', bnG === 'held', () => this.setState({ bnG: 'held' })),
+      ixOpt('To about half', '', bnG === 'half', () => this.setState({ bnG: 'half' })),
+      ixOpt('To nearly a quarter to a tenth', '', bnG === 'tenth', () => this.setState({ bnG: 'tenth' }))] });
+    if (bnI === 3) bnGroups.push({ head: 'Decide first · whose argument do you back?', headColor: IXB, hasNote: true, note: 'The bonds are now in the hands of the men who bought them cheap. Pick a side before you read what each man said.', minW: '170px', opts: [
+      ixOpt('Hamilton', '', bnS === 'ham', () => this.setState({ bnS: 'ham' })),
+      ixOpt('Madison', '', bnS === 'mad', () => this.setState({ bnS: 'mad' }))] });
+    const bnNotes = [];
+    if (bnI === 3 && bnS) {
+      bnNotes.push(ixNote('s', 'Your choice is part of the activity and changes nothing about the record.'));
+      bnNotes.push(ixNote('r', bnS === 'ham'
+        ? 'Hamilton proposed that the federal government redeem the war bonds at full value with funds generated by a National Bank.'
+        : 'James Madison, who also owned securities, argued that many veterans of the war, who sacrificed so much, had sold their bonds to vulture-like speculators, who would, under Hamilton’s plan, enrich themselves at the expense of war veterans.'));
+      if (bnS === 'mad') bnNotes.push(ixNote('r', 'Hamilton proposed that the federal government redeem the war bonds at full value with funds generated by a National Bank.'));
+    }
+    if (bnI === 1) bnNotes.push(ixNote('s', 'The three answers are the activity’s. The fall in value is the chapter’s.'));
+    const bnBtns = [];
+    if (!bnWait && bnI < BN.length - 1) bnBtns.push({ label: 'Next: ' + BN[bnI + 1].tab + ' →', onClick: () => this.setState({ bnI: bnI + 1 }) });
+    if (bnI > 0) bnBtns.push({ label: '← Go back', onClick: () => this.setState({ bnI: bnI - 1 }) });
+    if (bnI > 0 || bnG || bnS) bnBtns.push({ label: 'Start over', onClick: () => this.setState({ bnI: 0, bnG: '', bnS: '' }) });
+    const BONDS = ixBase({
+      kicker: 'Interactive · Who held the war bonds?', title: 'Pennies on the dollar', question: 'When a debt changes hands, who is the government paying back?',
+      intro: 'Step through the bonds from issue to sale, then take a side in the argument.',
+      hasChoices: true, groups: bnGroups,
+      hasStatus: true, statusColor: IXG, statusHead: bnCur.date,
+      statusText: bnWait ? (bnI === 1 ? 'Make your guess above to see the value.' : 'Pick a side above to read the two positions.') : bnCur.text,
+      notes: bnNotes,
+      ...(bnI === BN.length - 1 && bnS ? ixChallenge('ix-bn', 'Paying the bonds at full value rewarded whoever held them. What would a fair settlement have looked like, and what would it have cost the new government’s credit?') : {}),
+      hasButtons: bnBtns.length > 0, btns: bnBtns
+    });
+
+    // 2. The bargain on the Potomac: what was traded, and what followed.
+    const DN = [
+      { tab: 'Hamilton gets', date: 'Hamilton gets', text: 'During a dinner arranged by Jefferson, Hamilton and Madison agreed to the federal assumption of all state debts.' },
+      { tab: 'Virginia gets', date: 'Virginia gets', text: 'In exchange: the relocation of the nation’s capital from New York to a federal district on the Potomac, carved from Maryland and Virginia.' },
+      { tab: '1791', date: '1791', text: 'In 1791, Hamilton used his greatest advantage to secure his bank, George Washington. As a believer in Hamilton, and to the dismay of Jefferson, Washington signed Hamilton’s bank charter.' },
+      { tab: 'The results', date: 'The results', text: 'Hamilton’s economic plans bore early fruit. More than two hundred new corporations were chartered, state legislatures chartered some thirty new banks, and Europeans began investing in America.' }
+    ];
+    const dnI = s.dnI || 0, dnT = s.dnT || '', dnB = s.dnB || '';
+    const dnCur = DN[dnI], dnWait = (dnI === 1 && !dnT) || (dnI === 2 && !dnB);
+    const dnGroups = [ixSteps(DN, dnI, k => this.setState({ dnI: k }))];
+    if (dnI === 1) dnGroups.push({ head: 'Decide first · what was traded for assumption of the state debts?', headColor: IXB, hasNote: true, note: 'Hamilton needed Jefferson and Madison to agree to at least part of his economic plan. Pick what he gave up for it.', minW: '180px', opts: [
+      ixOpt('The location of the capital', '', dnT === 'cap', () => this.setState({ dnT: 'cap' })),
+      ixOpt('The National Bank', '', dnT === 'bank', () => this.setState({ dnT: 'bank' })),
+      ixOpt('The tax plan', '', dnT === 'tax', () => this.setState({ dnT: 'tax' }))] });
+    if (dnI === 2) dnGroups.push({ head: 'Predict first · did Washington sign the bank charter?', headColor: IXB, hasNote: true, note: 'All that remained for Hamilton was congressional permission to establish a National Bank, and then the president’s name. Predict before you read.', minW: '150px', opts: [
+      ixOpt('Yes, he signed it', '', dnB === 'y', () => this.setState({ dnB: 'y' })),
+      ixOpt('No, he refused', '', dnB === 'n', () => this.setState({ dnB: 'n' }))] });
+    const dnNotes = [];
+    if (dnI === 2 && dnB) dnNotes.push(ixNote('r', 'Jefferson later resigned from the cabinet in frustration, but not before organizing a national opposition to the Federalist agenda. Hamilton eventually stepped down as treasury secretary in 1795, but the decade was clearly Hamilton’s.'));
+    if (dnI === 3) dnNotes.push(ixNote('r', 'Hamilton’s joy over his successful political maneuvering would be short lived however, as his tax plan generated a violent, organized rebellion, eerily familiar to the former revolutionaries.'));
+    if (dnI === 1 || dnI === 2) dnNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The bargain and what followed are the chapter’s.'));
+    const dnBtns = [];
+    if (!dnWait && dnI < DN.length - 1) dnBtns.push({ label: 'Next: ' + DN[dnI + 1].tab + ' →', onClick: () => this.setState({ dnI: dnI + 1 }) });
+    if (dnI > 0) dnBtns.push({ label: '← Go back', onClick: () => this.setState({ dnI: dnI - 1 }) });
+    if (dnI > 0 || dnT || dnB) dnBtns.push({ label: 'Start over', onClick: () => this.setState({ dnI: 0, dnT: '', dnB: '' }) });
+    const DINNER = ixBase({
+      kicker: 'Interactive · The bargain on the Potomac', title: 'A dinner and a capital', question: 'What is a national debt worth trading a capital city for?',
+      intro: 'Work through the deal. Two steps ask you to decide before the chapter answers.',
+      hasChoices: true, groups: dnGroups,
+      hasStatus: true, statusColor: IXG, statusHead: dnCur.date,
+      statusText: dnWait ? (dnI === 1 ? 'Make your choice above to see what Virginia got.' : 'Make your prediction above to see what Washington did.') : dnCur.text,
+      notes: dnNotes,
+      hasButtons: dnBtns.length > 0, btns: dnBtns
+    });
+
+    // 3. Two treaties: sort the terms, then two questions.
+    const TRS = [
+      { k: 't1', a: 'j', t: 'Britain agreed to cease antagonizing Native American violence in exchange for its status as a preferred trading partner.' },
+      { k: 't2', a: 'j', t: 'Britain did not agree to stop seizing sailors and U.S. goods.' },
+      { k: 't3', a: 'j', t: '_____ commented on the negative reaction saying he could “find his way by night from Philadelphia to New York by the fires of my burning effigies.”' },
+      { k: 't4', a: 'p', t: 'Spanish officials, uneasy about American traders and settlers swarming a vital borderland, closed the Mississippi to American boats.' },
+      { k: 't5', a: 'p', t: 'The Treaty of San Lorenzo, as it came to be known, enabled and encouraged American settlers to continue westward expansion, made frontier areas more attractive and lucrative, and encouraged trade through the port of New Orleans.' },
+      { k: 't6', a: 'p', t: '_____’s Federalist ties paid a dividend as well: the treaty carried the party out of its New England base and into regions where it had never found much footing.' }
+    ];
+    const tr = s.tr || {}, trV = s.trV || '', trH = s.trH || '';
+    const trN = TRS.filter(x => tr[x.k]).length, trSorted = trN === TRS.length;
+    const trName = v => v === 'j' ? 'Jay’s Treaty' : 'Pinckney’s Treaty';
+    const trGroups = TRS.map((x, i) => ({ head: 'Term ' + (i + 1) + ' of 6' + (trSorted ? (tr[x.k] === x.a ? ' · as the chapter has it' : ' · the chapter puts this one with ' + trName(x.a)) : ''), headColor: trSorted ? (tr[x.k] === x.a ? IXG : IXR) : IXB, hasNote: true, note: x.t, minW: '170px', opts: [
+      ixOpt('Jay’s Treaty', '', tr[x.k] === 'j', () => this.setState({ tr: { ...tr, [x.k]: 'j' } })),
+      ixOpt('Pinckney’s Treaty', '', tr[x.k] === 'p', () => this.setState({ tr: { ...tr, [x.k]: 'p' } }))] }));
+    if (trSorted) trGroups.push({ head: 'Guess · how did the Senate vote on the Jay Treaty?', headColor: IXB, hasNote: true, note: 'The treaty came back to a Senate that needed two-thirds to ratify it.', minW: '180px', opts: [
+      ixOpt('Unanimously', '', trV === 'u', () => this.setState({ trV: 'u' })),
+      ixOpt('Exactly the two-thirds required', '', trV === 't', () => this.setState({ trV: 't' })),
+      ixOpt('It was rejected', '', trV === 'r', () => this.setState({ trV: 'r' }))] });
+    if (trSorted && trV) trGroups.push({ head: 'Decide · which treaty was a hit in the West and the South?', headColor: IXB, hasNote: false, note: '', minW: '170px', opts: [
+      ixOpt('Jay’s Treaty', '', trH === 'j', () => this.setState({ trH: 'j' })),
+      ixOpt('Pinckney’s Treaty', '', trH === 'p', () => this.setState({ trH: 'p' }))] });
+    const trRight = TRS.filter(x => tr[x.k] === x.a).length;
+    const trNotes = [];
+    if (trSorted && trV) trNotes.push(ixNote('r', 'The Senate ratified the Jay Treaty in 1795 by exactly the two-thirds required, twenty votes to ten, which created intense protest in America.'));
+    if (trSorted && trV && trH) {
+      trNotes.push(ixNote('r', 'That made the treaty a hit, nowhere more than in the West and the South.'));
+      trNotes.push(ixNote('i', 'Diplomatically, unlike the unfavorable concessions made in Jay’s Treaty, Pinckney’s efforts placed the United States in a stronger position in relation to European powers.'));
+    }
+    trNotes.push(ixNote('s', 'The two piles and the answer choices are the activity’s. Every term and figure is the chapter’s.'));
+    const TREATIES = ixBase({
+      kicker: 'Interactive · Two treaties', title: 'Which treaty was which?', question: 'What does a weak country get when it negotiates with strong ones?',
+      intro: 'Sort every term into the treaty it belongs to, then answer the two questions that follow.',
+      hasChoices: true, groups: trGroups,
+      hasStatus: true, statusColor: trSorted && trV && trH ? IXG : IXB,
+      statusHead: trSorted ? (trV && trH ? 'Two treaties, two results' : 'Sorted, with ' + trRight + ' of 6 as the chapter has them') : 'Sorted ' + trN + ' of 6',
+      statusText: trSorted ? (trV && trH ? 'While Jay’s Treaty decreased the possibility of a war between the United States and Great Britain, the unresolved issues continued to strain the relationship between the two countries, leading to the War of 1812.' : 'Answer the questions below.') : 'Sort every term to go on.',
+      notes: trNotes,
+      hasButtons: trN > 0 || trV || trH, btns: [{ label: 'Start over', onClick: () => this.setState({ tr: {}, trV: '', trH: '' }) }]
+    });
+
+    // 4. The laws of 1798, and the answer.
+    const AL = [
+      { tab: 'Naturalization Act', date: 'The Naturalization Act', text: 'The Naturalization Act of 1798 expanded the requirements to attain citizenship by increasing the number of years living in the country from 5 to 14. Furthermore, all immigrants who applied for citizenship needed to demonstrate their loyalty to the country.' },
+      { tab: 'Sedition Act', date: 'The Sedition Act', text: 'Adams set his sights on domestic opponents through the Sedition Act, which curtailed all written, spoken, and published criticism of his administration by punishment of fines and/or imprisonment.' },
+      { tab: 'The arrests', date: 'The arrests', text: 'The arrest of some twenty-five individuals quickly rallied public support for the Republican cause.' },
+      { tab: 'Virginia and Kentucky', date: 'Virginia and Kentucky', text: 'In 1798, Jefferson and Madison oversaw the passing of the Virginia and Kentucky Resolutions, which illustrated the oppressive actions of the government. Both state legislatures argued that the Alien and Sedition Acts violated the 10th Amendment, which justified the “nullification” of federal law.' }
+    ];
+    const alI = s.alI || 0, alG = s.alG || '', alA = s.alA || '';
+    const alCur = AL[alI], alWait = (alI === 0 && !alG) || (alI === 3 && !alA);
+    const alGroups = [ixSteps(AL, alI, k => this.setState({ alI: k }))];
+    if (alI === 0) alGroups.push({ head: 'Guess first · how many years of residence?', headColor: IXB, hasNote: true, note: 'Citizenship had required five years in the country. Guess what the new law made it.', minW: '150px', opts: [
+      ixOpt('Seven years', '', alG === '7', () => this.setState({ alG: '7' })),
+      ixOpt('Fourteen years', '', alG === '14', () => this.setState({ alG: '14' })),
+      ixOpt('Twenty-one years', '', alG === '21', () => this.setState({ alG: '21' }))] });
+    if (alI === 3) alGroups.push({ head: 'Decide first · how did the laws’ opponents answer?', headColor: IXB, hasNote: true, note: 'Critics of the law were being arrested and brought before Federalist courts. Pick the answer the opposition reached for.', minW: '190px', opts: [
+      ixOpt('Accept the laws', '', alA === 'acc', () => this.setState({ alA: 'acc' })),
+      ixOpt('Rely on the Federalist courts', '', alA === 'crt', () => this.setState({ alA: 'crt' })),
+      ixOpt('Have state legislatures declare the laws void', '', alA === 'nul', () => this.setState({ alA: 'nul' }))] });
+    const alNotes = [];
+    if (alI === 1) alNotes.push(ixNote('r', 'As both Republican and Federalist critics of the law were arrested and brought before Federalist courts, members of the Republican press portrayed Adams as a tyrannical despot who had violated the fundamental liberties of a free press and free speech.'));
+    if (alI === 3 && alA) {
+      alNotes.push(ixNote('r', 'These resolutions would later serve as the primary argument for states’ rights.'));
+      alNotes.push(ixNote('i', 'The aftermath of the Alien and Sedition Acts exposed the division within the Federalist Party and paved the way for Thomas Jefferson to ascend to the presidency.'));
+    }
+    if (alI === 0 || alI === 3) alNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The laws and the resolutions are the chapter’s.'));
+    const alBtns = [];
+    if (!alWait && alI < AL.length - 1) alBtns.push({ label: 'Next: ' + AL[alI + 1].tab + ' →', onClick: () => this.setState({ alI: alI + 1 }) });
+    if (alI > 0) alBtns.push({ label: '← Go back', onClick: () => this.setState({ alI: alI - 1 }) });
+    if (alI > 0 || alG || alA) alBtns.push({ label: 'Start over', onClick: () => this.setState({ alI: 0, alG: '', alA: '' }) });
+    const ALIEN = ixBase({
+      kicker: 'Interactive · The laws of 1798, and the answer', title: 'Four laws and a reply', question: 'What can a state do about a federal law it calls unconstitutional?',
+      intro: 'Step through the laws. Two steps ask you to decide before the chapter answers.',
+      hasChoices: true, groups: alGroups,
+      hasStatus: true, statusColor: IXG, statusHead: alCur.date,
+      statusText: alWait ? (alI === 0 ? 'Make your guess above to read the law.' : 'Make your choice above to see the answer the opposition gave.') : alCur.text,
+      notes: alNotes,
+      ...(alI === AL.length - 1 && alA ? ixChallenge('ix-al', 'Virginia and Kentucky answered a federal law they called unconstitutional by declaring it void. What else could the opposition have done in 1798, and what would each route have cost?') : {}),
+      hasButtons: alBtns.length > 0, btns: alBtns
+    });
+
     const inserts = {
       'Everything a Precedent': { 0: [F.inaugural] },
-      'The First Cabinet': { 0: [{ isCabinet: true }] },
-      'Two Men, Two Americas': { 2: [F.rivals, { isTwoMen: true }] },
-      'The Debt and the Defector': { 1: [{ isBonds: true }] },
-      'The Dinner on the Potomac': { 0: [{ isDinner: true }] },
+      'Two Men, Two Americas': { 2: [F.rivals] },
+      'The Debt and the Defector': { 1: [BONDS] },
+      'The Dinner on the Potomac': { 0: [DINNER] },
       'The War of Words': { 0: [F.gazettes] },
       'The Whiskey Rebellion': { 0: [F.whiskey] },
-      'Two Treaties': { 1: [F.pinckney], 2: [{ isTreaties: true }] },
+      'Two Treaties': { 1: [F.pinckney], 2: [TREATIES] },
       'The Farewell': { 0: [F.farewell] },
       'Complex Characters': { 0: [F.lee] },
       'Democracy’s First Test': { 1: [{ isVote: true }] },
       'Adams Alone': { 0: [F.graham] },
       'The XYZ Affair and the Quasi-War': { 2: [F.xyz, F.recruit] },
-      'The Alien and Sedition Acts': { 2: [F.pugilists, { isAlien: true }], 3: [F.song] },
+      'The Alien and Sedition Acts': { 2: [F.pugilists, ALIEN], 3: [F.song] },
       'The Federalists Fall': { 0: [F.houston] },
       'The Midnight Appointments': { 1: [{ isJudiciary: true }] }
     };
@@ -781,42 +943,7 @@ class Component extends DCLogic {
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
     const evRows = barRows([['John Adams, Federalist', 71, '71', G], ['Thomas Jefferson, Republican', 68, '68', B]], 71);
     const jdRows = barRows([['New justices of the peace for the capital', 42, 'forty-two', R], ['New circuit judges', 16, 'sixteen', B], ['Districts', 16, 'sixteen', B], ['Circuits', 6, 'six', G]], 42);
-    const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
-    const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
     const selW = (data, key) => ({ date: data[s[key]][0], who: data[s[key]][1], text: data[s[key]][2] });
-    const cbData = [
-      ['War', 'Henry Knox', 'Secretary of War.'],
-      ['Treasury', 'Alexander Hamilton', 'Secretary of the Treasury, whose debt plan would divide the cabinet.'],
-      ['State', 'Thomas Jefferson', 'Secretary of State, Hamilton’s chief rival.'],
-      ['Attorney General', 'Edmund Randolph', 'The first Attorney General.']
-    ];
-    const tmData = [
-      ['Hamilton', 'A strong federal government and a strong presidency, securing a wealthy, urban, mercantile, manufacturing nation fueled by financial securities and investments.'],
-      ['Jefferson', 'The future of American strength lay within the virtue of individual freedom, agriculture, and state sovereignty. Banks and securities were the ultimate source of corruption.']
-    ];
-    const bnData = [
-      ['The bond', 'To help fund the war, the Continental Congress issued war bonds, IOUs to be redeemed after the war for a higher price.'],
-      ['The crash', 'After the victory, mixed state currencies and large debts drove the bonds to nearly a quarter to a tenth of their original value.'],
-      ['The sale', 'In desperation, many veterans sold their depreciated securities to speculative merchants and businessmen.'],
-      ['Hamilton', 'Redeem the war bonds at full value with funds generated by a National Bank.'],
-      ['Madison', 'The veterans who sacrificed so much had sold to vulture-like speculators, who would enrich themselves at the veterans’ expense.']
-    ];
-    const dnData = [
-      ['Hamilton gets', 'Federal assumption of all state debts.'],
-      ['Virginia gets', 'The nation’s capital moves from New York to a federal district on the Potomac, carved from Maryland and Virginia.'],
-      ['1791', 'Washington signed Hamilton’s bank charter, to the dismay of Jefferson.'],
-      ['The results', 'More than two hundred new corporations were chartered, state legislatures chartered some thirty new banks, and Europeans began investing in America.']
-    ];
-    const trData = [
-      ['Jay’s Treaty', 'John Jay, with Britain · ratified 1795, 20 votes to 10', 'Britain agreed to cease antagonizing Native American violence in exchange for status as a preferred trading partner. It did not agree to stop seizing sailors and U.S. goods.'],
-      ['Pinckney’s Treaty', 'Thomas Pinckney, with Spain · the Treaty of San Lorenzo', 'Encouraged westward expansion and trade through the port of New Orleans. A hit in the West and the South.']
-    ];
-    const alData = [
-      ['Naturalization Act', 'Raised the years of residence required for citizenship from 5 to 14, and required applicants to demonstrate their loyalty.'],
-      ['Sedition Act', 'Punished written, spoken, and published criticism of the administration with fines and imprisonment.'],
-      ['The arrests', 'Some twenty-five individuals were arrested, which quickly rallied public support for the Republican cause.'],
-      ['Virginia and Kentucky', 'Jefferson and Madison’s Resolutions argued the Acts violated the 10th Amendment, justifying the “nullification” of federal law.']
-    ];
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
@@ -878,12 +1005,6 @@ class Component extends DCLogic {
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
       evRows, jdRows,
-      cbTabs: tlTabs(cbData, 'cb'), cbSel: selW(cbData, 'cb'),
-      tmTabs: tlTabs(tmData, 'tm'), tmSel: sel(tmData, 'tm'),
-      bnTabs: tlTabs(bnData, 'bn'), bnSel: sel(bnData, 'bn'),
-      dnTabs: tlTabs(dnData, 'dn'), dnSel: sel(dnData, 'dn'),
-      trTabs: tlTabs(trData, 'tr'), trSel: selW(trData, 'tr'),
-      alTabs: tlTabs(alData, 'al'), alSel: sel(alData, 'al'),
       hasNotes: !!(d && d.notes && d.notes.length),
       noteGroups,
       fnShow: s.fn > 0, fnN: String(s.fn || ''), fnAria: 'Note ' + (s.fn || ''), fnText: (((d && d.notes) || []).find(x => x.n === s.fn) || { text: '' }).text,
