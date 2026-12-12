@@ -90,7 +90,7 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">7</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">5</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">8</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
@@ -217,107 +217,118 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
             </figure>
           </sc-if>
 
-          <sc-if value="{{ b.isThree }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Three foundings</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ fdTabs }}" as="ft" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ ft.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ ft.border }};background:{{ ft.bg }};color:{{ ft.color }}">{{ ft.label }}</button>
-                </sc-for>
+          <sc-if value="{{ b.isIx }}" hint-placeholder-val="{{ false }}">
+            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 28px">
-                <div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">Who came</div><div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ fdSel.who }}</div></div>
-                <div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">What they came for</div><div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ fdSel.why }}</div></div>
-                <div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">What they needed from Native people</div><div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#efcf98">{{ fdSel.need }}</div></div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
               </div>
-            </div>
-          </sc-if>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
-          <sc-if value="{{ b.isHeadright }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The headright arithmetic</div>
-              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">The Virginia Company granted fifty acres to every freeman who paid his own passage and fifty more for each servant he imported. Move the slider to import servants.</div>
-              <div style="display:flex;flex-direction:column;gap:10px;max-width:640px">
-                <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
-                  <label for="c4-headright" style="font-family:'Inter',sans-serif;font-size:13px;color:#c8c4bc">{{ hrLabel }}</label>
-                  <span style="font-family:'Playfair Display',serif;font-weight:500;font-size:34px;color:#efcf98">{{ hrAcres }}</span>
+              <sc-if value="{{ b.hasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ b.groups }}" as="g" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ g.headColor }}">{{ g.head }}</div>
+                      <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                        <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
+                            <sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ o.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
                 </div>
-                <input id="c4-headright" type="range" min="0" max="30" step="1" value="{{ hr }}" onChange="{{ onHr }}" style="width:100%;accent-color:#efcf98">
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Servants exchanged free passage for seven years of service and were promised land and “full rights of Englishmen” upon finishing out the contract.</div>
-            </div>
-          </sc-if>
+              </sc-if>
 
-          <sc-if value="{{ b.isCompany }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Company’s arithmetic</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ coTabs }}" as="ct" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ ct.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ ct.border }};background:{{ ct.bg }};color:{{ ct.color }}">{{ ct.label }}</button>
-                </sc-for>
-              </div>
-              <sc-for list="{{ coRows }}" as="cw" hint-placeholder-count="2">
-                <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
+                  <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;max-width:680px">{{ b.statusText }}</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasSlider }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;max-width:640px;border-top:1px solid #2c2f36;padding-top:16px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
-                    <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ cw.label }}</div>
-                    <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ cw.color }}">{{ cw.value }}</div>
+                    <label for="c4-headright" style="font-family:'Inter',sans-serif;font-size:13px;color:#c8c4bc">{{ b.sliderLabel }}</label>
+                    <span style="font-family:'Playfair Display',serif;font-weight:500;font-size:34px;color:#efcf98">{{ b.sliderOut }}</span>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ cw.width }};min-width:3px;background:{{ cw.color }};transition:width .5s ease"></div></div>
+                  <input id="c4-headright" type="range" min="0" max="30" step="1" value="{{ b.sliderVal }}" onChange="{{ b.sliderOn }}" style="width:100%;accent-color:#efcf98">
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
+                    <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
+                      <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasTimeline }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px solid #2c2f36;padding-top:14px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">{{ b.tlHead }}</div>
+                  <sc-for list="{{ b.tl }}" as="t" hint-placeholder-count="5">
+                    <div style="display:grid;grid-template-columns:minmax(96px,120px) 1fr;gap:4px 16px;align-items:baseline">
+                      <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#c8c4bc;font-variant-numeric:tabular-nums">{{ t.date }}</div>
+                      <div style="border-left:3px solid {{ t.color }};padding-left:12px;display:flex;flex-direction:column;gap:2px">
+                        <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ t.color }}">{{ t.track }}</span>
+                        <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.5;color:#dcd8d1">{{ t.text }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-for list="{{ b.notes }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ n.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ n.color }}">{{ n.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ n.text }}</span>
+                  </div>
                 </div>
               </sc-for>
-            </div>
-          </sc-if>
 
-          <sc-if value="{{ b.isPowTl }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Powhatan and the English, 1607–1685</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ pwTabs }}" as="pt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ pt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ pt.border }};background:{{ pt.bg }};color:{{ pt.color }}">{{ pt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ pwSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ pwSel.text }}</div>
-              </div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isCollapse }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Two collapses</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ clTabs }}" as="lt2" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ lt2.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ lt2.border }};background:{{ lt2.bg }};color:{{ lt2.color }}">{{ lt2.label }}</button>
-                </sc-for>
-              </div>
-              <sc-for list="{{ clRows }}" as="lw" hint-placeholder-count="2">
-                <div style="display:flex;flex-direction:column;gap:10px">
-                  <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
-                    <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ lw.label }}</div>
-                    <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ lw.color }}">{{ lw.value }}</div>
-                  </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ lw.width }};min-width:3px;background:{{ lw.color }};transition:width .5s ease"></div></div>
+              <sc-if value="{{ b.hasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ b.challenge }}</div>
+                  <textarea aria-label="{{ b.challenge }}" value="{{ b.chVal }}" onChange="{{ b.chChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Your answer is saved in this browser only.</div>
                 </div>
-              </sc-for>
-              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:620px">{{ clNote }}</div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ b.btns }}" as="bt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ bt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ bt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
 
-          <sc-if value="{{ b.isMassTl }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Massasoit, 1621–1970</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ msTabs }}" as="mt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ mt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ mt.border }};background:{{ mt.bg }};color:{{ mt.color }}">{{ mt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ msSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ msSel.text }}</div>
-              </div>
-            </div>
-          </sc-if>
+
+
+
+
+
 
           <sc-if value="{{ b.isKpw }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
@@ -483,7 +494,7 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, fd: 0, hr: 3, co: 0, pw: 0, cl: 0, ms: 0, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
+  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, fdA: {}, hrG: '', hr: 3, pwI: 0, pwS: '', pwE: '', msI: 0, msC: {}, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch4-notes') || '{}') }); } catch (e) {}
@@ -705,13 +716,172 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+
+    const fdData = [
+      { label: 'Jamestown, 1607', who: 'Three ships and 144 men, mostly gentry and adventurers. By 1630 the colony was eighty percent young single men laboring in the tobacco fields.', why: 'Gold and a passage to the Indies. Then tobacco, which became Virginia’s substitute for gold.', need: 'Food at first. Then land, as the influx of servants and planters drove demand for it.' },
+      { label: 'Plymouth, 1620', who: 'The Mayflower’s 102 passengers, Separatists and “strangers” alike.', why: 'To escape persecution. The Pilgrims had come not to conquer but to find a world of their own.', need: 'Assistance in farming and gathering the land’s resources, and a mutual alliance.' },
+      { label: 'Massachusetts Bay, 1630', who: 'The Winthrop Fleet of eleven ships and nine hundred people, then the bulk of the Great Migration.', why: 'To prove that Puritan belief was truly the way to serve God: “We shall be as a city upon a hill.”', need: 'Only their land. The Puritans had all the labor they needed.' }
+    ];
+    const hrAcres = (50 + 50 * s.hr).toLocaleString() + ' acres';
+    const hrLabel = 'A freeman who paid his own passage and imported ' + s.hr + (s.hr === 1 ? ' servant' : ' servants');
+    const pwData = [
+      ['1607', 'Jamestown is planted in the middle of the Powhatan Confederation, thirty tribes strong. Only thirty-eight of the 104 colonists left behind survive the first winter.'],
+      ['1609–10', 'The “starving time.” Severe drought forces the Powhatan to keep only enough food to sustain themselves, and starving colonists raid native food supplies.'],
+      ['1610', 'Lord De La Warr arrives, familiar with English warfare against the Irish, and opts for total war. Powhatan refuses to issue an extermination order, thinking he can still profit from English goods.'],
+      ['1613–14', 'Pocahontas is captured, forcing Powhatan to declare peace. She marries the tobacco baron John Rolfe in 1614 and dies in England in 1617.'],
+      ['1618', 'Powhatan dies, at about seventy, leaving in charge his brother Opechancanough, who desires the annihilation of the English.'],
+      ['March 22, 1622', 'A coordinated attack along the James claims approximately 347 colonists, a quarter of the settler population of 1,200. Jamestown itself is left untouched.'],
+      ['The poisoned peace', 'Governor Wyatt pretends to accept Opechancanough’s truce and sends casks of wine to toast the negotiations. An estimated two hundred Indians die of the poison or the musket balls the peace party fired into them.'],
+      ['1624', 'Some eight hundred Pamunkey warriors fight sixty English musketeers for two days and lose. The Crown revokes the Company’s charter and takes Virginia as England’s first royal colony.'],
+      ['1632', 'Opechancanough makes peace.'],
+      ['1644–46', 'Opechancanough strikes once more in 1644. In 1646, aged and nearly blind, he is captured and shot by a guard while in English custody, ending the Third Anglo-Powhatan War.'],
+      ['1685', 'Only 2,500 Powhatans remain of a population of more than twenty thousand in 1607.']
+    ];
+    const msData = [
+      ['March 22, 1621', 'His treaty with Plymouth requires him to hand over any of his people who harm the English, and it pledges each side to aid the other if attacked.'],
+      ['1622', 'He uses those terms against Tisquantum, sending messengers to Plymouth with his own knife to cut off Tisquantum’s head and hands. Governor Bradford stalls, and Tisquantum dies of a fever that fall.'],
+      ['March 1623', 'Soon after Winslow nurses him back to health, he warns that the Massachusett plan to destroy Wessagusset and then Plymouth itself. Myles Standish kills the Massachusett leader Pecksuot and several of his men.'],
+      ['1635–36', 'He shelters Roger Williams after Massachusetts Bay banishes him. He also keeps the Pokanoket out of the Pequot War.'],
+      ['1649', 'At Sachem Rock he deeds the land that became the Bridgewaters for seven coats, nine hatchets, eight hoes, twenty knives, four moose skins, and ten and a half yards of cotton.'],
+      ['1652', 'A deed for Dartmouth follows. Each sale bought goods and goodwill from the English, and each one left less land for the sons who would succeed him.'],
+      ['c. 1660', 'He dies. Soon after, the Plymouth court gives his sons Wamsutta and Metacom the English names Alexander and Philip.'],
+      ['1921', 'The Improved Order of Red Men, a fraternal order that admitted only white men, commissions a bronze Massasoit from the Utah sculptor Cyrus Dallin and sets it on Cole’s Hill, above Plymouth Rock.'],
+      ['1970', 'Frank James, an Aquinnah Wampanoag known as Wamsutta, delivers his rejected remarks on Cole’s Hill beside the statue. Native people have gathered there every Thanksgiving since for a National Day of Mourning.']
+    ];
+    // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
+    const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
+    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasSlider: false, sliderLabel: '', sliderOut: '', sliderVal: 0, sliderOn: () => {}, hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
+    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    // 1. The headright arithmetic.
+    const hrG = s.hrG || '';
+    const HEADRIGHT = ixBase({
+      kicker: 'Interactive · The headright arithmetic', title: 'Fifty acres, and fifty more', question: 'What did a planter gain by paying another man’s way across the Atlantic?',
+      intro: 'Work out the arithmetic first, then move the slider to import servants.',
+      hasChoices: true, groups: [{ head: 'Work it out · he imports three servants', headColor: IXB, hasNote: true, note: 'The Virginia Company granted fifty acres to every freeman who paid his own passage and fifty more for each servant he imported. How many acres did that make?', minW: '140px', opts: [
+        ixOpt('150 acres', '', hrG === '150', () => this.setState({ hrG: '150' })),
+        ixOpt('200 acres', '', hrG === '200', () => this.setState({ hrG: '200' })),
+        ixOpt('250 acres', '', hrG === '250', () => this.setState({ hrG: '250' }))] }],
+      hasStatus: true, statusColor: hrG ? IXG : IXB,
+      statusHead: hrG ? '200 acres' : 'Three servants',
+      statusText: hrG ? 'Fifty acres for the freeman who paid his own passage, and fifty more for each of the three servants he imported. The slider is open below.' : 'Work out the total above to open the slider.',
+      hasSlider: !!hrG, sliderLabel: hrLabel, sliderOut: hrAcres, sliderVal: s.hr, sliderOn: e => this.setState({ hr: +e.target.value }),
+      notes: hrG ? [
+        ixNote('r', 'Servants exchanged free passage for seven years of service and were promised land and “full rights of Englishmen” upon finishing out the contract.'),
+        ixNote('s', 'The slider’s totals are not from a document. They come from the chapter’s rule: fifty acres, plus fifty for every servant imported.')
+      ] : [ixNote('s', 'The three answers are the activity’s. The rule is the chapter’s.')],
+      ...ixChallenge('ix-hr', 'The man who paid the passage took the acres, and the servant was promised land only after seven years. Who did the headright system actually reward?'),
+      hasButtons: !!hrG, btns: [{ label: 'Start over', onClick: () => this.setState({ hrG: '', hr: 3 }) }]
+    });
+
+    // 2. The Powhatan and the English, 1607-1685.
+    const PW = pwData.map(c => ({ tab: c[0], text: c[1] }));
+    const pwI = s.pwI || 0, pwS = s.pwS || '', pwE = s.pwE || '';
+    const pwLast = PW.length - 1;
+    const pwWait = (pwI === 0 && !pwS) || (pwI === pwLast && !pwE);
+    const pwGroups = [ixSteps(PW, pwI, k => this.setState({ pwI: k }))];
+    if (pwI === 0) pwGroups.push({ head: 'Guess first · 104 colonists were left behind in June 1607', headColor: IXB, hasNote: true, note: 'Jamestown is planted in the middle of the Powhatan Confederation, thirty tribes strong. How many of the 104 lived through the first winter?', minW: '140px', opts: [
+      ixOpt('Thirty-eight', '', pwS === '38', () => this.setState({ pwS: '38' })),
+      ixOpt('Sixty', '', pwS === '60', () => this.setState({ pwS: '60' })),
+      ixOpt('Eighty-one', '', pwS === '81', () => this.setState({ pwS: '81' }))] });
+    if (pwI === pwLast) pwGroups.push({ head: 'Guess first · more than twenty thousand Powhatans in 1607', headColor: IXB, hasNote: true, note: 'Guess how many remained by 1685 before the chapter gives the figure.', minW: '140px', opts: [
+      ixOpt('2,500', '', pwE === '2500', () => this.setState({ pwE: '2500' })),
+      ixOpt('7,500', '', pwE === '7500', () => this.setState({ pwE: '7500' })),
+      ixOpt('12,000', '', pwE === '12000', () => this.setState({ pwE: '12000' }))] });
+    const pwNotes = [];
+    if ((pwI === 0 && pwS) || (pwI === pwLast && pwE)) pwNotes.push(ixNote('s', 'The three figures offered are the activity’s. The number in the panel is the chapter’s.'));
+    if (!pwWait) pwNotes.push(ixNote('r', 'Each panel is the chapter’s own account of that year.'));
+    const pwBtns = [];
+    if (!pwWait && pwI < pwLast) pwBtns.push({ label: 'Next: ' + PW[pwI + 1].tab + ' →', onClick: () => this.setState({ pwI: pwI + 1 }) });
+    if (pwI > 0) pwBtns.push({ label: '← Go back', onClick: () => this.setState({ pwI: pwI - 1 }) });
+    if (pwI > 0 || pwS || pwE) pwBtns.push({ label: 'Start over', onClick: () => this.setState({ pwI: 0, pwS: '', pwE: '' }) });
+    const POWTL = ixBase({
+      kicker: 'Interactive · The Powhatan and the English, 1607–1685', title: 'Seventy-eight years on one river', question: 'How does a confederation of thirty tribes end up at 2,500 people?',
+      intro: 'Step through the years. At the first and last steps, guess the figure before the chapter gives it.',
+      hasChoices: true, groups: pwGroups,
+      hasStatus: true, statusColor: IXG, statusHead: PW[pwI].tab,
+      statusText: pwWait ? 'Make your guess above to read the panel.' : PW[pwI].text,
+      notes: pwNotes,
+      hasButtons: pwBtns.length > 0, btns: pwBtns
+    });
+
+    // 3. Massasoit, 1621-1970.
+    const MS = msData.map(c => ({ tab: c[0], text: c[1] }));
+    const msI = s.msI || 0, msC = s.msC || {};
+    const MSQ = {
+      1: { head: 'Stand in his place · 1622', note: 'His treaty requires him to hand over any of his people who harm the English. Tisquantum, the interpreter who brokered the alliance, has begun to work it for his own advantage. Choose before you read what he did.', opts: [['demand', 'Demand Tisquantum under the treaty'], ['pass', 'Let it pass']] },
+      2: { head: 'Stand in his place · March 1623', note: 'Winslow has just nursed him back to health, and he has word of a plan against the English. Choose before you read what he did.', opts: [['warn', 'Warn Plymouth'], ['silent', 'Stay silent']] },
+      4: { head: 'Stand in his place · 1649', note: 'At Sachem Rock the English offer coats, hatchets, hoes, knives, moose skins and cotton for the land that became the Bridgewaters. Choose before you read what he did.', opts: [['sell', 'Sell the land'], ['refuse', 'Refuse']] }
+    };
+    const msWait = !!MSQ[msI] && !msC[msI];
+    const msGroups = [ixSteps(MS, msI, k => this.setState({ msI: k }))];
+    if (MSQ[msI]) msGroups.push({ head: MSQ[msI].head, headColor: IXB, hasNote: true, note: MSQ[msI].note, minW: '170px', opts: MSQ[msI].opts.map(([v, label]) => ixOpt(label, '', msC[msI] === v, () => this.setState({ msC: { ...msC, [msI]: v } }))) });
+    const msNotes = [];
+    if (MSQ[msI] && msC[msI]) msNotes.push(ixNote('s', 'Your choice is part of the activity. What follows is what he did.'));
+    msNotes.push(ixNote('i', 'The record shows a politician, though every line of it comes from English writers, chiefly Winslow and Bradford, so his reasons have to be read from what he did.'));
+    const msBtns = [];
+    if (!msWait && msI < MS.length - 1) msBtns.push({ label: 'Next: ' + MS[msI + 1].tab + ' →', onClick: () => this.setState({ msI: msI + 1 }) });
+    if (msI > 0) msBtns.push({ label: '← Go back', onClick: () => this.setState({ msI: msI - 1 }) });
+    if (msI > 0 || Object.keys(msC).length) msBtns.push({ label: 'Start over', onClick: () => this.setState({ msI: 0, msC: {} }) });
+    const MASSTL = ixBase({
+      kicker: 'Interactive · Massasoit, 1621–1970', title: 'A sachem’s choices, and what came after', question: 'What does the record of a Native leader look like when English writers kept all of it?',
+      intro: 'Step through the years. At three steps, choose before you read what he did.',
+      hasChoices: true, groups: msGroups,
+      hasStatus: true, statusColor: IXG, statusHead: MS[msI].tab,
+      statusText: msWait ? 'Make your choice above to read what he did.' : MS[msI].text,
+      notes: msNotes,
+      ...ixChallenge('ix-ms', 'If your people were devastated by an inexplicable disease and faced the threat of rival conquest, what would you have done?'),
+      hasButtons: msBtns.length > 0, btns: msBtns
+    });
+
+    // 4. Three foundings.
+    const FDL = [
+      { k: 'j-who', f: 0, field: 'Who came', text: fdData[0].who },
+      { k: 'p-why', f: 1, field: 'What they came for', text: fdData[1].why },
+      { k: 'm-need', f: 2, field: 'What they needed from Native people', text: fdData[2].need },
+      { k: 'p-who', f: 1, field: 'Who came', text: fdData[1].who },
+      { k: 'm-why', f: 2, field: 'What they came for', text: fdData[2].why },
+      { k: 'j-need', f: 0, field: 'What they needed from Native people', text: fdData[0].need },
+      { k: 'm-who', f: 2, field: 'Who came', text: fdData[2].who },
+      { k: 'j-why', f: 0, field: 'What they came for', text: fdData[0].why },
+      { k: 'p-need', f: 1, field: 'What they needed from Native people', text: fdData[1].need }
+    ];
+    const fdA = s.fdA || {};
+    const fdN = FDL.filter(x => x.k in fdA).length, fdDone = fdN === FDL.length;
+    const fdCur = FDL.filter(x => !(x.k in fdA))[0];
+    const fdGroups = [];
+    if (fdCur) fdGroups.push({ head: 'Line ' + (fdN + 1) + ' of 9 · ' + fdCur.field, headColor: IXB, hasNote: true, note: fdCur.text, minW: '170px', opts: fdData.map((c, i) => ixOpt(c.label, '', false, () => this.setState({ fdA: { ...fdA, [fdCur.k]: i } }))) });
+    const fdCells = [];
+    if (fdDone) {
+      fdCells.push({ text: '', color: IXG, weight: '600', bg: 'transparent' });
+      fdData.forEach(c => fdCells.push({ text: c.label, color: IXG, weight: '600', bg: 'transparent' }));
+      [['Who came', 'who'], ['What they came for', 'why'], ['What they needed from Native people', 'need']].forEach(([lab, key]) => {
+        fdCells.push({ text: lab, color: '#a3a7ae', weight: '600', bg: 'transparent' });
+        fdData.forEach(c => fdCells.push({ text: c[key], color: '#dcd8d1', weight: '400', bg: 'transparent' }));
+      });
+    }
+    const fdRight = FDL.filter(x => fdA[x.k] === x.f).length;
+    const THREE = ixBase({
+      kicker: 'Interactive · Three foundings', title: 'Nine lines, three colonies', question: 'Did these three colonies want the same thing from the same coast?',
+      intro: 'Place each line with the founding it belongs to. The three stand side by side once every line is placed.',
+      hasChoices: true, groups: fdGroups,
+      hasStatus: true, statusColor: fdDone ? IXG : IXB,
+      statusHead: fdDone ? 'Placed, with ' + fdRight + ' of 9 as the chapter has them' : 'Placed ' + fdN + ' of 9',
+      statusText: fdDone ? 'The three foundings stand side by side below, in the chapter’s wording.' : 'Place every line to see the three side by side.',
+      hasTable: fdDone, tableHead: 'The three foundings', tableColor: IXG, tableCols: 'minmax(150px,200px) repeat(3,minmax(200px,1fr))', tableMin: '760px', cells: fdCells,
+      notes: [ixNote('s', 'The sorting is the activity’s. Every line is the chapter’s.')],
+      hasButtons: fdN > 0, btns: [{ label: 'Start over', onClick: () => this.setState({ fdA: {} }) }]
+    });
+
     const inserts = {
       'Jamestown, 1607': { 0: [F.smithmap, F.captivity], 1: [F.pocahontas] },
-      'Tobacco': { 0: [F.tobacco], 1: [{ isHeadright: true }] },
-      'The Powhatan Wars': { 1: [{ isCompany: true }], 2: [{ isPowTl: true }] },
-      'Plymouth, 1620': { 1: [F.compact], 2: [{ isCollapse: true }], 3: [F.winslow] },
-      'Complex Characters': { 0: [F.massasoit], 5: [{ isMassTl: true }] },
-      'Massachusetts Bay, 1630': { 0: [{ isThree: true }] },
+      'Tobacco': { 0: [F.tobacco], 1: [HEADRIGHT] },
+      'The Powhatan Wars': { 2: [POWTL] },
+      'Plymouth, 1620': { 1: [F.compact], 3: [F.winslow] },
+      'Complex Characters': { 0: [F.massasoit], 5: [MASSTL] },
+      'Massachusetts Bay, 1630': { 0: [THREE] },
       'King Philip’s War, 1675–76': { 3: [{ isKpw: true }] },
       'The Balance, Broken Early': { 0: [F.balance] }
     };
@@ -736,57 +906,12 @@ class Component extends DCLogic {
     const tocRaw = [{ id: 'intro', num: '—', title: 'Introduction' }, { id: 'listen', num: '♪', title: 'Listen' }, ...sections.map(x => ({ id: x.id, num: x.num, title: x.title, mark: x.isCC ? '◆\u00a0' : '' })), { id: 'questions', num: 'Q', title: 'Questions for Consideration' }, { id: 'then-and-now', num: '↔', title: 'Then and Now' }, ...(d && d.notes && d.notes.length ? [{ id: 'notes', num: 'N', title: 'Notes' }] : [])];
     const toc = tocRaw.map(t => ({ ...t, mark: t.mark || '', close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
-    const fdData = [
-      { label: 'Jamestown, 1607', who: 'Three ships and 144 men, mostly gentry and adventurers. By 1630 the colony was eighty percent young single men laboring in the tobacco fields.', why: 'Gold and a passage to the Indies. Then tobacco, which became Virginia’s substitute for gold.', need: 'Food at first. Then land, as the influx of servants and planters drove demand for it.' },
-      { label: 'Plymouth, 1620', who: 'The Mayflower’s 102 passengers, Separatists and “strangers” alike.', why: 'To escape persecution. The Pilgrims had come not to conquer but to find a world of their own.', need: 'Assistance in farming and gathering the land’s resources, and a mutual alliance.' },
-      { label: 'Massachusetts Bay, 1630', who: 'The Winthrop Fleet of eleven ships and nine hundred people, then the bulk of the Great Migration.', why: 'To prove that Puritan belief was truly the way to serve God: “We shall be as a city upon a hill.”', need: 'Only their land. The Puritans had all the labor they needed.' }
-    ];
-    const fdTabs = fdData.map((c, i) => ({ label: c.label, onClick: () => this.setState({ fd: i }), ...tab(i === s.fd) }));
 
-    const hrAcres = (50 + 50 * s.hr).toLocaleString() + ' acres';
-    const hrLabel = 'A freeman who paid his own passage and imported ' + s.hr + (s.hr === 1 ? ' servant' : ' servants');
 
-    const coData = [
-      { label: 'The first winter', rows: [['Colonists left behind, June 1607', 104, '104'], ['Survived the first winter', 38, 'thirty-eight']] },
-      { label: 'March 22, 1622', rows: [['Settler population', 1200, '1,200'], ['Killed in the attack', 347, 'approximately 347']] },
-      { label: 'The Company’s whole record', rows: [['Settlers the Company sent across the Atlantic', 6000, 'some 6,000'], ['Alive in the colony when the king took control, 1624', 1200, 'about 1,200']] }
-    ];
     const twoBars = rows => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / rows[0][1] * 100) + '%', color: i ? R : G }));
-    const coTabs = coData.map((c, i) => ({ label: c.label, onClick: () => this.setState({ co: i }), ...tab(i === s.co) }));
 
-    const pwData = [
-      ['1607', 'Jamestown is planted in the middle of the Powhatan Confederation, thirty tribes strong. Only thirty-eight of the 104 colonists left behind survive the first winter.'],
-      ['1609–10', 'The “starving time.” Severe drought forces the Powhatan to keep only enough food to sustain themselves, and starving colonists raid native food supplies.'],
-      ['1610', 'Lord De La Warr arrives, familiar with English warfare against the Irish, and opts for total war. Powhatan refuses to issue an extermination order, thinking he can still profit from English goods.'],
-      ['1613–14', 'Pocahontas is captured, forcing Powhatan to declare peace. She marries the tobacco baron John Rolfe in 1614 and dies in England in 1617.'],
-      ['1618', 'Powhatan dies, at about seventy, leaving in charge his brother Opechancanough, who desires the annihilation of the English.'],
-      ['March 22, 1622', 'A coordinated attack along the James claims approximately 347 colonists, a quarter of the settler population of 1,200. Jamestown itself is left untouched.'],
-      ['The poisoned peace', 'Governor Wyatt pretends to accept Opechancanough’s truce and sends casks of wine to toast the negotiations. An estimated two hundred Indians die of the poison or the musket balls the peace party fired into them.'],
-      ['1624', 'Some eight hundred Pamunkey warriors fight sixty English musketeers for two days and lose. The Crown revokes the Company’s charter and takes Virginia as England’s first royal colony.'],
-      ['1632', 'Opechancanough makes peace.'],
-      ['1644–46', 'Opechancanough strikes once more in 1644. In 1646, aged and nearly blind, he is captured and shot by a guard while in English custody, ending the Third Anglo-Powhatan War.'],
-      ['1685', 'Only 2,500 Powhatans remain of a population of more than twenty thousand in 1607.']
-    ];
-    const pwTabs = pwData.map((c, i) => ({ label: c[0], onClick: () => this.setState({ pw: i }), ...tab(i === s.pw) }));
 
-    const clData = [
-      { label: 'Wampanoag, 1616–1619', note: 'A great plague ravaged New England between 1616 and 1619, killing nearly ninety percent of the native population of the coast. The Narragansett, largely untouched by it, were poised to overtake Massasoit.', rows: [['Before the plague', 2000, 'two thousand'], ['When the Mayflower arrived', 300, 'almost three hundred']] },
-      { label: 'Powhatan, 1607–1685', note: 'Mistrust of Native Americans dominated Anglo-American thinking after 1622, inspiring a program of almost total separation and incessant enmity.', rows: [['1607', 20000, 'more than twenty thousand'], ['1685', 2500, 'only 2,500']] }
-    ];
-    const clTabs = clData.map((c, i) => ({ label: c.label, onClick: () => this.setState({ cl: i }), ...tab(i === s.cl) }));
 
-    const msData = [
-      ['March 22, 1621', 'His treaty with Plymouth requires him to hand over any of his people who harm the English, and it pledges each side to aid the other if attacked.'],
-      ['1622', 'He uses those terms against Tisquantum, sending messengers to Plymouth with his own knife to cut off Tisquantum’s head and hands. Governor Bradford stalls, and Tisquantum dies of a fever that fall.'],
-      ['March 1623', 'Soon after Winslow nurses him back to health, he warns that the Massachusett plan to destroy Wessagusset and then Plymouth itself. Myles Standish kills the Massachusett leader Pecksuot and several of his men.'],
-      ['1635–36', 'He shelters Roger Williams after Massachusetts Bay banishes him. He also keeps the Pokanoket out of the Pequot War.'],
-      ['1649', 'At Sachem Rock he deeds the land that became the Bridgewaters for seven coats, nine hatchets, eight hoes, twenty knives, four moose skins, and ten and a half yards of cotton.'],
-      ['1652', 'A deed for Dartmouth follows. Each sale bought goods and goodwill from the English, and each one left less land for the sons who would succeed him.'],
-      ['c. 1660', 'He dies. Soon after, the Plymouth court gives his sons Wamsutta and Metacom the English names Alexander and Philip.'],
-      ['1921', 'The Improved Order of Red Men, a fraternal order that admitted only white men, commissions a bronze Massasoit from the Utah sculptor Cyrus Dallin and sets it on Cole’s Hill, above Plymouth Rock.'],
-      ['1970', 'Frank James, an Aquinnah Wampanoag known as Wamsutta, delivers his rejected remarks on Cole’s Hill beside the statue. Native people have gathered there every Thanksgiving since for a National Day of Mourning.']
-    ];
-    const msTabs = msData.map((c, i) => ({ label: c[0], onClick: () => this.setState({ ms: i }), ...tab(i === s.ms) }));
 
     const kpRows = [
       ['Dead of sickness or starvation', 3000, 'more than three thousand', R],
@@ -854,12 +979,6 @@ class Component extends DCLogic {
       minutes: d ? Math.round(d.words / 230) : '—', sectionCount: sections.length || '—',
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
-      fdTabs, fdSel: fdData[s.fd],
-      hr: s.hr, hrAcres, hrLabel, onHr: e => this.setState({ hr: +e.target.value }),
-      coTabs, coRows: twoBars(coData[s.co].rows),
-      pwTabs, pwSel: { date: pwData[s.pw][0], text: pwData[s.pw][1] },
-      clTabs, clRows: twoBars(clData[s.cl].rows), clNote: clData[s.cl].note,
-      msTabs, msSel: { date: msData[s.ms][0], text: msData[s.ms][1] },
       kpRows,
       hasNotes: !!(d && d.notes && d.notes.length),
       noteGroups,
