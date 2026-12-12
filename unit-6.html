@@ -608,11 +608,12 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 #ss-panel .ss-msg{font-size:14px;line-height:1.6;color:#a3a7ae;padding:10px 0 16px}
 #ss-panel a.ss-r{display:block;padding:16px 0;border-top:1px solid #23262d;color:inherit;text-decoration:none}
 #ss-panel a.ss-r:hover .ss-s{color:#f2efe9}
-#ss-panel .ss-w{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98;margin-bottom:6px}
+#ss-panel .ss-w{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98;margin-bottom:6px}
 #ss-panel .ss-s{font-family:'Newsreader',serif;font-size:18px;line-height:1.55;color:#c8c4bc}
 #ss-panel mark{background:#efcf98;color:#16171a;border-radius:3px;padding:0 2px}
 .ss-flash{animation:ssflash 3.2s ease 1;border-radius:6px}
 @keyframes ssflash{0%,55%{box-shadow:0 0 0 6px rgba(239,207,152,.16),0 0 0 7px rgba(239,207,152,.75)}100%{box-shadow:0 0 0 6px rgba(239,207,152,0),0 0 0 7px rgba(239,207,152,0)}}
+.ss-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1200;font-family:'Inter',sans-serif;font-size:13px;color:#f2efe9;background:rgba(22,23,26,.92);border:1px solid #2c2f36;border-radius:999px;padding:10px 20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 </style>
 <script>
 (function () {
@@ -667,13 +668,14 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
     list.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.ss-r'); if (a && a.getAttribute('href').split('#')[0] === location.pathname.split('/').pop()) { e.preventDefault(); close(); location.hash = a.getAttribute('href').split('#')[1]; arrive(); } });
     run(); input.focus(); load(function () {});
   }
+  function toast(t) { var e = el('div', 'ss-toast', t); e.setAttribute('role', 'status'); document.body.appendChild(e); setTimeout(function () { e.remove(); }, 4000); }
   function arrive() {
     var m = /^#find=(.+)$/.exec(location.hash); if (!m) return; var want; try { want = decodeURIComponent(m[1]); } catch (e) { return; }
     var tries = 0, t = setInterval(function () {
       tries++; var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), node, hit = null;
       while ((node = w.nextNode())) { if (node.nodeValue.indexOf(want) >= 0 && !(node.parentElement.closest('#ss-panel,script,style'))) { hit = node.parentElement; break; } }
-      if (hit) { clearInterval(t); var box = hit.closest('p,li,blockquote') || hit; var old = document.querySelectorAll('.ss-flash'); for (var q = 0; q < old.length; q++) old[q].classList.remove('ss-flash'); box.scrollIntoView({ block: 'center' }); void box.offsetWidth; box.classList.add('ss-flash'); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
-      else if (tries > 30) clearInterval(t);
+      if (hit) { clearInterval(t); var box = hit.closest('p,li,blockquote') || hit; var old = document.querySelectorAll('.ss-flash'); for (var q = 0; q < old.length; q++) old[q].classList.remove('ss-flash'); box.scrollIntoView({ block: 'center', behavior: 'instant' }); void box.offsetWidth; box.classList.add('ss-flash'); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+      else if (tries > 30) { clearInterval(t); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} toast('Couldn\u2019t jump to that passage \u2014 try searching again.'); }
     }, 300);
   }
   function addButton() {
