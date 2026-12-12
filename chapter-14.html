@@ -89,7 +89,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">8</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">5</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">15</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
@@ -215,115 +215,100 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </figure>
           </sc-if>
 
-          <sc-if value="{{ b.isBallot }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Who could vote</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ blTabs }}" as="blt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ blt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ blt.border }};background:{{ blt.bg }};color:{{ blt.color }}">{{ blt.label }}</button>
-                </sc-for>
+          <sc-if value="{{ b.isIx }}" hint-placeholder-val="{{ false }}">
+            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ blSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ blSel.text }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">In essence, race and gender had replaced class as the boundaries between those Americans who were permitted to enjoy political freedom and those who were not.</div>
-            </div>
-          </sc-if>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
-          <sc-if value="{{ b.isBargain }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The corrupt bargain, 1824</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ cbTabs }}" as="cbt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ cbt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ cbt.border }};background:{{ cbt.bg }};color:{{ cbt.color }}">{{ cbt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ cbSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ cbSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The corrupt bargain tarnished the reputations of both Adams and Clay.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ b.groups }}" as="g" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ g.headColor }}">{{ g.head }}</div>
+                      <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                        <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
+                            <sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ o.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isCampaign }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The first modern campaign</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ cpTabs }}" as="cpt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ cpt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ cpt.border }};background:{{ cpt.bg }};color:{{ cpt.color }}">{{ cpt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ cpSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ cpSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Democracy was the answer to distrust.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
+                  <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;max-width:680px">{{ b.statusText }}</div>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isNull }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Nullification, 1828–1833</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ nuTabs }}" as="nut" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ nut.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ nut.border }};background:{{ nut.bg }};color:{{ nut.color }}">{{ nut.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ nuSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ nuSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Both sides claimed victory. The Union held, this time.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
+                    <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
+                      <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isRemoval }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The road to removal</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ rmTabs }}" as="rmt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ rmt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ rmt.border }};background:{{ rmt.bg }};color:{{ rmt.color }}">{{ rmt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ rmSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ rmSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Georgia defied the ruling, and Washington lifted no finger to enforce it.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasTimeline }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px solid #2c2f36;padding-top:14px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">{{ b.tlHead }}</div>
+                  <sc-for list="{{ b.tl }}" as="t" hint-placeholder-count="5">
+                    <div style="display:grid;grid-template-columns:minmax(96px,120px) 1fr;gap:4px 16px;align-items:baseline">
+                      <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#c8c4bc;font-variant-numeric:tabular-nums">{{ t.date }}</div>
+                      <div style="border-left:3px solid {{ t.color }};padding-left:12px;display:flex;flex-direction:column;gap:2px">
+                        <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ t.color }}">{{ t.track }}</span>
+                        <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.5;color:#dcd8d1">{{ t.text }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isBank }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Bank War</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ bkTabs }}" as="bkt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ bkt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ bkt.border }};background:{{ bkt.bg }};color:{{ bkt.color }}">{{ bkt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ bkSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ bkSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Jackson vowed to obliterate the B.U.S., “to put his foot upon the head of the monster and crush him to the dust.”</div>
-            </div>
-          </sc-if>
+              <sc-for list="{{ b.notes }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ n.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ n.color }}">{{ n.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ n.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
 
-          <sc-if value="{{ b.isRevival }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Three shared ideas</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ rvTabs }}" as="rvt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ rvt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ rvt.border }};background:{{ rvt.bg }};color:{{ rvt.color }}">{{ rvt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ rvSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ rvSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">While they didn’t share common doctrines, they did possess three similar ideas.</div>
+              <sc-if value="{{ b.hasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ b.challenge }}</div>
+                  <textarea aria-label="{{ b.challenge }}" value="{{ b.chVal }}" onChange="{{ b.chChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Your answer is saved in this browser only.</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ b.btns }}" as="bt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ bt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ bt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
 
@@ -481,7 +466,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, bl: 0, cb: 0, cp: 0, nu: 0, rm: 0, bk: 0, rv: 0, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
+  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, blI: 0, blA: '', blB: '', blC: '', cbI: 0, cbPick: '', nuI: 0, nuA: '', nuB: '', nuW: '', rmI: 0, rmV: '', rmW: '', fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch14-notes') || '{}') }); } catch (e) {}
@@ -703,7 +688,6 @@ class Component extends DCLogic {
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
-    const tab = on => ({ bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
     const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c14-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
     const F = {
       waxhaws: img("brave-boy-waxhaws", "1024/786", "720px", "Figure 14.2 · The Brave Boy of the Waxhaws, a Currier & Ives lithograph published in New York in 1876, nearly a century after the encounter it shows. The print’s own legend dates the scene to 1780.", "Library of Congress, Prints and Photographs Division, LC-DIG-pga-06223"),
@@ -727,19 +711,177 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+    // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
+    const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
+    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
+    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    // 1. Who could vote: three dates, each with an estimate before the answer.
+    const BL = [
+      { tab: '1800', date: '1800', text: 'As late as 1800, not a single northern state placed any voting restrictions on African American males.' },
+      { tab: '1821', date: '1821 · New York', text: 'In 1821, New York rewrote its constitution to remove property tests for white voters while imposing a $250 freehold requirement on Black voters alone.' },
+      { tab: '1860', date: '1860', text: 'By 1860, only five New England states, home to only 4% of the free African population, still allowed for African Americans to participate in elections.' }
+    ];
+    const blI = s.blI || 0, blA = s.blA || '', blB = s.blB || '', blC = s.blC || '';
+    const blCur = BL[blI], blWait = (blI === 0 && !blA) || (blI === 1 && !blB) || (blI === 2 && !blC);
+    const blGroups = [ixSteps(BL, blI, k => this.setState({ blI: k }))];
+    if (blI === 0) blGroups.push({ head: 'Guess first · how many northern states restricted the Black male vote in 1800?', headColor: IXB, hasNote: true, note: 'During the Revolutionary Era, only South Carolina, Virginia, and Georgia banned African Americans from voting. Guess where the northern states stood by 1800.', minW: '160px', opts: [
+      ixOpt('None of them', '', blA === 'none', () => this.setState({ blA: 'none' })),
+      ixOpt('About half', '', blA === 'half', () => this.setState({ blA: 'half' })),
+      ixOpt('Nearly all', '', blA === 'all', () => this.setState({ blA: 'all' }))] });
+    if (blI === 1) blGroups.push({ head: 'Decide first · who faced a property test in New York?', headColor: IXB, hasNote: true, note: 'New York rewrote its constitution in 1821. One group of voters was freed from the property test and another was handed one.', minW: '170px', opts: [
+      ixOpt('White voters only', '', blB === 'w', () => this.setState({ blB: 'w' })),
+      ixOpt('Black voters only', '', blB === 'b', () => this.setState({ blB: 'b' })),
+      ixOpt('Both, on the same terms', '', blB === 'both', () => this.setState({ blB: 'both' }))] });
+    if (blI === 2) blGroups.push({ head: 'Estimate first · how many states still allowed the Black vote in 1860?', headColor: IXB, hasNote: true, note: 'Forty years on, count the states where free African Americans could still take part in elections.', minW: '150px', opts: [
+      ixOpt('Five', '', blC === '5', () => this.setState({ blC: '5' })),
+      ixOpt('Twelve', '', blC === '12', () => this.setState({ blC: '12' })),
+      ixOpt('Twenty', '', blC === '20', () => this.setState({ blC: '20' }))] });
+    const blNotes = [];
+    if (blI === 0 && blA) blNotes.push(ixNote('r', 'During the Revolutionary Era, only South Carolina, Virginia, and Georgia banned African Americans from voting.'));
+    if (blI === 1 && blB) blNotes.push(ixNote('r', 'Yet at the same time, men and women of African descent were increasingly becoming a separate group.'));
+    if (blI === 2 && blC) blNotes.push(ixNote('i', 'In essence, race and gender had replaced class as the boundaries between those Americans who were permitted to enjoy political freedom and those who were not.'));
+    blNotes.push(ixNote('s', 'The answer choices at each step are supplied by the activity. The dates, the figures, and the New York requirement are the chapter’s.'));
+    const blBtns = [];
+    if (!blWait && blI < BL.length - 1) blBtns.push({ label: 'Next: ' + BL[blI + 1].tab + ' →', onClick: () => this.setState({ blI: blI + 1 }) });
+    if (blI > 0) blBtns.push({ label: '← Go back', onClick: () => this.setState({ blI: blI - 1 }) });
+    if (blI > 0 || blA || blB || blC) blBtns.push({ label: 'Start over', onClick: () => this.setState({ blI: 0, blA: '', blB: '', blC: '' }) });
+    const BALLOT = ixBase({
+      kicker: 'Interactive · Who could vote', title: 'Three dates, one shrinking circle', question: 'Who gets written out of a franchise that is widening for everyone else?',
+      intro: 'Guess before each date opens. The chapter answers after you choose.',
+      hasChoices: true, groups: blGroups,
+      hasStatus: true, statusColor: IXG, statusHead: blCur.date,
+      statusText: blWait ? 'Make your choice above to see the chapter’s answer.' : blCur.text,
+      notes: blNotes,
+      ...(blI === BL.length - 1 && blC ? ixChallenge('ix-bl', 'The chapter says race and gender replaced class as the boundary of political freedom. Which of these three dates shows that most clearly, and what would someone need to see to disagree?') : {}),
+      hasButtons: blBtns.length > 0, btns: blBtns
+    });
+
+    // 2. The corrupt bargain: stand in Clay's place.
+    const CBC = [
+      { k: 'cr', n: 'William Crawford', t: 'William Crawford had suffered a stroke before the election.' },
+      { k: 'ja', n: 'Andrew Jackson', t: 'That left Andrew Jackson, Clay’s most dangerous rival, and John Quincy Adams.' },
+      { k: 'ad', n: 'John Quincy Adams', t: 'Although Adams was an educated, New Englander, from privilege, Adams and Clay shared similar visions of a highly developed and successful transportation system. Clay often referred to this plan of his as the “American System.”' }
+    ];
+    const CB = [
+      { tab: 'The vote', date: 'The vote', text: 'After the election, it was Jackson who emerged as the winner of the popular vote, however he failed to garner a majority of electoral votes. And according to the 12th Amendment, only the top three vote getters would go on to House of Representatives. Clay finished last, and was disqualified.' },
+      { tab: 'The House', date: 'The House', text: 'Clay then threw his support behind Adams, who defeated Jackson in the final vote.' },
+      { tab: 'The charge', date: 'The charge', text: 'Shortly after his victory, Adams named Clay as his Secretary of State, which created intense controversy. Suspecting a backroom deal had taken place between Adams and Clay, Jackson’s supporters quickly accused them of negotiating a “corrupt bargain.”' }
+    ];
+    const cbI = s.cbI || 0, cbPick = s.cbPick || '';
+    const cbCur = CB[cbI], cbWait = cbI === 1 && !cbPick;
+    const cbGroups = [ixSteps(CB, cbI, k => this.setState({ cbI: k }))];
+    if (cbI === 1) cbGroups.push({ head: 'Decide first · you are Clay. Which of the three will you support?', headColor: IXB, hasNote: true, note: 'It was now time for Clay to support one of the remaining three candidates.', minW: '180px', opts: CBC.map(c => ixOpt(c.n, '', cbPick === c.k, () => this.setState({ cbPick: c.k }))) });
+    const cbNotes = [];
+    if (cbI === 1 && cbPick) cbNotes.push(ixNote('r', (CBC.find(c => c.k === cbPick) || CBC[0]).t));
+    if (cbI === 2) cbNotes.push(ixNote('r', 'The corrupt bargain tarnished the reputations of both Adams and Clay. Adams tried to prove his innocence by including Jackson’s supporters in his administration, only to have them sabotage it.'));
+    if (cbI === 1) cbNotes.push(ixNote('s', 'Standing in Clay’s place is the activity’s device. What each candidate brought to the choice, and what Clay did, are the chapter’s.'));
+    const cbBtns = [];
+    if (!cbWait && cbI < CB.length - 1) cbBtns.push({ label: 'Next: ' + CB[cbI + 1].tab + ' →', onClick: () => this.setState({ cbI: cbI + 1 }) });
+    if (cbI > 0) cbBtns.push({ label: '← Go back', onClick: () => this.setState({ cbI: cbI - 1 }) });
+    if (cbI > 0 || cbPick) cbBtns.push({ label: 'Start over', onClick: () => this.setState({ cbI: 0, cbPick: '' }) });
+    const BARGAIN = ixBase({
+      kicker: 'Interactive · The corrupt bargain, 1824', title: 'Clay holds the deciding hand', question: 'When no one wins, who decides, and what does the decision cost?',
+      intro: 'Work through the election. At the House, you make Clay’s choice before the chapter tells you what he did.',
+      hasChoices: true, groups: cbGroups,
+      hasStatus: true, statusColor: IXG, statusHead: cbCur.date,
+      statusText: cbWait ? 'Make Clay’s choice above to see what he did.' : cbCur.text,
+      notes: cbNotes,
+      ...(cbI === CB.length - 1 ? ixChallenge('ix-cb', 'Jackson’s supporters called it a corrupt bargain. What evidence would settle whether one took place, and does this chapter give you any of it?') : {}),
+      hasButtons: cbBtns.length > 0, btns: cbBtns
+    });
+
+    // 3. Nullification: match the toasts, then call the outcome.
+    const NU = [
+      { tab: '1828', date: '1828', text: 'In a pamphlet, The South Carolina Exposition, (written by Calhoun) the tariff was denounced as unjust and unconstitutional as the Alien and Sedition Acts. Going beyond the Kentucky and Virginia Resolutions, South Carolina explicitly proposed that the states should nullify the tariff; declare it null and void.' },
+      { tab: '1830', date: 'April 1830 · the dinner', text: 'Jackson raised his glass, looked at Calhoun, and toasted, “Our Federal Union: it must be preserved.” Calhoun rose to answer, and witnesses said the glass trembled in his hand: “The Union — next to our liberty, the most dear.”' },
+      { tab: '1832', date: 'November 1832', text: 'That November, South Carolina’s convention declared the tariffs of 1828 and 1832 null and void within the state and threatened secession if the federal government tried to collect.' },
+      { tab: '1833', date: 'March 1833', text: 'Henry Clay built the exit: a compromise tariff that stepped the rates down over a decade, passed alongside the Force Bill in March 1833. South Carolina repealed its nullification of the tariff and, as a parting shot, nullified the Force Bill. Both sides claimed victory. The Union held, this time.' }
+    ];
+    const nuI = s.nuI || 0, nuA = s.nuA || '', nuB = s.nuB || '', nuW = s.nuW || '';
+    const nuCur = NU[nuI], nuWait = (nuI === 1 && !(nuA && nuB)) || (nuI === 3 && !nuW);
+    const nuGroups = [ixSteps(NU, nuI, k => this.setState({ nuI: k }))];
+    if (nuI === 1) {
+      nuGroups.push({ head: 'Match first · who gave this toast?', headColor: IXB, hasNote: true, note: '“Our Federal Union: it must be preserved.”', minW: '150px', opts: [
+        ixOpt('Jackson', '', nuA === 'j', () => this.setState({ nuA: 'j' })),
+        ixOpt('Calhoun', '', nuA === 'c', () => this.setState({ nuA: 'c' }))] });
+      nuGroups.push({ head: 'And this one?', headColor: IXB, hasNote: true, note: '“The Union — next to our liberty, the most dear.”', minW: '150px', opts: [
+        ixOpt('Jackson', '', nuB === 'j', () => this.setState({ nuB: 'j' })),
+        ixOpt('Calhoun', '', nuB === 'c', () => this.setState({ nuB: 'c' }))] });
+    }
+    if (nuI === 3) nuGroups.push({ head: 'Decide first · who won?', headColor: IXB, hasNote: true, note: 'South Carolina backed down on the tariff. Jackson got his Force Bill. Call it before you read the chapter’s answer.', minW: '170px', opts: [
+      ixOpt('South Carolina', '', nuW === 'sc', () => this.setState({ nuW: 'sc' })),
+      ixOpt('Jackson', '', nuW === 'aj', () => this.setState({ nuW: 'aj' })),
+      ixOpt('Both claimed victory', '', nuW === 'both', () => this.setState({ nuW: 'both' }))] });
+    const nuNotes = [];
+    if (nuI === 1 && nuA && nuB) nuNotes.push(ixNote('r', 'Calhoun, humiliated, would resign as Vice President two years later.'));
+    if (nuI === 2) nuNotes.push(ixNote('r', 'Jackson answered with a proclamation that treated nullification as treason by another name, asked Congress for a Force Bill authorizing the army to collect the revenue, and privately offered to hang the first nullifier he could reach.'));
+    if (nuI === 1 || nuI === 3) nuNotes.push(ixNote('s', 'The matching and the three answers are the activity’s. The toasts, the dates, and the outcome are the chapter’s.'));
+    const nuBtns = [];
+    if (!nuWait && nuI < NU.length - 1) nuBtns.push({ label: 'Next: ' + NU[nuI + 1].tab + ' →', onClick: () => this.setState({ nuI: nuI + 1 }) });
+    if (nuI > 0) nuBtns.push({ label: '← Go back', onClick: () => this.setState({ nuI: nuI - 1 }) });
+    if (nuI > 0 || nuA || nuB || nuW) nuBtns.push({ label: 'Start over', onClick: () => this.setState({ nuI: 0, nuA: '', nuB: '', nuW: '' }) });
+    const NULLIF = ixBase({
+      kicker: 'Interactive · Nullification, 1828–1833', title: 'Two toasts and a standoff', question: 'Can a state refuse a law and still belong to the Union?',
+      intro: 'Step through the crisis. At the dinner you match the toasts, and at the end you call the result.',
+      hasChoices: true, groups: nuGroups,
+      hasStatus: true, statusColor: IXG, statusHead: nuCur.date,
+      statusText: nuWait ? (nuI === 1 ? 'Match both toasts above to see the dinner.' : 'Make your call above to see the chapter’s answer.') : nuCur.text,
+      notes: nuNotes,
+      hasButtons: nuBtns.length > 0, btns: nuBtns
+    });
+
+    // 4. The road to removal: the vote, the ruling, and what followed.
+    const RM = [
+      { tab: '1823', date: 'October 1823', text: 'As early as October 1823, the Cherokee council told federal commissioners seeking more land that it was “the fixed and unalterable determination of this nation, never again to cede one foot more of land.”' },
+      { tab: '1830', date: 'May 28, 1830', text: 'The bill passed the Senate, 28 to 19, in late April and squeaked through the House, 102 to 97, in late May. On May 28, 1830, Jackson put his name to the Indian Removal Act, arming the president with new power to speed the removal of eastern Native communities to lands beyond the Mississippi.' },
+      { tab: '1831', date: '1831 · Cherokee Nation v. Georgia', text: 'In Cherokee Nation v. Georgia (1831), Chief Justice John Marshall threw the case out: the Cherokee, he ruled, formed one of the “domestic dependent nations,” not a foreign state, and so had no standing to sue.' },
+      { tab: '1832', date: '1832 · Worcester v. Georgia', text: 'Georgia had jailed Samuel Worcester, a missionary living among the Cherokee without the state’s permission, and in Worcester v. Georgia (1832) Marshall held that no state could override a national treaty and that Georgia law carried no force inside the Cherokee Nation. Georgia defied the ruling, and Washington lifted no finger to enforce it.' },
+      { tab: '1838', date: 'May 1838', text: 'Federal troops and state militia moved into Cherokee country and forced more than 16,000 Cherokee out of their homes across Georgia, Tennessee, Alabama, and North Carolina.' }
+    ];
+    const rmI = s.rmI || 0, rmV = s.rmV || '', rmW = s.rmW || '';
+    const rmCur = RM[rmI], rmWait = (rmI === 1 && !rmV) || (rmI === 3 && !rmW);
+    const rmGroups = [ixSteps(RM, rmI, k => this.setState({ rmI: k }))];
+    if (rmI === 1) rmGroups.push({ head: 'Guess first · how close was the House vote?', headColor: IXB, hasNote: true, note: 'Debates in both the Senate and the House were quite contentious. Guess the margin in the House before you see the count.', minW: '170px', opts: [
+      ixOpt('It passed easily', '', rmV === 'easy', () => this.setState({ rmV: 'easy' })),
+      ixOpt('By about twenty votes', '', rmV === '20', () => this.setState({ rmV: '20' })),
+      ixOpt('By five votes', '', rmV === '5', () => this.setState({ rmV: '5' }))] });
+    if (rmI === 3) rmGroups.push({ head: 'Decide first · what followed the ruling?', headColor: IXB, hasNote: true, note: 'Marshall held that Georgia law carried no force inside the Cherokee Nation. Choose what happened next.', minW: '180px', opts: [
+      ixOpt('Georgia obeyed the ruling', '', rmW === 'obey', () => this.setState({ rmW: 'obey' })),
+      ixOpt('Washington enforced it', '', rmW === 'dc', () => this.setState({ rmW: 'dc' })),
+      ixOpt('Georgia defied it, and Washington did not enforce it', '', rmW === 'defy', () => this.setState({ rmW: 'defy' }))] });
+    const rmNotes = [];
+    if (rmI === 1 && rmV) rmNotes.push(ixNote('r', 'Some opponents felt genuine sympathy for the tribes, and many argued passionately that Native nations held a sovereignty no state could violate.'));
+    if (rmI === 3 && rmW) rmNotes.push(ixNote('r', 'Jackson, attentive to Georgia’s stubborn claims of state authority in an era when the states carried enormous weight, had no intention of enforcing the decision, and he reportedly said, “The court made its decision, now let them enforce it.”'));
+    if (rmI === 1 || rmI === 3) rmNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The counts, the rulings, and what followed are the chapter’s.'));
+    const rmBtns = [];
+    if (!rmWait && rmI < RM.length - 1) rmBtns.push({ label: 'Next: ' + RM[rmI + 1].tab + ' →', onClick: () => this.setState({ rmI: rmI + 1 }) });
+    if (rmI > 0) rmBtns.push({ label: '← Go back', onClick: () => this.setState({ rmI: rmI - 1 }) });
+    if (rmI > 0 || rmV || rmW) rmBtns.push({ label: 'Start over', onClick: () => this.setState({ rmI: 0, rmV: '', rmW: '' }) });
+    const REMOVAL = ixBase({
+      kicker: 'Interactive · The road to removal', title: 'Five steps to the Trail', question: 'What is a treaty worth when a state refuses it and the president agrees?',
+      intro: 'Step through the road from the Cherokee council to the removal. Two steps ask you to decide first.',
+      hasChoices: true, groups: rmGroups,
+      hasStatus: true, statusColor: IXG, statusHead: rmCur.date,
+      statusText: rmWait ? (rmI === 1 ? 'Make your guess above to see the counts.' : 'Make your choice above to see what followed.') : rmCur.text,
+      notes: rmNotes,
+      hasButtons: rmBtns.length > 0, btns: rmBtns
+    });
+
     const inserts = {
       'Waxhaws': { 0: [F.waxhaws] },
-      'The Circle Closes': { 0: [F.county, { isBallot: true }] },
+      'The Circle Closes': { 0: [F.county, BALLOT] },
       'The Rise': { 1: [F.orleans] },
-      '1824 — The Corrupt Bargain': { 2: [{ isBargain: true }] },
-      '1828 — The First Modern Campaign': { 0: [F.coffin], 2: [{ isCampaign: true }] },
+      '1824 — The Corrupt Bargain': { 2: [BARGAIN] },
+      '1828 — The First Modern Campaign': { 0: [F.coffin] },
       'The People’s House, Literally': { 0: [F.levee] },
-      'Nullification': { 3: [{ isNull: true }] },
+      'Nullification': { 3: [NULLIF] },
       'Misfire': { pre: [F.avery], 0: [F.duel, F.attempt] },
-      'Indian Removal': { 0: [F.phoenix, F.routes], 1: [F.ross], 2: [{ isRemoval: true }, F.npswc] },
-      'The Bank War': { 0: [F.king], 1: [{ isBank: true }] },
+      'Indian Removal': { 0: [F.phoenix, F.routes], 1: [F.ross], 2: [REMOVAL, F.npswc] },
+      'The Bank War': { 0: [F.king] },
       'Complex Characters: Andrew Jackson': { pre: [F.earl] },
-      'The Revival': { 0: [{ isRevival: true }] },
       'Finney and the Perfect Society': { 0: [F.camp] }
     };
     const sections = d ? d.sections.map((sec, i) => {
@@ -770,15 +912,6 @@ class Component extends DCLogic {
     const toc = tocRaw.map(t => ({ ...t, mark: t.mark || '', close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
-    const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
-    const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
-    const blData = [["1800", "And as late as 1800, not a single northern state placed any voting restrictions on African American males."], ["1821", "In 1821, New York rewrote its constitution to remove property tests for white voters while imposing a $250 freehold requirement on Black voters alone."], ["1860", "And by 1860, only five New England states, home to only 4% of the free African population, still allowed for African Americans to participate in elections."]];
-    const cbData = [["The vote", "After the election, it was Jackson who emerged as the winner of the popular vote, however he failed to garner a majority of electoral votes."], ["The House", "Clay then threw his support behind Adams, who defeated Jackson in the final vote."], ["The charge", "Suspecting a backroom deal had taken place between Adams and Clay, Jackson’s supporters quickly accused them of negotiating a “corrupt bargain.”"]];
-    const cpData = [["Before", "Before this election all presidential campaigns consisted of a few gatherings of the nation’s elite, caucuses, private meetings, and “friends” who produced anonymous editorials in newspapers and other advertisements."], ["The crowds", "The Jacksonian Democrats presented the Hero of New Orleans in large crowds, chanted his name, “All Hail Old Hickory.”"], ["Mudslinging", "Called Mudslinging, political opponents would spread negative information via newspaper, handbills, or word of mouth."]];
-    const nuData = [["1828", "In a pamphlet, The South Carolina Exposition, (written by Calhoun) the tariff was denounced as unjust and unconstitutional as the Alien and Sedition Acts."], ["1830", "Jackson raised his glass, looked at Calhoun, and toasted, “Our Federal Union: it must be preserved.”"], ["1832", "That November, South Carolina’s convention declared the tariffs of 1828 and 1832 null and void within the state and threatened secession if the federal government tried to collect."], ["1833", "Henry Clay built the exit: a compromise tariff that stepped the rates down over a decade, passed alongside the Force Bill in March 1833."]];
-    const rmData = [["1823", "As early as October 1823, the Cherokee council told federal commissioners seeking more land that it was “the fixed and unalterable determination of this nation, never again to cede one foot more of land.”"], ["1830", "On May 28, 1830, Jackson put his name to the Indian Removal Act, arming the president with new power to speed the removal of eastern Native communities to lands beyond the Mississippi."], ["1831", "In Cherokee Nation v. Georgia (1831), Chief Justice John Marshall threw the case out: the Cherokee, he ruled, formed one of the “domestic dependent nations,” not a foreign state, and so had no standing to sue."], ["1832", "Georgia had jailed Samuel Worcester, a missionary living among the Cherokee without the state’s permission, and in Worcester v. Georgia (1832) Marshall held that no state could override a national treaty and that Georgia law carried no force inside the Cherokee Nation."], ["1838", "Federal troops and state militia moved into Cherokee country and forced more than 16,000 Cherokee out of their homes across Georgia, Tennessee, Alabama, and North Carolina."]];
-    const bkData = [["1832", "As expected, the bill to renew the bank’s charter was speedily passed by Congress only to see Jackson kill the proposal with his veto power."], ["The deposits", "Jackson then appointed his friend and attorney general, Roger Taney, as Secretary of the Treasury, where he began to facilitate the transfer of federal funds."], ["1836", "Biddle’s gamble backfired as Jackson used the actions of the B.U.S. to enhance his position, thus “killing the bank” in 1836."], ["1837", "As a result, the value of the dollar deflated, causing a credit crunch and the panic of 1837."]];
-    const rvData = [["One", "One, that Deism and rationalism must be rejected as false."], ["Two", "Two, that the belief in predestination was also wrong. Rather, they stressed the idea that all people could earn God’s grace through obedience and good works, giving individuals more control and autonomy over their lives."], ["Three", "Lastly, these religions demanded piety and obedience that should be proudly and openly practiced."]];
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
@@ -839,13 +972,6 @@ class Component extends DCLogic {
       minutes: d ? Math.round(d.words / 230) : '—', sectionCount: sections.length || '—',
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
-      blTabs: tlTabs(blData, 'bl'), blSel: sel(blData, 'bl'),
-      cbTabs: tlTabs(cbData, 'cb'), cbSel: sel(cbData, 'cb'),
-      cpTabs: tlTabs(cpData, 'cp'), cpSel: sel(cpData, 'cp'),
-      nuTabs: tlTabs(nuData, 'nu'), nuSel: sel(nuData, 'nu'),
-      rmTabs: tlTabs(rmData, 'rm'), rmSel: sel(rmData, 'rm'),
-      bkTabs: tlTabs(bkData, 'bk'), bkSel: sel(bkData, 'bk'),
-      rvTabs: tlTabs(rvData, 'rv'), rvSel: sel(rvData, 'rv'),
       hasNotes: !!(d && d.notes && d.notes.length),
       noteGroups,
       fnShow: s.fn > 0, fnN: String(s.fn || ''), fnAria: 'Note ' + (s.fn || ''), fnText: (((d && d.notes) || []).find(x => x.n === s.fn) || { text: '' }).text,
