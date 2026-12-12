@@ -89,7 +89,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">8</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">5</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">21</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
@@ -215,115 +215,100 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </figure>
           </sc-if>
 
-          <sc-if value="{{ b.isArteries }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The arteries</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ arTabs }}" as="art" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ art.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ art.border }};background:{{ art.bg }};color:{{ art.color }}">{{ art.label }}</button>
-                </sc-for>
+          <sc-if value="{{ b.isIx }}" hint-placeholder-val="{{ false }}">
+            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ arSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ arSel.text }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The building of new highways and canals opened up new markets for rural American farms and businesses, which led to more production and lower prices.</div>
-            </div>
-          </sc-if>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
-          <sc-if value="{{ b.isRoad }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · What the National Road changed</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ nrTabs }}" as="nrt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ nrt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ nrt.border }};background:{{ nrt.bg }};color:{{ nrt.color }}">{{ nrt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ nrSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ nrSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Opportunity and dispossession traveled together.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ b.groups }}" as="g" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ g.headColor }}">{{ g.head }}</div>
+                      <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                        <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
+                            <sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ o.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isCourt }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Three rulings</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ ctTabs }}" as="ctt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ ctt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ ctt.border }};background:{{ ctt.bg }};color:{{ ctt.color }}">{{ ctt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ ctSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ ctSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Protection for the established is exclusion for the newcomer.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
+                  <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;max-width:680px">{{ b.statusText }}</div>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isBottleneck }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Two bottlenecks, two machines</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ bnTabs }}" as="bnt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ bnt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ bnt.border }};background:{{ bnt.bg }};color:{{ bnt.color }}">{{ bnt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ bnSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ bnSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Higher productivity did not guarantee higher profits.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
+                    <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
+                      <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isLowell }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Lowell bargain</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ lwTabs }}" as="lwt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ lwt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ lwt.border }};background:{{ lwt.bg }};color:{{ lwt.color }}">{{ lwt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ lwSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ lwSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Money does not buy happiness. It buys choices, and for a farm daughter in the 1830s, choices meant freedom.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasTimeline }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px solid #2c2f36;padding-top:14px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">{{ b.tlHead }}</div>
+                  <sc-for list="{{ b.tl }}" as="t" hint-placeholder-count="5">
+                    <div style="display:grid;grid-template-columns:minmax(96px,120px) 1fr;gap:4px 16px;align-items:baseline">
+                      <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#c8c4bc;font-variant-numeric:tabular-nums">{{ t.date }}</div>
+                      <div style="border-left:3px solid {{ t.color }};padding-left:12px;display:flex;flex-direction:column;gap:2px">
+                        <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ t.color }}">{{ t.track }}</span>
+                        <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.5;color:#dcd8d1">{{ t.text }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isKinds }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Two kinds of freedom</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ kfTabs }}" as="kft" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ kft.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ kft.border }};background:{{ kft.bg }};color:{{ kft.color }}">{{ kft.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ kfSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ kfSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The two can overlap, but they are not identical.</div>
-            </div>
-          </sc-if>
+              <sc-for list="{{ b.notes }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ n.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ n.color }}">{{ n.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ n.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
 
-          <sc-if value="{{ b.isTenHour }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The ten-hour fight</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ thTabs }}" as="tht" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ tht.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ tht.border }};background:{{ tht.bg }};color:{{ tht.color }}">{{ tht.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ thSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ thSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The legislature chose the first definition and left the second unanswered.</div>
+              <sc-if value="{{ b.hasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ b.challenge }}</div>
+                  <textarea aria-label="{{ b.challenge }}" value="{{ b.chVal }}" onChange="{{ b.chChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Your answer is saved in this browser only.</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ b.btns }}" as="bt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ bt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ bt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
 
@@ -481,7 +466,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, ar: 0, nr: 0, ct: 0, bn: 0, lw: 0, kf: 0, th: 0, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
+  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, nrI: 0, nrS: {}, nrU: '', ct: {}, lwI: 0, lwG: '', lwC: '', thI: 0, thG: '', thV: '', fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch13-notes') || '{}') }); } catch (e) {}
@@ -703,7 +688,6 @@ class Component extends DCLogic {
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
-    const tab = on => ({ bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
     const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c13-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
     const F = {
       lockdiag: img('lock-diagram', '1520/980', '760px', 'Figure 13.24 · How a canal lock lifts a boat. The boat enters, the lower gate closes, water from the upper level fills the chamber and raises the boat, and when the levels match the upper gate opens. Going down reverses the steps.', 'Diagram by the author'),
@@ -739,23 +723,180 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+    // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
+    const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
+    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
+    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    // 1. What the National Road changed: four steps, with a sort and a judgement call.
+    const NRS = [
+      { k: 'wf', n: 'Western farmers', a: 'g', t: 'Western farmers could reach eastern markets more easily.' },
+      { k: 'em', n: 'Eastern merchants', a: 'g', t: 'Eastern merchants could reach western customers.' },
+      { k: 'se', n: 'Settlers', a: 'g', t: 'Settlers could travel west with families and possessions instead of abandoning everything that could not be carried on a packhorse or flatboat.' },
+      { k: 'tn', n: 'Towns along the route', a: 'g', t: 'Towns along the route could attract businesses, inns, workshops, and the commercial traffic that followed the road.' },
+      { k: 'of', n: 'Places left off the road', a: 'l', t: 'Places on the road rose; places left off it lagged.' },
+      { k: 'nn', n: 'Native nations', a: 'l', t: 'Every improvement that made it easier for American families to move west made it harder for Native nations to hold the land those families claimed.' }
+    ];
+    const NR = [
+      { tab: 'Distance', date: 'Distance', text: 'What the National Road changed was the cost of distance. Political information, newspapers, mail, and ideas could circulate across a wider geographic area. In short, the road reduced one of the costs of geographic separation. That changed the economic possibilities of every place it touched.' },
+      { tab: 'Opportunity', date: 'Opportunity', text: 'More than that, the road redistributed opportunity across geography. A road, a canal, or a railroad can raise the value of land simply by making it reachable. It can also change the relative fortunes of towns and regions by redirecting the movement of people and goods.' },
+      { tab: 'Dispossession', date: 'Dispossession', text: 'At the same time, the road expanded opportunity for settlers while advancing westward dispossession. The same federal power that built the road also enforced the treaties, removals, and military presence that cleared the path. Opportunity and dispossession traveled together.' },
+      { tab: 'Unity', date: 'Unity', text: 'Integration strengthened the market. It did not automatically produce a single people with a single set of interests. The economic integration paradox is this: the same improvements that bound the country into a single market also made its sections more different from one another, redistributed power unevenly, and created new political expectations and conflicts.' }
+    ];
+    const nrI = s.nrI || 0, nrS = s.nrS || {}, nrU = s.nrU || '';
+    const nrN = NRS.filter(x => nrS[x.k]).length, nrSorted = nrN === NRS.length;
+    const nrCur = NR[nrI], nrWait = (nrI === 1 && !nrSorted) || (nrI === 3 && !nrU);
+    const nrGroups = [ixSteps(NR, nrI, k => this.setState({ nrI: k }))];
+    if (nrI === 1) NRS.forEach(x => nrGroups.push({
+      head: x.n + (nrSorted ? (nrS[x.k] === x.a ? ' · as the chapter has it' : ' · the chapter puts this one with ' + (x.a === 'g' ? 'those who gained' : 'those who lost ground')) : ''),
+      headColor: nrSorted ? (nrS[x.k] === x.a ? IXG : IXR) : IXB,
+      hasNote: nrSorted, note: x.t, minW: '150px',
+      opts: [ixOpt('Gained', '', nrS[x.k] === 'g', () => this.setState({ nrS: { ...nrS, [x.k]: 'g' } })),
+        ixOpt('Lost ground', '', nrS[x.k] === 'l', () => this.setState({ nrS: { ...nrS, [x.k]: 'l' } }))] }));
+    if (nrI === 3) nrGroups.push({ head: 'Answer first · did one market make one people?', headColor: IXB, hasNote: true, note: 'Its name expressed a national ambition. Better transportation would connect eastern and western communities, strengthen commerce, and bind the country together. Decide whether that is what connection produced.', minW: '200px', opts: [
+      ixOpt('Yes, one market made one people', '', nrU === 'y', () => this.setState({ nrU: 'y' })),
+      ixOpt('No, it did not', '', nrU === 'n', () => this.setState({ nrU: 'n' }))] });
+    const nrNotes = [];
+    if (nrI === 1 && nrSorted) nrNotes.push(ixNote('r', 'The distribution of economic opportunity is therefore partly a consequence of decisions about the distribution of infrastructure. The National Road was one of those decisions, made in Washington and paid for with money from federal land sales in Ohio.'));
+    if (nrI === 3 && nrU) nrNotes.push(ixNote('i', 'The federal government helped create economic opportunity by connecting the country. That connection, once made, raised new questions about who the connection served and who it left behind.'));
+    if (nrI === 1 || nrI === 3) nrNotes.push(ixNote('s', 'The two piles and the yes-or-no are the activity’s. Every sentence revealed is the chapter’s.'));
+    const nrBtns = [];
+    if (!nrWait && nrI < NR.length - 1) nrBtns.push({ label: 'Next: ' + NR[nrI + 1].tab + ' →', onClick: () => this.setState({ nrI: nrI + 1 }) });
+    if (nrI > 0) nrBtns.push({ label: '← Go back', onClick: () => this.setState({ nrI: nrI - 1 }) });
+    if (nrI > 0 || nrN || nrU) nrBtns.push({ label: 'Start over', onClick: () => this.setState({ nrI: 0, nrS: {}, nrU: '' }) });
+    const ROAD = ixBase({
+      kicker: 'Interactive · What the National Road changed', title: 'One road, four consequences', question: 'Who gains when the cost of distance falls, and who pays?',
+      intro: 'Step through the four. One step asks you to sort, and the last asks you to decide before the chapter answers.',
+      hasChoices: true, groups: nrGroups,
+      hasStatus: true, statusColor: IXG, statusHead: nrCur.date,
+      statusText: nrWait ? (nrI === 1 ? 'Sort all six above to read the chapter’s sentences. Sorted ' + nrN + ' of 6.' : 'Answer above to see the chapter’s reading.') : nrCur.text,
+      notes: nrNotes,
+      ...(nrI === NR.length - 1 && nrU ? ixChallenge('ix-nr', 'The chapter calls this the economic integration paradox. Name one road, rail line, or network since that shows the same thing, and say who it left behind.') : {}),
+      hasButtons: nrBtns.length > 0, btns: nrBtns
+    });
+
+    // 2. Three rulings: decide each case before the Court does.
+    const CT = [
+      { k: 'gi', n: 'Gibbons', d: 'Robert Fulton and Robert Livingston had secured from New York a monopoly over steamboat navigation in the state’s waters. Thomas Gibbons, operating under a federal coastal-trade license, ran steamboats between New Jersey and New York. Aaron Ogden, who held rights under the New York monopoly, challenged Gibbons’s right to compete.',
+        o: [['mono', 'The New York monopoly'], ['fed', 'The federally licensed operator']], a: 'fed',
+        r: 'Chief Justice John Marshall ruled that interstate navigation fell within Congress’s constitutional power to regulate commerce among the states. Because New York’s monopoly conflicted with valid federal law governing coastal trade, the state restriction could not stand. Competition gained a constitutional foothold: a state-granted monopoly could not automatically exclude a federally licensed operator from interstate navigation.' },
+      { k: 'dc', n: 'Dartmouth, 1819', d: 'Dartmouth College had operated since 1769 under a charter granted in the name of King George III. In 1816 New Hampshire’s legislature moved to take the college over, renaming the school Dartmouth University, enlarging its board, and putting it under state-appointed overseers. The old trustees went to court.',
+        o: [['leg', 'The state legislature'], ['tru', 'The old trustees']], a: 'tru',
+        r: 'Chief Justice John Marshall ruled that the charter was a contract, and the Constitution forbids a state to impair the obligation of contracts. New Hampshire could not rewrite the college’s charter on its own. Private corporations gained security against a state rewriting their charters, and investors gained confidence that long-term commitments would hold.' },
+      { k: 'cb', n: 'Charles River Bridge, 1837', d: 'In 1785, Massachusetts granted a group of investors a charter to build a toll bridge connecting Boston and Charlestown. Four decades later, the legislature authorized a second bridge, the Warren Bridge, just a few hundred feet away. The proprietors of the Charles River Bridge sued.',
+        o: [['old', 'The original bridge proprietors'], ['new', 'The new bridge']], a: 'new',
+        r: 'In a 4–3 decision, the Court ruled against the original proprietors. A charter granted only the privileges it expressly contained; it did not confer a monopoly simply because competition might diminish the value of the investment. Charles River Bridge made competition legally possible.' }
+    ];
+    const ct = s.ct || {}, ctN = CT.filter(x => ct[x.k]).length, ctDone = ctN === CT.length;
+    const ctGroups = CT.map(x => ({ head: x.n + (ct[x.k] ? (ct[x.k] === x.a ? ' · you ruled with the Court' : ' · the Court ruled the other way') : ''), headColor: ct[x.k] ? (ct[x.k] === x.a ? IXG : IXR) : IXB, hasNote: true, note: x.d, minW: '200px', opts: x.o.map(([v, label]) => ixOpt(label, '', ct[x.k] === v, () => this.setState({ ct: { ...ct, [x.k]: v } }))) }));
+    const ctNotes = CT.filter(x => ct[x.k]).map(x => ixNote('r', x.n + ' · ' + x.r));
+    if (ctDone) ctNotes.push(ixNote('i', 'Protection for the established is exclusion for the newcomer.'));
+    ctNotes.push(ixNote('s', 'Ruling before you read is the activity’s device. The disputes and the decisions are the chapter’s.'));
+    const COURT = ixBase({
+      kicker: 'Interactive · Three rulings', title: 'You sit on the Court', question: 'Does the law protect the business already there, or the one trying to start?',
+      intro: 'Read each dispute and rule before you see what the Court did.',
+      hasChoices: true, groups: ctGroups,
+      hasStatus: true, statusColor: ctDone ? IXG : IXB,
+      statusHead: ctDone ? 'Three rulings, one question' : 'Ruled on ' + ctN + ' of 3',
+      statusText: ctDone ? 'Where Gibbons opened the routes of commerce, Dartmouth protected the organizations that would travel them. Neither decision dug a canal or invented a machine. Their contribution was institutional: the rules a market needs before investors will commit to it.' : 'Rule on every case to see them together.',
+      notes: ctNotes,
+      ...(ctDone ? ixChallenge('ix-ct', 'Each ruling helped somebody and shut somebody out. Which of the three did the most to open the market to a newcomer, and what did it cost the side that lost?') : {}),
+      hasButtons: ctN > 0, btns: [{ label: 'Start over', onClick: () => this.setState({ ct: {} }) }]
+    });
+
+    // 3. The Lowell bargain: the wage, the rules, the hours, and the trade.
+    const LW = [
+      { tab: 'The wage', date: 'The wage', text: 'A girl who had risen before dawn to milk the cows on her father’s farm now drew a wage, more than housework had ever paid, and with it a little bit of independence. The “Lowell girls,” as the country came to call them, sent their pay home to clear their fathers’ mortgages, paid for their brothers’ and sisters’ schooling, and saved for their own dowries, and many discovered that earning their own money changed what they believed a woman could be.' },
+      { tab: 'The rules', date: 'The rules', text: 'Parents worried about sending their daughters away, so the owners set curfews, banned liquor, made churchgoing mandatory, and offered evening lectures and other cultural activities.' },
+      { tab: 'The price', date: 'The price', text: 'A Lowell workday ran from about five in the morning to seven at night, six days a week, in rooms kept shut against the breezes that would disturb the fibers, sweltering in summer and freezing in winter, lit after dark by smoking oil lamps.' },
+      { tab: 'The choice', date: 'The choice', text: 'The Lowell girls traded a life that looked settled from birth for a wage, and they made the trade willingly, though it cost them twelve hours or more a day, six days a week. They judged it the better bargain.' }
+    ];
+    const lwI = s.lwI || 0, lwG = s.lwG || '', lwC = s.lwC || '';
+    const lwCur = LW[lwI], lwWait = (lwI === 2 && !lwG) || (lwI === 3 && !lwC);
+    const lwGroups = [ixSteps(LW, lwI, k => this.setState({ lwI: k }))];
+    if (lwI === 2) lwGroups.push({ head: 'Guess first · how long was the workday?', headColor: IXB, hasNote: true, note: 'The wage and the boardinghouse came with hours. Guess the length of a Lowell workday before you read it.', minW: '160px', opts: [
+      ixOpt('About eight hours', '', lwG === '8', () => this.setState({ lwG: '8' })),
+      ixOpt('About ten hours', '', lwG === '10', () => this.setState({ lwG: '10' })),
+      ixOpt('About fourteen hours', '', lwG === '14', () => this.setState({ lwG: '14' }))] });
+    if (lwI === 3) lwGroups.push({ head: 'Decide for yourself · you are a farm daughter in the 1830s', headColor: IXB, hasNote: true, note: 'Money does not buy happiness. It buys choices, and for a farm daughter in the 1830s, choices meant freedom. Make the trade, or stay.', minW: '190px', opts: [
+      ixOpt('Take the mill wage', '', lwC === 'mill', () => this.setState({ lwC: 'mill' })),
+      ixOpt('Stay on the farm', '', lwC === 'farm', () => this.setState({ lwC: 'farm' }))] });
+    const lwNotes = [];
+    if (lwI === 3 && lwC) {
+      lwNotes.push(ixNote('s', 'Your choice is part of the activity and changes nothing about the record.'));
+      lwNotes.push(ixNote('r', 'Harriet Hanson Robinson, who went into the mills as a child of ten, remembered what the wage meant to the women around her: “they could earn money, and spend it as they pleased; and could gratify their tastes and desires without restraint, and without rendering an account to anybody.”'));
+    }
+    if (lwI === 2) lwNotes.push(ixNote('s', 'The three lengths you choose from are the activity’s. The workday is the chapter’s.'));
+    if (lwI === 0) lwNotes.push(ixNote('r', 'By 1840 Lowell’s mills employed more than eight thousand workers, most of them young women, some as young as ten, usually hired on one-year contracts.'));
+    const lwBtns = [];
+    if (!lwWait && lwI < LW.length - 1) lwBtns.push({ label: 'Next: ' + LW[lwI + 1].tab + ' →', onClick: () => this.setState({ lwI: lwI + 1 }) });
+    if (lwI > 0) lwBtns.push({ label: '← Go back', onClick: () => this.setState({ lwI: lwI - 1 }) });
+    if (lwI > 0 || lwG || lwC) lwBtns.push({ label: 'Start over', onClick: () => this.setState({ lwI: 0, lwG: '', lwC: '' }) });
+    const LOWELL = ixBase({
+      kicker: 'Interactive · The Lowell bargain', title: 'The wage and what it cost', question: 'What is a wage worth when it buys choices and takes the daylight?',
+      intro: 'Step through the bargain. Guess the hours, then make the trade yourself.',
+      hasChoices: true, groups: lwGroups,
+      hasStatus: true, statusColor: IXG, statusHead: lwCur.date,
+      statusText: lwWait ? (lwI === 2 ? 'Make your guess above to read the workday.' : 'Make your choice above to see what the women did.') : lwCur.text,
+      notes: lwNotes,
+      hasButtons: lwBtns.length > 0, btns: lwBtns
+    });
+
+    // 4. The ten-hour fight: the court, the hours, the committee, the law.
+    const TH = [
+      { tab: '1842', date: '1842', text: 'In 1842 the Supreme Judicial Court of Massachusetts, in Commonwealth v. Hunt, overturned the old precedent and upheld the right of workers to organize and to strike.' },
+      { tab: 'Mid-1840s', date: 'The mid-1840s', text: 'By the mid-1840s the Lowell mills averaged twelve hours and ten minutes a day. In rooms lit by scores of lamps — 293 small and 61 large in one recorded case — operatives worked from before dawn until after dark.' },
+      { tab: '1845', date: '1845 · the committee', text: 'The committee that answered them in 1845, chaired by William Schouler, did not deny the long hours or the hardship. It simply refused to act. “Labor is intelligent enough to make its own bargains, and look out for its own interests without any interference from us,” the report declared.' },
+      { tab: '1847', date: '1847', text: 'New Hampshire enacted a ten-hour law in 1847.' }
+    ];
+    const thI = s.thI || 0, thG = s.thG || '', thV = s.thV || '';
+    const thCur = TH[thI], thWait = (thI === 1 && !thG) || (thI === 2 && !thV);
+    const thGroups = [ixSteps(TH, thI, k => this.setState({ thI: k }))];
+    if (thI === 1) thGroups.push({ head: 'Guess first · what did the mills average?', headColor: IXB, hasNote: true, note: 'Lowell workers, Sarah Bagley among the most outspoken, petitioned the Massachusetts legislature for a law that ten hours “shall constitute a day’s work.” Guess what they were working.', minW: '180px', opts: [
+      ixOpt('Ten hours a day', '', thG === '10', () => this.setState({ thG: '10' })),
+      ixOpt('Twelve hours and ten minutes', '', thG === '12', () => this.setState({ thG: '12' })),
+      ixOpt('Fourteen hours a day', '', thG === '14', () => this.setState({ thG: '14' }))] });
+    if (thI === 2) thGroups.push({ head: 'Decide first · you sit on the committee', headColor: IXB, hasNote: true, note: 'The petitions are in front of you. Vote before you read what the committee did.', minW: '180px', opts: [
+      ixOpt('Pass the ten-hour law', '', thV === 'pass', () => this.setState({ thV: 'pass' })),
+      ixOpt('Refuse to act', '', thV === 'no', () => this.setState({ thV: 'no' }))] });
+    const thNotes = [];
+    if (thI === 2 && thV) {
+      thNotes.push(ixNote('s', 'Your vote is part of the activity and changes nothing about the record.'));
+      thNotes.push(ixNote('r', 'The committee even granted the abuses — too many hours, too little air — before concluding: “We acknowledge all this, but we say, the remedy is not with us.” A Massachusetts-only statute, it warned, would “close the gate of every mill in the State” while neighboring states remained unrestricted.'));
+    }
+    if (thI === 1) thNotes.push(ixNote('s', 'The three answers are the activity’s. The average is the chapter’s.'));
+    if (thI === 3) thNotes.push(ixNote('i', 'The workers’ demand for a legal limit on the working day exposed a deeper disagreement about freedom itself: whether freedom meant the right to bargain individually, even under unequal conditions, or the right to collective protection against those conditions. The legislature chose the first definition and left the second unanswered.'));
+    const thBtns = [];
+    if (!thWait && thI < TH.length - 1) thBtns.push({ label: 'Next: ' + TH[thI + 1].tab + ' →', onClick: () => this.setState({ thI: thI + 1 }) });
+    if (thI > 0) thBtns.push({ label: '← Go back', onClick: () => this.setState({ thI: thI - 1 }) });
+    if (thI > 0 || thG || thV) thBtns.push({ label: 'Start over', onClick: () => this.setState({ thI: 0, thG: '', thV: '' }) });
+    const TENHOUR = ixBase({
+      kicker: 'Interactive · The ten-hour fight', title: 'Ten hours shall constitute a day’s work', question: 'Is freedom the right to bargain alone, or the right to be protected?',
+      intro: 'Step through the fight. Guess the hours, then cast the committee’s vote yourself.',
+      hasChoices: true, groups: thGroups,
+      hasStatus: true, statusColor: IXG, statusHead: thCur.date,
+      statusText: thWait ? (thI === 1 ? 'Make your guess above to see the average.' : 'Cast your vote above to see what the committee did.') : thCur.text,
+      notes: thNotes,
+      hasButtons: thBtns.length > 0, btns: thBtns
+    });
+
     const inserts = {
       'The Credit System': { 0: [F.timeline, F.note] },
       'Roads and Rivers': { 0: [F.arteries], 3: [F.moselle, F.boilers] },
-      'The National Road': { 4: [{ isRoad: true }] },
+      'The National Road': { 4: [ROAD] },
       'The Erie Canal': { 0: [F.lock] },
       'The Telegraph': { 0: [F.apparatus] },
       'The State Line': { 0: [F.fultoncard] },
       'General Incorporation': { 0: [F.incorp] },
       'The American Industrial Revolution': { 0: [F.textile, F.slater, F.loom] },
       'The Price of the Mill': { 0: [F.lowellnums] },
-      'Railways': { 0: [{ isArteries: true }] },
-      'Charles River Bridge': { 2: [{ isCourt: true }] },
-      'The Reaper and the Plow': { 0: [F.plow, { isBottleneck: true }] },
+      'Charles River Bridge': { 2: [COURT] },
+      'The Reaper and the Plow': { 0: [F.plow] },
       'Interchangeable Parts': { 0: [F.musketlock, F.hall] },
-      'The Lowell Girls': { 0: [F.timetable, { isLowell: true }] },
-      'Two Kinds of Freedom': { 0: [{ isKinds: true }] },
-      'The Labor Question': { 0: [F.workday, { isTenHour: true }] },
+      'The Lowell Girls': { 0: [F.timetable, LOWELL] },
+      'The Labor Question': { 0: [F.workday, TENHOUR] },
       'The Cotton Complex': { 0: [F.gin, F.cotton] }
     };
     const sections = d ? d.sections.map((sec, i) => {
@@ -786,15 +927,6 @@ class Component extends DCLogic {
     const toc = tocRaw.map(t => ({ ...t, mark: t.mark || '', close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
-    const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
-    const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
-    const arData = [["Credit", "The emergence of state and local banks increased the money supply to prospective farmers and entrepreneurs."], ["Roads and rivers", "Steamboats significantly increased the flow of people and goods from the East Coast to the Ohio Valley by reducing both cost and travel time."], ["Canals", "Shipping goods via the Erie Canal saved merchants and farmers roughly 90 percent."], ["The telegraph", "With access to the telegraph, farmers and merchants could expand their consumer base and conduct business transactions across long distances."], ["The railroad", "Investors in Boston, New York, and London won charters from the states and put heavy money into new track, and by 1860 the railroads carried more freight overland from the Midwest to the Northeast than any other carrier, though most of the wheat still went by lake and canal."]];
-    const nrData = [["Distance", "What the National Road changed was the cost of distance. Western farmers could reach eastern markets more easily. Eastern merchants could reach western customers."], ["Opportunity", "A road, a canal, or a railroad can raise the value of land simply by making it reachable. It can attract investment, create commercial hubs, and turn a crossroads into a market town. It can also change the relative fortunes of towns and regions by redirecting the movement of people and goods. Places on the road rose; places left off it lagged."], ["Dispossession", "Every improvement that made it easier for American families to move west made it harder for Native nations to hold the land those families claimed."], ["Unity", "Integration strengthened the market. It did not automatically produce a single people with a single set of interests."]];
-    const ctData = [["Gibbons", "Competition gained a constitutional foothold: a state-granted monopoly could not automatically exclude a federally licensed operator from interstate navigation."], ["Dartmouth, 1819", "Chief Justice John Marshall ruled that the charter was a contract, and the Constitution forbids a state to impair the obligation of contracts."], ["Charles River Bridge, 1837", "A charter granted only the privileges it expressly contained; it did not confer a monopoly simply because competition might diminish the value of the investment."]];
-    const bnData = [["The harvest", "Cyrus McCormick’s reaper, first demonstrated in 1831 and patented in 1834, helped solve that problem by rapidly speeding the reaping process."], ["The soil", "John Deere’s steel plow of 1837 used polished steel that let the soil slide easily off the blade."]];
-    const lwData = [["The wage", "A girl who had risen before dawn to milk the cows on her father’s farm now drew a wage, more than housework had ever paid, and with it a little bit of independence."], ["The rules", "Parents worried about sending their daughters away, so the owners set curfews, banned liquor, made churchgoing mandatory, and offered evening lectures and other cultural activities."], ["The price", "A Lowell workday ran from about five in the morning to seven at night, six days a week, in rooms kept shut against the breezes that would disturb the fibers, sweltering in summer and freezing in winter, lit after dark by smoking oil lamps."]];
-    const kfData = [["Legal freedom", "Legal freedom asks what choices the law permits a person to make."], ["Economic independence", "Economic independence asks how much practical control a person possesses over the resources and conditions necessary to live."]];
-    const thData = [["1842", "In 1842 the Supreme Judicial Court of Massachusetts, in Commonwealth v. Hunt, overturned the old precedent and upheld the right of workers to organize and to strike."], ["Mid-1840s", "By the mid-1840s the Lowell mills averaged twelve hours and ten minutes a day."], ["1845", "The committee that answered them in 1845, chaired by William Schouler, did not deny the long hours or the hardship. It simply refused to act."], ["1847", "New Hampshire enacted a ten-hour law in 1847."]];
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
@@ -855,13 +987,6 @@ class Component extends DCLogic {
       minutes: d ? Math.round(d.words / 230) : '—', sectionCount: sections.length || '—',
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
-      arTabs: tlTabs(arData, 'ar'), arSel: sel(arData, 'ar'),
-      nrTabs: tlTabs(nrData, 'nr'), nrSel: sel(nrData, 'nr'),
-      ctTabs: tlTabs(ctData, 'ct'), ctSel: sel(ctData, 'ct'),
-      bnTabs: tlTabs(bnData, 'bn'), bnSel: sel(bnData, 'bn'),
-      lwTabs: tlTabs(lwData, 'lw'), lwSel: sel(lwData, 'lw'),
-      kfTabs: tlTabs(kfData, 'kf'), kfSel: sel(kfData, 'kf'),
-      thTabs: tlTabs(thData, 'th'), thSel: sel(thData, 'th'),
       hasNotes: !!(d && d.notes && d.notes.length),
       noteGroups,
       fnShow: s.fn > 0, fnN: String(s.fn || ''), fnAria: 'Note ' + (s.fn || ''), fnText: (((d && d.notes) || []).find(x => x.n === s.fn) || { text: '' }).text,
