@@ -89,7 +89,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">6</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">5</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">9</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
@@ -219,20 +219,103 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </div>
           </sc-if>
 
-          <sc-if value="{{ b.isJourney }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · From the raid to seasoning</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ jnTabs }}" as="jt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ jt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ jt.border }};background:{{ jt.bg }};color:{{ jt.color }}">{{ jt.label }}</button>
-                </sc-for>
+          <sc-if value="{{ b.isIx }}" hint-placeholder-val="{{ false }}">
+            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ jnSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ jnSel.text }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
               </div>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
+
+              <sc-if value="{{ b.hasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ b.groups }}" as="g" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ g.headColor }}">{{ g.head }}</div>
+                      <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                        <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
+                            <sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ o.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
+                  <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;max-width:680px">{{ b.statusText }}</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
+                    <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
+                      <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasTimeline }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px solid #2c2f36;padding-top:14px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">{{ b.tlHead }}</div>
+                  <sc-for list="{{ b.tl }}" as="t" hint-placeholder-count="5">
+                    <div style="display:grid;grid-template-columns:minmax(96px,120px) 1fr;gap:4px 16px;align-items:baseline">
+                      <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#c8c4bc;font-variant-numeric:tabular-nums">{{ t.date }}</div>
+                      <div style="border-left:3px solid {{ t.color }};padding-left:12px;display:flex;flex-direction:column;gap:2px">
+                        <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ t.color }}">{{ t.track }}</span>
+                        <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.5;color:#dcd8d1">{{ t.text }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-for list="{{ b.notes }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ n.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ n.color }}">{{ n.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ n.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
+
+              <sc-if value="{{ b.hasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ b.challenge }}</div>
+                  <textarea aria-label="{{ b.challenge }}" value="{{ b.chVal }}" onChange="{{ b.chChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Your answer is saved in this browser only.</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ b.btns }}" as="bt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ bt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ bt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
+
 
           <sc-if value="{{ b.isBarbados }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
@@ -250,38 +333,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </div>
           </sc-if>
 
-          <sc-if value="{{ b.isJuly }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Two orders of the General Court, July 1640</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ jlTabs }}" as="ut" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ ut.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ ut.border }};background:{{ ut.bg }};color:{{ ut.color }}">{{ ut.label }}</button>
-                </sc-for>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ jlSel.who }}</div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ jlSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ jlSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Either way, the General Court applied no single racial rule in July 1640.</div>
-            </div>
-          </sc-if>
 
-          <sc-if value="{{ b.isBacon }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Bacon’s Rebellion, step by step</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ bcTabs }}" as="ut" hint-placeholder-count="7">
-                  <button type="button" onClick="{{ ut.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ ut.border }};background:{{ ut.bg }};color:{{ ut.color }}">{{ ut.label }}</button>
-                </sc-for>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ bcSel.who }}</div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ bcSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ bcSel.text }}</div>
-              </div>
-            </div>
-          </sc-if>
 
           <sc-if value="{{ b.isChes }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
@@ -300,36 +352,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </div>
           </sc-if>
 
-          <sc-if value="{{ b.isKey }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Elizabeth Key’s suit, 1636–1667</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ kyTabs }}" as="kt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ kt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ kt.border }};background:{{ kt.bg }};color:{{ kt.color }}">{{ kt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ kySel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ kySel.text }}</div>
-              </div>
-            </div>
-          </sc-if>
 
-          <sc-if value="{{ b.isLaws }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Virginia’s law of race, 1640–1705</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ lwTabs }}" as="wt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ wt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ wt.border }};background:{{ wt.bg }};color:{{ wt.color }}">{{ wt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ lwSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ lwSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Condition in 1662, category in 1691, and definition in 1705.</div>
-            </div>
-          </sc-if>
 
           <sc-if value="{{ b.isRi }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
@@ -498,7 +521,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, jn: 0, jl: 0, bc: 0, ky: 0, lw: 0, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
+  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, jnI: 0, jnE: '', jlP1: '', jlP2: '', jlQ: '', kyI: 0, kyR: '', kyM: {}, lwOrd: [], lwM: {}, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch5-notes') || '{}') }); } catch (e) {}
@@ -721,17 +744,197 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+
+    const jnData = [
+      ['The march', 'Following a successful raid, slave caravans marched hundreds of miles to the Atlantic coast with their prisoners bound together at the neck. Captives typically suffered death rates of 20 percent or more while being marched overland.'],
+      ['The barracoons', 'All along the Gold Coast stood European forts where the captives were held in pens, guarded by dogs. They could spend anywhere from days to weeks in small cages until European slavers inspected them, then labeled them with names or numbers and loaded them onto slave ships.'],
+      ['The Middle Passage', 'Captives spent four to five weeks aboard these floating prisons, given a handful of beans, corn, yams, rice, or palm oil, and not always fed every day.'],
+      ['Revolt', 'Uprisings occurred on roughly two thousand voyages, about one of every ten Atlantic passages. Nearly 100,000 captives died in those insurrections.'],
+      ['The toll', 'Nearly 1.5 million others, about 14 percent of all those transported, died of disease or illness on the month-long journey.'],
+      ['Auction', 'Slavers washed, shaved, and rubbed the captives with palm oil to disguise the sores and wounds of the voyage. Families who had managed to stay together were now often broken up, and the bonds formed during the voyage were broken with them.'],
+      ['Seasoning', 'Owners and overseers set out to obliterate the identities of the people they had bought, forcing Africans to adapt to new working and living conditions, a new language, new religions, and new customs. They called this process “seasoning,” and it could last two or three years.']
+    ];
+    const jlData = [
+      ['John Punch', 'July 9, 1640 · an African', 'Thirty stripes, and sentenced to serve for life. The order names no indenture for Punch.'],
+      ['Victor and James Gregory', 'July 9, 1640 · a Dutchman and a Scot', 'Thirty stripes for each, and their terms of service extended.'],
+      ['Christopher Miller', 'July 22, 1640 · “a dutchman”', 'Thirty stripes, an R burned into his cheek, a year or more in shackles, and seven more years of service to the colony. The court reserved its harshest sentence for a European.'],
+      ['Emanuel', 'July 22, 1640 · “a negro of Mr Reginolds”', 'The same stripes, brand, and shackle, and no added service at all.']
+    ];
+    const kyData = [
+      ['1636', 'Her father, Thomas Key, an English planter, prepares to sail for England and places her with Humphrey Higginson for nine years. She had been christened, with Higginson as her godfather.'],
+      ['1655', 'Nine years became nearly twenty. She passed into the household of John Mottrom, and when Mottrom died the inventory of his estate listed six servants and five “Negroes” separately.'],
+      ['The suit', 'Key sued, on three grounds any Englishwoman could claim: her father had been free, she was a Christian, and her term had ended.'],
+      ['January 1656', 'A Northumberland County jury declared her free.'],
+      ['March 1656', 'The General Court, the same body that had sentenced John Punch, ruled against her.'],
+      ['The burgesses', 'A committee of burgesses then found for her: “by the Common Law the Child of a Woman slave begott by a free-man ought to bee free,” and she could “give a very good account of her fayth.”'],
+      ['July 21, 1656', 'The county court freed her, with the corn and clothes owed any servant at the end of a term. The same day, she and William Grinsted, who had carried her case, posted their banns.'],
+      ['1662', 'The General Assembly took up the question her case had raised and settled it by reversing English common law: “all children borne in this country shalbe held bond or free only according to the condition of the mother.”'],
+      ['1667', 'The Assembly closed her second door: “the conferring of baptisme doth not alter the condition of the person as to his bondage or freedome.” Paternity, faith, contract: every ground Elizabeth Key had won on had fallen within a decade.']
+    ];
+    const lwData = [
+      ['1640', 'The General Court sentenced “a dutchman,” “a Scotchman,” and “a negro”; every European carried a nation, and only the African carried a color. One court sentenced individual men; no statute yet required it.'],
+      ['1662', 'Condition. A statute made bondage hereditary through the mother: “all children borne in this country shalbe held bond or free only according to the condition of the mother.”'],
+      ['1667', 'A law that baptism could not free a slave: “the conferring of baptisme doth not alter the condition of the person as to his bondage or freedome.”'],
+      ['1669', 'Indemnity for a master who killed a slave “by the extremity of the correction.”'],
+      ['1691', 'Category. “Whatsoever English or other white man or woman being free shall intermarry with a negroe, mulatto, or Indian man or woman bond or free shall within three months after such marriage be banished and removed from this dominion forever.”'],
+      ['August 1705', 'Asked what the word “mulatto” meant, Attorney General Stevens Thompson declared himself “wholly unacquainted with the Appellations given to ye issue of such mixtures.” Fourteen years after writing the category into law, the colony’s chief legal officer could not say who belonged in it.'],
+      ['October 1705', 'Definition. “The child of an Indian and the child, grand child, or great grand child, of a negro shall be deemed, accounted, held and taken to be a mulatto.” Virginia defined the category in the same statute that barred it from power. That year a code also made enslavement the permanent condition of every non-Christian brought into the colony.']
+    ];
+    // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
+    const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
+    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
+    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    // 1. From the raid to seasoning: a guided reading with one estimate.
+    const JN = jnData.map(c => ({ tab: c[0], text: c[1] }));
+    const jnI = s.jnI || 0, jnE = s.jnE || '';
+    const jnWait = jnI === 0 && !jnE;
+    const jnGroups = [ixSteps(JN, jnI, k => this.setState({ jnI: k }))];
+    if (jnI === 0) jnGroups.push({ head: 'Estimate first · the overland march', headColor: IXB, hasNote: true, note: 'Following a successful raid, slave caravans marched hundreds of miles to the Atlantic coast with their prisoners bound together at the neck. Estimate the death rate on that march before the chapter gives its figure.', minW: '150px', opts: [
+      ixOpt('About 5 percent', '', jnE === '5', () => this.setState({ jnE: '5' })),
+      ixOpt('About 10 percent', '', jnE === '10', () => this.setState({ jnE: '10' })),
+      ixOpt('20 percent or more', '', jnE === '20', () => this.setState({ jnE: '20' }))] });
+    const jnNotes = [];
+    if (jnI === 0 && jnE) {
+      jnNotes.push(ixNote('s', 'The three ranges are the activity’s. The death rate is the chapter’s.'));
+    }
+    if (jnI > 0 || jnE) jnNotes.push(ixNote('r', 'The figures and quotations in each panel are the chapter’s own account of that stage.'));
+    const jnBtns = [];
+    if (!jnWait && jnI < JN.length - 1) jnBtns.push({ label: 'Next: ' + JN[jnI + 1].tab + ' →', onClick: () => this.setState({ jnI: jnI + 1 }) });
+    if (jnI > 0) jnBtns.push({ label: '← Go back', onClick: () => this.setState({ jnI: jnI - 1 }) });
+    if (jnI > 0 || jnE) jnBtns.push({ label: 'Start over', onClick: () => this.setState({ jnI: 0, jnE: '' }) });
+    const JOURNEY = ixBase({
+      kicker: 'Interactive · From the raid to seasoning', title: 'Seven stages, one voyage', question: 'What did each stage of this trade take from the people who survived it?',
+      intro: 'Step through the voyage. At the first stage, make an estimate before the chapter gives its figure.',
+      hasChoices: true, groups: jnGroups,
+      hasStatus: true, statusColor: IXG, statusHead: JN[jnI].tab,
+      statusText: jnWait ? 'Make your estimate above to read the chapter’s figure.' : JN[jnI].text,
+      notes: jnNotes,
+      hasButtons: jnBtns.length > 0, btns: jnBtns
+    });
+
+    // 2. Two orders of the General Court, July 1640.
+    const jlP1 = s.jlP1 || '', jlP2 = s.jlP2 || '', jlQ = s.jlQ || '';
+    const jlGroups = [{ head: 'July 9, 1640 · predict who was sentenced to serve for life', headColor: IXB, hasNote: true, note: 'That year two of Hugh Gwyn’s other servants — Victor, a Dutchman, and James Gregory, a Scot — ran away to Maryland with an African named John Punch.', minW: '160px', opts: [
+      ixOpt('John Punch', '', jlP1 === 'punch', () => this.setState({ jlP1: 'punch' })),
+      ixOpt('Victor, a Dutchman', '', jlP1 === 'victor', () => this.setState({ jlP1: 'victor' })),
+      ixOpt('James Gregory, a Scot', '', jlP1 === 'gregory', () => this.setState({ jlP1: 'gregory' }))] }];
+    if (jlP1) jlGroups.push({ head: 'July 22, 1640 · predict who received the court’s harshest sentence', headColor: IXB, hasNote: true, note: 'On July 22, 1640, six servants of Captain William Pierce and Emanuel, “a negro of Mr Reginolds,” took Pierce’s skiff with corn, powder, shot, and guns and sailed for the Dutch plantation, until their capture on the Elizabeth River.', minW: '170px', opts: [
+      ixOpt('Emanuel, “a negro of Mr Reginolds”', '', jlP2 === 'emanuel', () => this.setState({ jlP2: 'emanuel' })),
+      ixOpt('Christopher Miller, “a dutchman”', '', jlP2 === 'miller', () => this.setState({ jlP2: 'miller' }))] });
+    if (jlP1 && jlP2) jlGroups.push({ head: 'Now rule · did the court apply one racial rule that month?', headColor: IXB, hasNote: false, note: '', minW: '150px', opts: [
+      ixOpt('Yes, one rule', '', jlQ === 'y', () => this.setState({ jlQ: 'y' })),
+      ixOpt('No single rule', '', jlQ === 'n', () => this.setState({ jlQ: 'n' }))] });
+    const jlCells = [];
+    if (jlP1 && jlP2) {
+      [['Man', IXG], ['Order', IXG], ['Sentence', IXG]].forEach(h => jlCells.push({ text: h[0], color: h[1], weight: '600', bg: 'transparent' }));
+      jlData.forEach(r => {
+        jlCells.push({ text: r[0], color: '#f2efe9', weight: '600', bg: 'transparent' });
+        jlCells.push({ text: r[1], color: '#a3a7ae', weight: '400', bg: 'transparent' });
+        jlCells.push({ text: r[2], color: '#dcd8d1', weight: '400', bg: 'transparent' });
+      });
+    }
+    const jlNotes = [];
+    if (jlQ) {
+      jlNotes.push(ixNote('s', 'Your two predictions and your ruling are part of the activity. The sentences and the court’s words are the chapter’s.'));
+      jlNotes.push(ixNote('r', 'Perhaps neither African carried a term to extend: the July 9 order names indentures for Victor and Gregory and none for Punch, and the July 22 order calls Emanuel simply “a negro of Mr Reginolds.”'));
+      jlNotes.push(ixNote('i', 'The standard account begins American slavery with John Punch. The record supports a slower story: one court sentenced individual men, and the law took sixty-five more years to build the category, with condition in 1662, category in 1691, and definition in 1705.'));
+    } else jlNotes.push(ixNote('s', 'The prediction is the activity’s. Everything the court did is the chapter’s.'));
+    const JULY = ixBase({
+      kicker: 'Interactive · Two orders of the General Court, July 1640', title: 'Two orders, thirteen days apart', question: 'Was there a racial rule in Virginia law before there was a racial statute?',
+      intro: 'Read each offense, predict the sentence, then see what the court did.',
+      hasChoices: true, groups: jlGroups,
+      hasStatus: true, statusColor: jlQ ? IXG : IXB,
+      statusHead: jlQ ? 'July 1640' : jlP1 && jlP2 ? 'Both predictions in' : 'The two orders',
+      statusText: jlQ ? 'Either way, the General Court applied no single racial rule in July 1640.' : jlP1 && jlP2 ? 'All four sentences are below. Then rule on the question above.' : 'Make the prediction above to go on.',
+      hasTable: !!(jlP1 && jlP2), tableHead: 'The four sentences', tableColor: IXG, tableCols: 'minmax(150px,1fr) minmax(170px,1fr) minmax(260px,2.2fr)', tableMin: '600px', cells: jlCells,
+      notes: jlNotes,
+      ...ixChallenge('ix-jl', 'The harshest sentence that month fell on a Dutchman, and the life sentence fell on an African. What happens to the story that slavery began with John Punch when both orders are read together?'),
+      hasButtons: !!(jlP1 || jlP2 || jlQ), btns: [{ label: 'Start over', onClick: () => this.setState({ jlP1: '', jlP2: '', jlQ: '' }) }]
+    });
+
+    // 3. Elizabeth Key's suit, 1636-1667.
+    const KY = kyData.map(c => ({ tab: c[0], text: c[1] }));
+    const GRD = [['pat', 'Her father had been free'], ['faith', 'She was a Christian'], ['term', 'Her term had ended']];
+    const kyI = s.kyI || 0, kyR = s.kyR || '', kyM = s.kyM || {};
+    const kyWait = (kyI === 2 && !kyR) || (kyI === 7 && !kyM['1662']) || (kyI === 8 && !kyM['1667']);
+    const kyGroups = [ixSteps(KY, kyI, k => this.setState({ kyI: k }))];
+    if (kyI === 2) kyGroups.push({ head: 'Rule first · you hear her suit', headColor: IXB, hasNote: true, note: 'Key sued, on three grounds any Englishwoman could claim: her father had been free, she was a Christian, and her term had ended. Rule before you read how four bodies ruled.', minW: '150px', opts: [
+      ixOpt('For Elizabeth Key', '', kyR === 'for', () => this.setState({ kyR: 'for' })),
+      ixOpt('Against her', '', kyR === 'against', () => this.setState({ kyR: 'against' }))] });
+    if (kyI === 7) kyGroups.push({ head: 'Match · which ground did the 1662 act close?', headColor: IXB, hasNote: false, note: '', minW: '160px', opts: GRD.map(([v, label]) => ixOpt(label, '', kyM['1662'] === v, () => this.setState({ kyM: { ...kyM, '1662': v } }))) });
+    if (kyI === 8) kyGroups.push({ head: 'Match · which ground did the 1667 act close?', headColor: IXB, hasNote: false, note: '', minW: '160px', opts: GRD.map(([v, label]) => ixOpt(label, '', kyM['1667'] === v, () => this.setState({ kyM: { ...kyM, '1667': v } }))) });
+    const kyNotes = [];
+    if (kyI === 2 && kyR) kyNotes.push(ixNote('s', 'Your ruling is part of the activity and changes nothing about the record.'));
+    if (kyI >= 3 && kyI <= 6) kyNotes.push(ixNote('r', 'Each panel is a body that heard her case, in the chapter’s words and spelling.'));
+    if (kyI === 7 && kyM['1662']) kyNotes.push(ixNote('s', 'The pairing is the activity’s. The act and its words are the chapter’s.'));
+    if (kyI === 8 && kyM['1667']) {
+      kyNotes.push(ixNote('s', 'The pairing is the activity’s. The act and its words are the chapter’s.'));
+    }
+    const kyBtns = [];
+    if (!kyWait && kyI < KY.length - 1) kyBtns.push({ label: 'Next: ' + KY[kyI + 1].tab + ' →', onClick: () => this.setState({ kyI: kyI + 1 }) });
+    if (kyI > 0) kyBtns.push({ label: '← Go back', onClick: () => this.setState({ kyI: kyI - 1 }) });
+    if (kyI > 0 || kyR || Object.keys(kyM).length) kyBtns.push({ label: 'Start over', onClick: () => this.setState({ kyI: 0, kyR: '', kyM: {} }) });
+    const KEY = ixBase({
+      kicker: 'Interactive · Elizabeth Key’s suit, 1636–1667', title: 'Three grounds, four rulings', question: 'How long did it take to close every door she had won through?',
+      intro: 'Step through thirty-one years. Rule on her suit before you read how four bodies ruled.',
+      hasChoices: true, groups: kyGroups,
+      hasStatus: true, statusColor: IXG, statusHead: KY[kyI].tab,
+      statusText: kyI === 2 && !kyR ? 'Make your ruling above to go on.' : kyWait ? 'Make the match above to read the chapter’s closing line.' : KY[kyI].text,
+      notes: kyNotes,
+      ...ixChallenge('ix-ky', 'Four bodies heard her case and did not agree. What made her three grounds strong enough to win in 1656 and worth closing by 1667?'),
+      hasButtons: kyBtns.length > 0, btns: kyBtns
+    });
+
+    // 4. Virginia's law of race, 1640-1705.
+    const WRD = [['cond', 'Condition'], ['cat', 'Category'], ['def', 'Definition']];
+    const lwOrd = s.lwOrd || [], lwM = s.lwM || {};
+    const lwLeft = lwData.map((c, i) => i).filter(i => lwOrd.indexOf(i) < 0);
+    const lwDone = lwOrd.length === lwData.length;
+    const lwMN = ['1662', '1691', '1705'].filter(k => lwM[k]).length, lwMDone = lwMN === 3;
+    const lwGroups = [];
+    if (!lwDone) lwGroups.push({ head: 'Place the acts in order · pick the next one', headColor: IXB, hasNote: true, note: lwOrd.length ? 'Placed ' + lwOrd.length + ' of 7. Pick the act that came next.' : 'Pick the earliest act to begin. Each one opens in the chapter’s wording as you place it.', minW: '130px', opts: lwLeft.map(i => ixOpt(lwData[i][0], '', false, () => this.setState({ lwOrd: lwOrd.concat([i]) }))) });
+    if (lwDone) {
+      lwGroups.push({ head: 'Match · the chapter’s word for 1662', headColor: IXB, hasNote: false, note: '', minW: '130px', opts: WRD.map(([v, label]) => ixOpt(label, '', lwM['1662'] === v, () => this.setState({ lwM: { ...lwM, '1662': v } }))) });
+      lwGroups.push({ head: 'Match · the chapter’s word for 1691', headColor: IXB, hasNote: false, note: '', minW: '130px', opts: WRD.map(([v, label]) => ixOpt(label, '', lwM['1691'] === v, () => this.setState({ lwM: { ...lwM, '1691': v } }))) });
+      lwGroups.push({ head: 'Match · the chapter’s word for October 1705', headColor: IXB, hasNote: false, note: '', minW: '130px', opts: WRD.map(([v, label]) => ixOpt(label, '', lwM['1705'] === v, () => this.setState({ lwM: { ...lwM, '1705': v } }))) });
+    }
+    const lwCells = [];
+    if (lwDone) {
+      [['Year', IXG], ['The act', IXG]].forEach(h => lwCells.push({ text: h[0], color: h[1], weight: '600', bg: 'transparent' }));
+      lwData.forEach(r => {
+        lwCells.push({ text: r[0], color: '#f2efe9', weight: '600', bg: 'transparent' });
+        lwCells.push({ text: r[1], color: '#dcd8d1', weight: '400', bg: 'transparent' });
+      });
+    }
+    const lwLast = lwOrd.length ? lwData[lwOrd[lwOrd.length - 1]] : null;
+    const lwNotes = [ixNote('s', 'The ordering and the matching are the activity’s. Every act and all of its words are the chapter’s.')];
+    if (lwMDone) lwNotes.push(ixNote('i', 'In between, the colony enforced a category it had not yet defined — and when it finally defined one, it wrote the definition into a list of people who would never decide anything.'));
+    const LAWS = ixBase({
+      kicker: 'Interactive · Virginia’s law of race, 1640–1705', title: 'Sixty-five years of statutes', question: 'How does a colony enforce a category it has not defined?',
+      intro: 'Put the seven acts in order, then match the chapter’s three words to their years.',
+      hasChoices: true, groups: lwGroups,
+      hasStatus: true, statusColor: lwMDone ? IXG : IXB,
+      statusHead: lwMDone ? '1662–1705' : lwDone ? 'All seven placed' : lwLast ? lwLast[0] : 'Seven acts',
+      statusText: lwMDone ? 'Virginia’s law of race opened in 1662 with doubts and closed in 1705 with an act to clear them.' : lwDone ? 'The chapter’s order is below. Match the three words above to read the closing line.' : lwLast ? lwLast[1] : 'Place the first act to begin.',
+      hasTable: lwDone, tableHead: 'The seven acts, in the chapter’s order', tableColor: IXG, tableCols: 'minmax(110px,150px) minmax(300px,1fr)', tableMin: '520px', cells: lwCells,
+      notes: lwNotes,
+      hasButtons: !!(lwOrd.length || lwMN), btns: [{ label: 'Start over', onClick: () => this.setState({ lwOrd: [], lwM: {} }) }]
+    });
+
     const inserts = {
       'Race Before Racism': { 2: [{ isWhere: true }] },
       'Africa, 1600': { 0: [F.westafrica] },
       'The Gold Coast': { 0: [F.elmina] },
       'The Middle Passage': { 0: [F.brookes] },
-      'Arrival and Seasoning': { 0: [{ isJourney: true }], 1: [{ isBarbados: true }] },
-      'Anthony Johnson and John Punch': { 1: [{ isJuly: true }] },
+      'Arrival and Seasoning': { 0: [JOURNEY], 1: [{ isBarbados: true }] },
+      'Anthony Johnson and John Punch': { 1: [JULY] },
       'Barbados, 1640': { 0: [F.ligon] },
       'Disease': { 0: [{ isChes: true }] },
-      'Bacon’s Rebellion, 1676': { 0: [F.bacon], 4: [{ isBacon: true }] },
-      'Some Doubts Have Arisen': { 0: [{ isKey: true }], 1: [F.hening], 3: [{ isLaws: true }] },
+      'Bacon’s Rebellion, 1676': { 0: [F.bacon] },
+      'Some Doubts Have Arisen': { 0: [KEY], 1: [F.hening], 3: [LAWS] },
       'Resistance': { 1: [F.mose] },
       'A Society with Slaves and a Slave Society': { 1: [{ isRi: true }], 2: [F.lay] }
     };
@@ -759,52 +962,6 @@ class Component extends DCLogic {
     const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
     const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
 
-    const jnData = [
-      ['The march', 'Following a successful raid, slave caravans marched hundreds of miles to the Atlantic coast with their prisoners bound together at the neck. Captives typically suffered death rates of 20 percent or more while being marched overland.'],
-      ['The barracoons', 'All along the Gold Coast stood European forts where the captives were held in pens, guarded by dogs. They could spend anywhere from days to weeks in small cages until European slavers inspected them, then labeled them with names or numbers and loaded them onto slave ships.'],
-      ['The Middle Passage', 'Captives spent four to five weeks aboard these floating prisons, given a handful of beans, corn, yams, rice, or palm oil, and not always fed every day.'],
-      ['Revolt', 'Uprisings occurred on roughly two thousand voyages, about one of every ten Atlantic passages. Nearly 100,000 captives died in those insurrections.'],
-      ['The toll', 'Nearly 1.5 million others, about 14 percent of all those transported, died of disease or illness on the month-long journey.'],
-      ['Auction', 'Slavers washed, shaved, and rubbed the captives with palm oil to disguise the sores and wounds of the voyage. Families who had managed to stay together were now often broken up, and the bonds formed during the voyage were broken with them.'],
-      ['Seasoning', 'Owners and overseers set out to obliterate the identities of the people they had bought, forcing Africans to adapt to new working and living conditions, a new language, new religions, and new customs. They called this process “seasoning,” and it could last two or three years.']
-    ];
-    const bcData = [
-      ['1675–May 1676', 'The frontier war', 'After Susquehannock raids, Berkeley wants forts and alliances. Bacon takes the settlers’ side, leads volunteers against the Susquehannocks, persuades the Occaneechi to attack them, then turns on the Occaneechi themselves. Berkeley declares him a rebel in May 1676.'],
-      ['June 1676', 'The June assembly', 'The House of Burgesses restores the vote to landless white freemen, makes some local offices elective, and ends the Council’s tax exemption, while tightening restrictions on Native trade and movement.'],
-      ['June 23, 1676', 'Guns at the statehouse', 'Bacon surrounds the statehouse with roughly 500 armed men. Berkeley bares his chest and dares him to shoot; a burgess waves a white handkerchief, and the assembly makes Bacon commander in chief of the Indian war.'],
-      ['Summer 1676', 'The Declaration and the Pamunkey', 'Bacon issues his “Declaration of the People,” signed “General, by the consent of the People.” In August he strikes the Pamunkey, longtime allies of the colony.'],
-      ['September 1676', 'Jamestown burns', 'Bacon drives Berkeley out of Jamestown and burns it.'],
-      ['October 1676–January 1677', 'Bacon dies; the rebellion collapses', 'Bacon dies of dysentery on October 26, at twenty-nine. The rebellion collapses by January, Berkeley hangs twenty-three rebels, and the Crown recalls him for his cruelty.'],
-      ['After 1676', 'The elite closes ranks', 'Having watched poor white men take up arms beside servants and enslaved Africans, Virginia’s leaders close ranks around race, binding wealthy and poor white men together through shared privilege, hostility to Native land claims, and a stake in African slavery.']
-    ];
-    const jlData = [
-      ['John Punch', 'July 9, 1640 · an African', 'Thirty stripes, and sentenced to serve for life. The order names no indenture for Punch.'],
-      ['Victor and James Gregory', 'July 9, 1640 · a Dutchman and a Scot', 'Thirty stripes for each, and their terms of service extended.'],
-      ['Christopher Miller', 'July 22, 1640 · “a dutchman”', 'Thirty stripes, an R burned into his cheek, a year or more in shackles, and seven more years of service to the colony. The court reserved its harshest sentence for a European.'],
-      ['Emanuel', 'July 22, 1640 · “a negro of Mr Reginolds”', 'The same stripes, brand, and shackle, and no added service at all.']
-    ];
-    const bcTabs = bcData.map((c, i) => ({ label: c[1], onClick: () => this.setState({ bc: i }), ...tab(i === s.bc) }));
-    const jlTabs = jlData.map((c, i) => ({ label: c[0], onClick: () => this.setState({ jl: i }), ...tab(i === s.jl) }));
-    const kyData = [
-      ['1636', 'Her father, Thomas Key, an English planter, prepares to sail for England and places her with Humphrey Higginson for nine years. She had been christened, with Higginson as her godfather.'],
-      ['1655', 'Nine years became nearly twenty. She passed into the household of John Mottrom, and when Mottrom died the inventory of his estate listed six servants and five “Negroes” separately.'],
-      ['The suit', 'Key sued, on three grounds any Englishwoman could claim: her father had been free, she was a Christian, and her term had ended.'],
-      ['January 1656', 'A Northumberland County jury declared her free.'],
-      ['March 1656', 'The General Court, the same body that had sentenced John Punch, ruled against her.'],
-      ['The burgesses', 'A committee of burgesses then found for her: “by the Common Law the Child of a Woman slave begott by a free-man ought to bee free,” and she could “give a very good account of her fayth.”'],
-      ['July 21, 1656', 'The county court freed her, with the corn and clothes owed any servant at the end of a term. The same day, she and William Grinsted, who had carried her case, posted their banns.'],
-      ['1662', 'The General Assembly took up the question her case had raised and settled it by reversing English common law: “all children borne in this country shalbe held bond or free only according to the condition of the mother.”'],
-      ['1667', 'The Assembly closed her second door: “the conferring of baptisme doth not alter the condition of the person as to his bondage or freedome.” Paternity, faith, contract: every ground Elizabeth Key had won on had fallen within a decade.']
-    ];
-    const lwData = [
-      ['1640', 'The General Court sentenced “a dutchman,” “a Scotchman,” and “a negro”; every European carried a nation, and only the African carried a color. One court sentenced individual men; no statute yet required it.'],
-      ['1662', 'Condition. A statute made bondage hereditary through the mother: “all children borne in this country shalbe held bond or free only according to the condition of the mother.”'],
-      ['1667', 'A law that baptism could not free a slave: “the conferring of baptisme doth not alter the condition of the person as to his bondage or freedome.”'],
-      ['1669', 'Indemnity for a master who killed a slave “by the extremity of the correction.”'],
-      ['1691', 'Category. “Whatsoever English or other white man or woman being free shall intermarry with a negroe, mulatto, or Indian man or woman bond or free shall within three months after such marriage be banished and removed from this dominion forever.”'],
-      ['August 1705', 'Asked what the word “mulatto” meant, Attorney General Stevens Thompson declared himself “wholly unacquainted with the Appellations given to ye issue of such mixtures.” Fourteen years after writing the category into law, the colony’s chief legal officer could not say who belonged in it.'],
-      ['October 1705', 'Definition. “The child of an Indian and the child, grand child, or great grand child, of a negro shall be deemed, accounted, held and taken to be a mulatto.” Virginia defined the category in the same statute that barred it from power. That year a code also made enslavement the permanent condition of every non-Christian brought into the colony.']
-    ];
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
@@ -866,11 +1023,6 @@ class Component extends DCLogic {
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
       whRows, bbRows, chRows, riRows,
-      jnTabs: tlTabs(jnData, 'jn'), jnSel: sel(jnData, 'jn'),
-      bcTabs, bcSel: { date: bcData[s.bc][0], who: 'Step ' + (s.bc + 1) + ' of ' + bcData.length, title: bcData[s.bc][1], text: bcData[s.bc][2] },
-      jlTabs, jlSel: { date: jlData[s.jl][0], who: jlData[s.jl][1], text: jlData[s.jl][2] },
-      kyTabs: tlTabs(kyData, 'ky'), kySel: sel(kyData, 'ky'),
-      lwTabs: tlTabs(lwData, 'lw'), lwSel: sel(lwData, 'lw'),
       hasNotes: !!(d && d.notes && d.notes.length),
       noteGroups,
       fnShow: s.fn > 0, fnN: String(s.fn || ''), fnAria: 'Note ' + (s.fn || ''), fnText: (((d && d.notes) || []).find(x => x.n === s.fn) || { text: '' }).text,
