@@ -89,7 +89,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">12</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">8</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">11</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
@@ -209,22 +209,6 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </figure>
           </sc-if>
 
-          <sc-if value="{{ b.isArticles }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Articles at a glance</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ acTabs }}" as="ct" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ ct.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ ct.border }};background:{{ ct.bg }};color:{{ ct.color }}">{{ ct.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ acSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ acSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Fearing the abuse of power recently exhibited by their former sovereign, the Articles lacked the power to tax, regulate interstate commerce, and maintain a standing military.</div>
-            </div>
-          </sc-if>
-
           <sc-if value="{{ b.isDebt }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
               <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · The debts of victory</div>
@@ -259,66 +243,73 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </div>
           </sc-if>
 
-          <sc-if value="{{ b.isPlans }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Three plans for one government</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ pnTabs }}" as="nt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ nt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ nt.border }};background:{{ nt.bg }};color:{{ nt.color }}">{{ nt.label }}</button>
-                </sc-for>
+          <sc-if value="{{ b.isIx }}" hint-placeholder-val="{{ false }}">
+            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ pnSel.who }}</div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ pnSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ pnSel.text }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Under the compromise, each state’s representation in the House depended on its population. The question: whose population counted?</div>
-            </div>
-          </sc-if>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
-          <sc-if value="{{ b.isVote }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The vote on July 16, 1787</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ vtTabs }}" as="nt" hint-placeholder-count="5">
-                  <button type="button" onClick="{{ nt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ nt.border }};background:{{ nt.bg }};color:{{ nt.color }}">{{ nt.label }}</button>
-                </sc-for>
-              </div>
+              <sc-if value="{{ b.hasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ b.groups }}" as="g" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ g.headColor }}">{{ g.head }}</div>
+                      <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                        <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
+                            <sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ o.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
+                  <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;max-width:680px">{{ b.statusText }}</div>
+                </div>
+              </sc-if>
+
+
+              <sc-if value="{{ b.hasTiles }}" hint-placeholder-val="{{ false }}">
               <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px">
-                <sc-for list="{{ vtTiles }}" as="vs" hint-placeholder-count="13">
+                <sc-for list="{{ b.tiles }}" as="vs" hint-placeholder-count="13">
                   <div style="padding:12px 12px 10px;border-radius:12px;border:1px {{ vs.bstyle }} {{ vs.border }};background:{{ vs.bg }};opacity:{{ vs.op }};transition:opacity .3s ease;display:flex;flex-direction:column;gap:2px">
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:17px;line-height:1.15;color:{{ vs.color }}">{{ vs.name }}</div>
                     <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:{{ vs.color }};opacity:.8">{{ vs.word }}</div>
                   </div>
                 </sc-for>
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ vtSel.who }}</div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ vtSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ vtSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Source: James Madison’s notes for July 16, 1787. Each state cast one vote, decided by a majority of its delegates present.</div>
-            </div>
-          </sc-if>
-          <sc-if value="{{ b.isSeats }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · What the clause did to the House</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ sfTabs }}" as="nt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ nt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ nt.border }};background:{{ nt.bg }};color:{{ nt.color }}">{{ nt.label }}</button>
-                </sc-for>
-              </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasBars }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:14px">
               <div style="display:flex;flex-wrap:wrap;gap:32px">
                 <div style="display:flex;flex-direction:column;gap:2px">
-                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:44px;line-height:1;color:#c2653f">{{ sfSouth }}</div>
-                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">House seats, Delaware and south</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:44px;line-height:1;color:#c2653f">{{ b.bigA }}</div>
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ b.bigALabel }}</div>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:2px">
-                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:44px;line-height:1;color:#8ea4bb">{{ sfNorth }}</div>
-                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">House seats, all other states</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:44px;line-height:1;color:#8ea4bb">{{ b.bigB }}</div>
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ b.bigBLabel }}</div>
                 </div>
               </div>
-              <sc-for list="{{ sfRows }}" as="sw" hint-placeholder-count="7">
+              <sc-for list="{{ b.bars }}" as="sw" hint-placeholder-count="7">
                 <div style="display:flex;flex-direction:column;gap:6px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline">
                     <div style="font-family:'Newsreader',serif;font-size:17px;color:#dcd8d1">{{ sw.label }}</div>
@@ -327,74 +318,65 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
                   <div style="position:relative;height:12px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ sw.width }};min-width:3px;background:#c2653f;transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:26px;line-height:1.15;color:#efcf98">{{ sfSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ sfSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Seats figured from the 1790 census at the 1792 ratio of one seat per 33,000 people, dropping each state’s remainder; Maine counts with Massachusetts, as it did then. The three-fifths view reproduces the first apportionment of 105 seats.</div>
-            </div>
-          </sc-if>
-          <sc-if value="{{ b.isEmancip }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Emancipation, 1777–1804</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ emTabs }}" as="et" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ et.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ et.border }};background:{{ et.bg }};color:{{ et.color }}">{{ et.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ emSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ emSel.text }}</div>
-              </div>
-            </div>
-          </sc-if>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isClauses }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The word that isn’t there</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ clTabs }}" as="lt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ lt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ lt.border }};background:{{ lt.bg }};color:{{ lt.color }}">{{ lt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ clSel.who }}</div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ clSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ clSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Wherever the text touches the enslaved, it calls them “persons.”</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasSource }}" hint-placeholder-val="{{ false }}">
+                <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">{{ b.source }}</div>
+              </sc-if>
 
-          <sc-if value="{{ b.isWitness }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Three witnesses</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ wtTabs }}" as="wt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ wt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ wt.border }};background:{{ wt.bg }};color:{{ wt.color }}">{{ wt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ wtSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ wtSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">When slaveholders wanted constitutional protection for slavery without ambiguity, they knew exactly how to write it.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
+                    <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
+                      <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isRatify }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The road to ratification, 1787–1791</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ rtTabs }}" as="rt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ rt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ rt.border }};background:{{ rt.bg }};color:{{ rt.color }}">{{ rt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ rtSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ rtSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Everyone knew that unless New York and Virginia embraced the Constitution, it had no hope of ever working.</div>
+              <sc-if value="{{ b.hasTimeline }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px solid #2c2f36;padding-top:14px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">{{ b.tlHead }}</div>
+                  <sc-for list="{{ b.tl }}" as="t" hint-placeholder-count="5">
+                    <div style="display:grid;grid-template-columns:minmax(96px,120px) 1fr;gap:4px 16px;align-items:baseline">
+                      <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#c8c4bc;font-variant-numeric:tabular-nums">{{ t.date }}</div>
+                      <div style="border-left:3px solid {{ t.color }};padding-left:12px;display:flex;flex-direction:column;gap:2px">
+                        <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ t.color }}">{{ t.track }}</span>
+                        <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.5;color:#dcd8d1">{{ t.text }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-for list="{{ b.notes }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ n.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ n.color }}">{{ n.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ n.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
+
+              <sc-if value="{{ b.hasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ b.challenge }}</div>
+                  <textarea aria-label="{{ b.challenge }}" value="{{ b.chVal }}" onChange="{{ b.chChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Your answer is saved in this browser only.</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ b.btns }}" as="bt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ bt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ bt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
 
@@ -558,7 +540,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, ac: 0, pn: 2, vt: 0, sf: 1, em: 0, cl: 0, wt: 0, rt: 0, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
+  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, vtG: '', vtC: {}, sfS: '', sfNo: '', sfI: 1, sfGain: '', wtI: 0, wtR: '', rtI: 0, rtG: '', rtP: '', fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch10-notes') || '{}') }); } catch (e) {}
@@ -799,19 +781,176 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+    // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
+    const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
+    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
+    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    // 1. The vote on July 16, 1787: call every state, then see Madison's count.
+    const VT = [['Massachusetts', 'split'], ['Connecticut', 'yes'], ['New Jersey', 'yes'], ['Pennsylvania', 'no'], ['Delaware', 'yes'], ['Maryland', 'yes'], ['Virginia', 'no'], ['North Carolina', 'yes'], ['South Carolina', 'no'], ['Georgia', 'no'], ['New York', 'out'], ['New Hampshire', 'out'], ['Rhode Island', 'out']];
+    const VTW = { yes: 'Yes', no: 'No', split: 'Divided', out: 'Not voting' };
+    const VTST = { yes: { bg: 'rgba(239,207,152,.22)', border: '#efcf98', color: '#efcf98' }, no: { bg: 'rgba(194,101,63,.22)', border: '#c2653f', color: '#e59b7d' }, split: { bg: 'linear-gradient(90deg,rgba(239,207,152,.22) 50%,rgba(194,101,63,.22) 50%)', border: '#a3a7ae', color: '#dcd8d1' }, out: { bg: 'transparent', border: '#4a4e56', color: '#8c9199' } };
+    const vtG = s.vtG || '', vtC = s.vtC || {}, vtN = VT.filter(x => vtC[x[0]]).length, vtAll = vtN === VT.length;
+    const vtNext = (VT.find(x => !vtC[x[0]]) || VT[0])[0];
+    const vtTiles = VT.map(([n, k]) => {
+      const called = !!vtC[n], st = called ? VTST[k] : { bg: 'transparent', border: '#2c2f36', color: '#8c9199' };
+      return { name: n, word: called ? VTW[k] + (vtC[n] === k ? ' ✓' : '') : '—', bg: st.bg, border: st.border, color: st.color, bstyle: called && k === 'out' ? 'dashed' : called ? 'solid' : 'dashed', op: called ? 1 : 0.5 };
+    });
+    const vtGroups = [];
+    if (!vtG) vtGroups.push({ head: 'Guess first · how did the thirteen states split?', headColor: IXB, hasNote: true, note: 'The Connecticut Compromise gave every state an equal vote in the second house. Guess the result before you call the roll.', minW: '180px', opts: [
+      ixOpt('It passed easily', '', false, () => this.setState({ vtG: 'easy' })),
+      ixOpt('It passed by a single state', '', false, () => this.setState({ vtG: 'one' })),
+      ixOpt('It failed', '', false, () => this.setState({ vtG: 'fail' }))] });
+    else if (!vtAll) vtGroups.push({ head: 'Call the roll · ' + vtNext + ' (' + (vtN + 1) + ' of 13)', headColor: IXG, hasNote: true, note: 'Each state cast one vote, decided by a majority of its delegates present. Call it, then see what Madison’s notes record.', minW: '150px', opts: ['yes', 'no', 'split', 'out'].map(k => ixOpt(VTW[k], '', false, () => this.setState({ vtC: { ...vtC, [vtNext]: k } }))) });
+    const vtRight = VT.filter(x => vtC[x[0]] === x[1]).length;
+    const vtNotes = [];
+    if (vtAll) {
+      vtNotes.push(ixNote('r', 'Yes · 5 — Connecticut, New Jersey, Delaware, Maryland, North Carolina. The plan gave every state an equal vote in the second house. North Carolina’s delegation carried its vote for the compromise over Richard Dobbs Spaight’s no.'));
+      vtNotes.push(ixNote('r', 'No · 4 — Pennsylvania, Virginia, South Carolina, Georgia. These four states voted against equal votes in the second house. The compromise passed anyway.'));
+      vtNotes.push(ixNote('r', 'Divided · 1 — Massachusetts. Caleb Strong voted yes, but the delegation split, and a divided state counted for neither side.'));
+      vtNotes.push(ixNote('r', 'Not voting · 3 — New York, New Hampshire, Rhode Island. New York’s delegation lost its majority when Robert Yates and John Lansing left on July 10. New Hampshire’s delegates did not arrive until July 23. Rhode Island never sent anyone.'));
+    }
+    vtNotes.push(ixNote('s', 'Calling the roll yourself is the activity’s device. Every vote, state and figure is from Madison’s notes.'));
+    const VOTE = ixBase({
+      kicker: 'Interactive · The vote on July 16, 1787', title: 'Call the roll', question: 'How much of the Constitution rests on a single state’s vote?',
+      intro: 'Guess the result, then call each state in turn and compare your call with the record.',
+      hasChoices: vtGroups.length > 0, groups: vtGroups,
+      hasStatus: true, statusColor: IXG,
+      statusHead: vtAll ? 'The count' : (vtG ? 'Called ' + vtN + ' of 13' : 'July 16, 1787'),
+      statusText: vtAll ? 'Five states voted yes, four voted no, and one was divided. The convention adopted the Connecticut Compromise by a single state. Three states were not in the room to vote. You called ' + vtRight + ' of 13 as Madison recorded them.' : (vtG ? 'Call every state to see Madison’s count.' : 'Make your guess above to open the roll.'),
+      hasTiles: !!vtG, tiles: vtTiles,
+      hasSource: true, source: 'Source: James Madison’s notes for July 16, 1787. Each state cast one vote, decided by a majority of its delegates present.',
+      notes: vtNotes,
+      hasButtons: !!(vtG || vtN), btns: [{ label: 'Start over', onClick: () => this.setState({ vtG: '', vtC: {} }) }]
+    });
+
+    // 2. What the clause did to the House: predict the positions, then count the seats.
+    const SFCEN = { 'Delaware': [46310, 3899, 8887], 'Maryland': [208649, 8043, 103036], 'Virginia': [442117, 12866, 292627], 'Kentucky': [61133, 114, 12430], 'North Carolina': [288204, 4975, 100572], 'South Carolina': [140178, 1801, 107094], 'Georgia': [52886, 398, 29264] };
+    const SFNORTH = [[85268, 255, 16], [141097, 630, 158], [469326, 6001, 0], [64470, 3407, 948], [232374, 2808, 2764], [314142, 4654, 21324], [169954, 2762, 11423], [424099, 6537, 3737]];
+    const SF = [
+      { tab: 'Not counted', date: 'If no enslaved person had counted', text: 'Virginia would have held 13 seats, not 19. The southern states together would have held 34 of 90.' },
+      { tab: 'Three-fifths', date: 'The compromise the Constitution adopted', text: 'Virginia held 19 seats. The southern states held 48 of 105, 14 more than if the enslaved had not counted. New York gained one seat from its own 21,324 enslaved people.' },
+      { tab: 'Counted in full', date: 'What southern delegates first argued for', text: 'Virginia would have held 22 seats, and the southern states 54 of 111.' }
+    ];
+    const SFFAC = [0, 0.6, 1];
+    const sfS = s.sfS || '', sfNo = s.sfNo || '', sfI = s.sfI === undefined ? 1 : s.sfI, sfGain = s.sfGain || '';
+    const sfPicked = !!(sfS && sfNo);
+    const sfSeats = c => Math.floor((c[0] + c[1] + SFFAC[sfI] * c[2]) / 33000);
+    const sfRaw = Object.keys(SFCEN).map(n => [n, sfSeats(SFCEN[n])]).sort((a, b) => b[1] - a[1]);
+    const sfSouthN = sfRaw.reduce((t, r) => t + r[1], 0), sfNorthN = SFNORTH.reduce((t, c) => t + sfSeats(c), 0);
+    const sfBars = sfRaw.map(r => ({ label: r[0], value: r[1], width: (r[1] / 22 * 100) + '%' }));
+    const sfOpt = (key, val) => SF.map((x, i) => ixOpt(x.tab, '', s[key] === String(i), () => this.setState({ [key]: String(i) })));
+    const sfGroups = [];
+    if (!sfPicked) {
+      sfGroups.push({ head: 'Predict first · which rule did the southern delegates want?', headColor: IXB, hasNote: true, note: 'Representation in the House would be figured from population. Each side had a rule it preferred.', minW: '150px', opts: sfOpt('sfS') });
+      sfGroups.push({ head: 'And the northern delegates?', headColor: IXB, hasNote: false, note: '', minW: '150px', opts: sfOpt('sfNo') });
+    } else {
+      sfGroups.push({ head: 'The three views', headColor: IXG, hasNote: false, note: '', minW: '150px', opts: SF.map((x, i) => ixOpt(x.tab, '', sfI === i, () => this.setState({ sfI: i }))) });
+      sfGroups.push({ head: 'Guess · how many seats did the three-fifths rule add for the southern states?', headColor: IXB, hasNote: true, note: 'Compare the three-fifths count with the count in which no enslaved person was included.', minW: '140px', opts: [
+        ixOpt('None', '', sfGain === '0', () => this.setState({ sfGain: '0' })),
+        ixOpt('14 more', '', sfGain === '14', () => this.setState({ sfGain: '14' })),
+        ixOpt('30 more', '', sfGain === '30', () => this.setState({ sfGain: '30' }))] });
+    }
+    const sfNotes = [];
+    if (sfPicked && sfGain) sfNotes.push(ixNote('r', 'The southern states held 48 of 105, 14 more than if the enslaved had not counted.'));
+    sfNotes.push(ixNote('s', 'The predictions and the three answers are the activity’s. Every seat count is figured from the census.'));
+    const SEATS = ixBase({
+      kicker: 'Interactive · What the clause did to the House', title: 'Count the seats three ways', question: 'What is a compromise worth when you can count it in seats?',
+      intro: 'Say what each side wanted, then switch between the three counting rules and read the seats.',
+      hasChoices: true, groups: sfGroups,
+      hasStatus: sfPicked, statusColor: IXG, statusHead: sfPicked ? SF[sfI].date : '',
+      statusText: sfPicked ? SF[sfI].text : '',
+      hasBars: sfPicked, bars: sfBars, bigA: sfSouthN, bigALabel: 'House seats, Delaware and south', bigB: sfNorthN, bigBLabel: 'House seats, all other states',
+      hasSource: sfPicked, source: 'Seats figured from the 1790 census at the 1792 ratio of one seat per 33,000 people, dropping each state’s remainder; Maine counts with Massachusetts, as it did then. The three-fifths view reproduces the first apportionment of 105 seats.',
+      notes: sfNotes,
+      ...(sfPicked && sfGain ? ixChallenge('ix-sf', 'The clause is often described as counting a person as three-fifths of a person. Looking at the seat counts, whose power did it actually measure, and what would a fair rule have looked like?') : {}),
+      hasButtons: !!(sfS || sfNo || sfGain), btns: [{ label: 'Start over', onClick: () => this.setState({ sfS: '', sfNo: '', sfI: 1, sfGain: '' }) }]
+    });
+
+    // 3. Three witnesses: two readings, a ruling, and the third witness.
+    const WT = [
+      { tab: 'Lincoln', date: 'Lincoln', text: 'Lincoln read the concealment as shame and fear at once. The thing was “hid away, in the constitution, just as an afflicted man hides away a wen or a cancer, which he dares not cut out at once, lest he bleed to death.”' },
+      { tab: 'Douglass', date: 'Douglass', text: 'Frederick Douglass, who had every reason to read the document against itself, reached a different conclusion. He insisted that the “language of the law must be construed strictly in favor of justice and liberty” and argued that no clause, properly read, required the Constitution to protect slavery.' },
+      { tab: 'The Confederacy, 1861', date: 'The Confederacy, 1861', text: 'In 1861, the Confederacy wrote its own constitution, copying the United States Constitution almost word for word in many respects, but making explicit what the original had left unnamed: it guaranteed “the institution of negro slavery” in plain language.' }
+    ];
+    const wtI = s.wtI || 0, wtR = s.wtR || '';
+    const wtCur = WT[wtI], wtWait = wtI === 2 && !wtR;
+    const wtGroups = [ixSteps(WT, wtI, k => this.setState({ wtI: k }))];
+    if (wtI === 2) wtGroups.push({ head: 'Rule first · which reading do you find stronger?', headColor: IXB, hasNote: true, note: 'Lincoln read the silence as concealment. Douglass read it as room to argue for liberty. Rule before the third witness speaks.', minW: '170px', opts: [
+      ixOpt('Lincoln’s', '', wtR === 'l', () => this.setState({ wtR: 'l' })),
+      ixOpt('Douglass’s', '', wtR === 'd', () => this.setState({ wtR: 'd' }))] });
+    const wtNotes = [];
+    if (wtI === 0) wtNotes.push(ixNote('r', 'Search the Constitution for “Black,” “white,” “slave,” or “slavery,” and every search comes back empty. Wherever the text touches the enslaved, it calls them “persons.”'));
+    if (wtI === 2 && wtR) {
+      wtNotes.push(ixNote('s', 'Your ruling is part of the activity and changes nothing about the record.'));
+      wtNotes.push(ixNote('r', 'When slaveholders wanted constitutional protection for slavery without ambiguity, they knew exactly how to write it.'));
+      wtNotes.push(ixNote('i', 'The Confederacy’s wording does not, by itself, settle every question about the intentions of the framers in 1787.'));
+    }
+    const wtBtns = [];
+    if (!wtWait && wtI < WT.length - 1) wtBtns.push({ label: 'Next: ' + WT[wtI + 1].tab + ' →', onClick: () => this.setState({ wtI: wtI + 1 }) });
+    if (wtI > 0) wtBtns.push({ label: '← Go back', onClick: () => this.setState({ wtI: wtI - 1 }) });
+    if (wtI > 0 || wtR) wtBtns.push({ label: 'Start over', onClick: () => this.setState({ wtI: 0, wtR: '' }) });
+    const WITNESS = ixBase({
+      kicker: 'Interactive · Three witnesses', title: 'What the silence meant', question: 'What does a document prove by the words it refuses to use?',
+      intro: 'Read the first two witnesses, rule between them, and then hear the third.',
+      hasChoices: true, groups: wtGroups,
+      hasStatus: true, statusColor: IXG, statusHead: wtCur.date,
+      statusText: wtWait ? 'Make your ruling above to hear the third witness.' : wtCur.text,
+      notes: wtNotes,
+      ...(wtI === WT.length - 1 && wtR ? ixChallenge('ix-wt', 'The Confederacy wrote plainly what the framers left unnamed. What does that tell you about 1787, and what does it not tell you?') : {}),
+      hasButtons: wtBtns.length > 0, btns: wtBtns
+    });
+
+    // 4. The road to ratification, 1787-1791.
+    const RT = [
+      { tab: 'September 17, 1787', date: 'September 17, 1787', text: 'On September 17, 1787, the convention adjourned, deciding that 9 of the 13 states were needed to ratify the new constitution.' },
+      { tab: 'Four months later', date: 'Four months later', text: 'Five states had ratified the Constitution.' },
+      { tab: 'June 21, 1788', date: 'June 21, 1788', text: 'The necessary number of states had ratified, while New York and Virginia remained in a highly contested debate.' },
+      { tab: 'Four days later', date: 'Four days later', text: 'Virginia, with Washington’s strong encouragement, agreed to the Constitution.' },
+      { tab: '1791', date: '1791', text: 'The first ten amendments, the Bill of Rights, became official.' }
+    ];
+    const rtI = s.rtI || 0, rtG = s.rtG || '', rtP = s.rtP || '';
+    const rtCur = RT[rtI], rtWait = (rtI === 0 && !rtG) || (rtI === 3 && !rtP);
+    const rtGroups = [ixSteps(RT, rtI, k => this.setState({ rtI: k }))];
+    if (rtI === 0) rtGroups.push({ head: 'Guess first · how many of the 13 states were needed?', headColor: IXB, hasNote: true, note: 'The delegates had to set the bar for their own document. Guess it before you read it.', minW: '130px', opts: [
+      ixOpt('7', '', rtG === '7', () => this.setState({ rtG: '7' })),
+      ixOpt('9', '', rtG === '9', () => this.setState({ rtG: '9' })),
+      ixOpt('All 13', '', rtG === '13', () => this.setState({ rtG: '13' }))] });
+    if (rtI === 3) rtGroups.push({ head: 'Decide first · which two states could it not work without?', headColor: IXB, hasNote: true, note: 'Nine states had ratified, and the Constitution was in force. Two states were still out, and everyone knew the plan needed them.', minW: '190px', opts: [
+      ixOpt('Massachusetts and Pennsylvania', '', rtP === 'mp', () => this.setState({ rtP: 'mp' })),
+      ixOpt('New York and Virginia', '', rtP === 'nv', () => this.setState({ rtP: 'nv' })),
+      ixOpt('North Carolina and Rhode Island', '', rtP === 'nr', () => this.setState({ rtP: 'nr' }))] });
+    const rtNotes = [];
+    if (rtI === 3 && rtP) rtNotes.push(ixNote('r', 'Virginia, New York, North Carolina, and Rhode Island left the convention opposed to the new plan, and everyone knew that unless New York and Virginia embraced the Constitution, it had no hope of ever working.'));
+    if (rtI === 0 || rtI === 3) rtNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The dates and the answers are the chapter’s.'));
+    const rtBtns = [];
+    if (!rtWait && rtI < RT.length - 1) rtBtns.push({ label: 'Next: ' + RT[rtI + 1].tab + ' →', onClick: () => this.setState({ rtI: rtI + 1 }) });
+    if (rtI > 0) rtBtns.push({ label: '← Go back', onClick: () => this.setState({ rtI: rtI - 1 }) });
+    if (rtI > 0 || rtG || rtP) rtBtns.push({ label: 'Start over', onClick: () => this.setState({ rtI: 0, rtG: '', rtP: '' }) });
+    const RATIFY = ixBase({
+      kicker: 'Interactive · The road to ratification, 1787–1791', title: 'Nine states and four years', question: 'How close did the Constitution come to never taking effect?',
+      intro: 'Step through the four years. Two steps ask you to decide before the chapter answers.',
+      hasChoices: true, groups: rtGroups,
+      hasStatus: true, statusColor: IXG, statusHead: rtCur.date,
+      statusText: rtWait ? 'Make your choice above to see the chapter’s answer.' : rtCur.text,
+      notes: rtNotes,
+      hasButtons: rtBtns.length > 0, btns: rtBtns
+    });
+
     const inserts = {
-      'The Articles of Confederation': { 0: [F.articles], 7: [{ isArticles: true }] },
+      'The Articles of Confederation': { 0: [F.articles] },
       'The Price of Victory': { 2: [{ isDebt: true }] },
       'Newburgh': { 2: [F.newburgh] },
       'Shays’ Rebellion': { 0: [F.shays] },
       'The Road to Philadelphia': { 0: [F.road] },
       'Philadelphia, May 1787': { 4: [F.crest] },
       'New Men': { 0: [{ isDelegates: true }] },
-      'The Great Compromise': { 0: [{ isPlans: true }, { isVote: true }] },
-      'Three-Fifths': { 0: [F.threefifths], 1: [{ isSeats: true }, F.census] },
-      'Emancipation': { 0: [{ isEmancip: true }] },
-      'The Word That Isn’t There': { 0: [F.constitution, { isClauses: true }], 2: [{ isWitness: true }] },
-      'The Campaign': { 0: [{ isRatify: true }] },
+      'The Great Compromise': { 0: [VOTE] },
+      'Three-Fifths': { 0: [F.threefifths], 1: [SEATS, F.census] },
+      'The Word That Isn’t There': { 0: [F.constitution], 2: [WITNESS] },
+      'The Campaign': { 0: [RATIFY] },
       'The Case Against': { 7: [F.pillars, { isPress: true }] },
       'The Bill of Rights': { 1: [F.bill], 2: [F.chair] }
     };
@@ -838,71 +977,6 @@ class Component extends DCLogic {
     const dbRows = barRows([['National government, domestic debt', 42, 'about $42 million', R], ['State governments, mostly war debts', 25, 'about $25 million', B], ['National government, foreign debt', 12, 'about $12 million', G]], 42);
     const dlRows = barRows([['Took part in the convention', 55, 'fifty-five', G], ['Signed the Constitution', 39, 'thirty-nine', G], ['Attended every session', 33, 'thirty-three', B], ['Owned enslaved people', 25, 'twenty-five', R], ['Had served in the War for Independence', 22, 'twenty-two', B], ['Had signed the Declaration of Independence', 8, 'eight', B]], 55);
     const prRows = barRows([['Newspapers in circulation', 100, 'near 100', B], ['Sided with ratification', 88, '88', G]], 100);
-    const vtList = [['Massachusetts', 'split'], ['Connecticut', 'yes'], ['New Jersey', 'yes'], ['Pennsylvania', 'no'], ['Delaware', 'yes'], ['Maryland', 'yes'], ['Virginia', 'no'], ['North Carolina', 'yes'], ['South Carolina', 'no'], ['Georgia', 'no'], ['New York', 'out'], ['New Hampshire', 'out'], ['Rhode Island', 'out']];
-    const vtData = [
-      ['The count', 'Madison’s notes, July 16', 'Five states voted yes, four voted no, and one was divided. The convention adopted the Connecticut Compromise by a single state. Three states were not in the room to vote.'],
-      ['Yes · 5', 'Connecticut, New Jersey, Delaware, Maryland, North Carolina', 'The plan gave every state an equal vote in the second house. North Carolina’s delegation carried its vote for the compromise over Richard Dobbs Spaight’s no.'],
-      ['No · 4', 'Pennsylvania, Virginia, South Carolina, Georgia', 'These four states voted against equal votes in the second house. The compromise passed anyway.'],
-      ['Divided · 1', 'Massachusetts', 'Caleb Strong voted yes, but the delegation split, and a divided state counted for neither side.'],
-      ['Not voting · 3', 'New York, New Hampshire, Rhode Island', 'New York’s delegation lost its majority when Robert Yates and John Lansing left on July 10. New Hampshire’s delegates did not arrive until July 23. Rhode Island never sent anyone.']
-    ];
-    const vtKind = [null, 'yes', 'no', 'split', 'out'];
-    const vtTiles = vtList.map(([n, k]) => {
-      const on = !vtKind[s.vt] || vtKind[s.vt] === k;
-      const st = { yes: { bg: 'rgba(239,207,152,.22)', border: '#efcf98', color: '#efcf98', word: 'Yes' }, no: { bg: 'rgba(194,101,63,.22)', border: '#c2653f', color: '#e59b7d', word: 'No' }, split: { bg: 'linear-gradient(90deg,rgba(239,207,152,.22) 50%,rgba(194,101,63,.22) 50%)', border: '#a3a7ae', color: '#dcd8d1', word: 'Divided' }, out: { bg: 'transparent', border: '#4a4e56', color: '#8c9199', word: 'Not voting' } }[k];
-      return { name: n, word: st.word, bg: st.bg, border: st.border, color: st.color, bstyle: k === 'out' ? 'dashed' : 'solid', op: on ? 1 : 0.28 };
-    });
-    const sfCen = { 'Delaware': [46310, 3899, 8887], 'Maryland': [208649, 8043, 103036], 'Virginia': [442117, 12866, 292627], 'Kentucky': [61133, 114, 12430], 'North Carolina': [288204, 4975, 100572], 'South Carolina': [140178, 1801, 107094], 'Georgia': [52886, 398, 29264] };
-    const sfNorthCen = [[85268, 255, 16], [141097, 630, 158], [469326, 6001, 0], [64470, 3407, 948], [232374, 2808, 2764], [314142, 4654, 21324], [169954, 2762, 11423], [424099, 6537, 3737]];
-    const sfData = [
-      ['Not counted', 'If no enslaved person had counted', 'Virginia would have held 13 seats, not 19. The southern states together would have held 34 of 90.'],
-      ['Three-fifths', 'The compromise the Constitution adopted', 'Virginia held 19 seats. The southern states held 48 of 105, 14 more than if the enslaved had not counted. New York gained one seat from its own 21,324 enslaved people.'],
-      ['Counted in full', 'What southern delegates first argued for', 'Virginia would have held 22 seats, and the southern states 54 of 111.']
-    ];
-    const sfFac = [0, 0.6, 1];
-    const sfSeats = (c) => Math.floor((c[0] + c[1] + sfFac[s.sf] * c[2]) / 33000);
-    const sfRowsRaw = Object.keys(sfCen).map(n => [n, sfSeats(sfCen[n])]).sort((a, b) => b[1] - a[1]);
-    const sfSouthN = sfRowsRaw.reduce((t, r) => t + r[1], 0);
-    const sfNorthN = sfNorthCen.reduce((t, c) => t + sfSeats(c), 0);
-    const sfRows = sfRowsRaw.map(r => ({ label: r[0], value: r[1], width: (r[1] / 22 * 100) + '%' }));
-    const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
-    const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
-    const selW = (data, key) => ({ date: data[s[key]][0], who: data[s[key]][1], text: data[s[key]][2] });
-    const acData = [
-      ['One state, one vote', 'Each state had one vote, regardless of its size. Delaware had as much power as Virginia.'],
-      ['New laws', 'Major legislation required 9 of the 13 states to agree.'],
-      ['Amendments', 'Any change to the Articles themselves required all 13 states (13/13).'],
-      ['No executive, no courts', '“The United States in Congress Assembled” relied on the states to enforce its laws, as an executive was viewed as too similar to a monarch.'],
-      ['What it could not do', 'Tax, regulate interstate commerce, or maintain a standing military.']
-    ];
-    const pnData = [
-      ['Virginia Plan', 'Edmund Randolph, May 29 · James Madison’s design', 'Three branches. A two-house legislature, both houses apportioned by population or financial contributions, and a national veto over state laws.'],
-      ['New Jersey Plan', 'William Paterson', 'One house, with equal representation for each state. Federal power to levy taxes, regulate commerce, conduct foreign business, and form a standing army.'],
-      ['Great Compromise', 'Roger Sherman of Connecticut, July 16', 'Two houses: the House of Representatives by state population, the Senate by equal representation. A strong executive, with the Electoral College as part of the bargain.']
-    ];
-    const emData = [
-      ['1777', 'Vermont became the first state to abolish slavery in its state constitution.'],
-      ['1782', 'Virginia made it lawful for slave owners to free their “property” by private act.'],
-      ['1787', 'The Northwest Ordinance banned slavery in the Northwest Territory.'],
-      ['By 1804', 'Six other states had declared slavery illegal. Virginia, North Carolina, South Carolina, and Georgia remained economically and politically attached to the institution.']
-    ];
-    const clData = [
-      ['Three-fifths', 'Article I, Section 2, Clause 3', '“other persons”'],
-      ['Slave trade', 'Article I, Section 9, Clause 1', '“such persons as any of the states now existing shall think proper to admit”'],
-      ['Fugitives', 'Article IV, Section 2, Clause 3', 'a “person held to service or labor in one state, under the laws thereof”']
-    ];
-    const wtData = [
-      ['Lincoln', 'The thing was “hid away, in the constitution, just as an afflicted man hides away a wen or a cancer, which he dares not cut out at once, lest he bleed to death.”'],
-      ['Douglass', 'The “language of the law must be construed strictly in favor of justice and liberty.” No clause, properly read, required the Constitution to protect slavery.'],
-      ['The Confederacy, 1861', 'Copied the Constitution almost word for word in many respects, but guaranteed “the institution of negro slavery” in plain language.']
-    ];
-    const rtData = [
-      ['September 17, 1787', 'The convention adjourned, deciding that 9 of the 13 states were needed to ratify.'],
-      ['Four months later', 'Five states had ratified the Constitution.'],
-      ['June 21, 1788', 'The necessary number of states had ratified, while New York and Virginia remained in a highly contested debate.'],
-      ['Four days later', 'Virginia, with Washington’s strong encouragement, agreed to the Constitution.'],
-      ['1791', 'The first ten amendments, the Bill of Rights, became official.']
-    ];
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
@@ -964,14 +1038,6 @@ class Component extends DCLogic {
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
       dbRows, dlRows, prRows,
-      acTabs: tlTabs(acData, 'ac'), acSel: sel(acData, 'ac'),
-      pnTabs: tlTabs(pnData, 'pn'), pnSel: selW(pnData, 'pn'),
-      vtTabs: tlTabs(vtData, 'vt'), vtSel: selW(vtData, 'vt'), vtTiles,
-      sfTabs: tlTabs(sfData, 'sf'), sfSel: selW(sfData, 'sf'), sfRows, sfSouth: sfSouthN, sfNorth: sfNorthN,
-      emTabs: tlTabs(emData, 'em'), emSel: sel(emData, 'em'),
-      clTabs: tlTabs(clData, 'cl'), clSel: selW(clData, 'cl'),
-      wtTabs: tlTabs(wtData, 'wt'), wtSel: sel(wtData, 'wt'),
-      rtTabs: tlTabs(rtData, 'rt'), rtSel: sel(rtData, 'rt'),
       hasNotes: !!(d && d.notes && d.notes.length),
       noteGroups,
       fnShow: s.fn > 0, fnN: String(s.fn || ''), fnAria: 'Note ' + (s.fn || ''), fnText: (((d && d.notes) || []).find(x => x.n === s.fn) || { text: '' }).text,
