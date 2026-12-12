@@ -91,7 +91,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">8</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">5</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">9</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
@@ -212,140 +212,109 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </figure>
           </sc-if>
 
-          <sc-if value="{{ b.isSpainTl }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Spain in the borderlands, 1513–1680</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ spTabs }}" as="st" hint-placeholder-count="3">
-                  <button type="button" class="sp-yr" onClick="{{ st.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ st.border }};background:{{ st.bg }};color:{{ st.color }}">{{ st.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ spSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ spSel.text }}</div>
-              </div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isCycle }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · How the trade fed the Mourning Wars</div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
-                <sc-for list="{{ cySteps }}" as="cs" hint-placeholder-count="6">
-                  <button type="button" onClick="{{ cs.onClick }}" style="text-align:left;padding:14px 16px;border-radius:14px;cursor:pointer;border:1px solid {{ cs.border }};background:{{ cs.bg }};color:{{ cs.color }};display:flex;flex-direction:column;gap:6px">
-                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase">{{ cs.n }}</span>
-                    <span style="font-family:'Playfair Display',serif;font-weight:500;font-size:18px;line-height:1.15">{{ cs.name }}</span>
-                  </button>
-                </sc-for>
-              </div>
-              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">{{ cySel.text }}</div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap">
-                <button type="button" onClick="{{ cyNext }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 16px;border-radius:999px;cursor:pointer;border:1px solid #efcf98;background:transparent;color:#efcf98">{{ cyNextLabel }}</button>
-              </div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isColony }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · So few, against so many</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ cpTabs }}" as="cp" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ cp.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ cp.border }};background:{{ cp.bg }};color:{{ cp.color }}">{{ cp.label }}</button>
-                </sc-for>
-              </div>
-              <sc-for list="{{ cpRows }}" as="cw" hint-placeholder-count="3">
-                <div style="display:flex;flex-direction:column;gap:10px">
-                  <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
-                    <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ cw.label }}</div>
-                    <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ cw.color }}">{{ cw.value }}</div>
-                  </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ cw.width }};min-width:3px;background:{{ cw.color }};transition:width .5s ease"></div></div>
-                </div>
-              </sc-for>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">{{ cpNote }}</div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isManhattan }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Sixty guilders, two calculations</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ mhTabs }}" as="mt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ mt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ mt.border }};background:{{ mt.bg }};color:{{ mt.color }}">{{ mt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">Sixty guilders of 1626, reckoned as</div>
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(40px,6vw,64px);line-height:1;color:#efcf98">{{ mhSel.value }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ mhSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The only evidence is a letter of 1626: “They have purchased the Island Manhattes from the Indians for the value of 60 guilders. It is 11,000 morgens in size.” There is no title deed.</div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isArmada }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The fleets of 1588</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ arTabs }}" as="at" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ at.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ at.border }};background:{{ at.bg }};color:{{ at.color }}">{{ at.label }}</button>
-                </sc-for>
-              </div>
-              <sc-for list="{{ arRows }}" as="aw" hint-placeholder-count="3">
-                <div style="display:flex;flex-direction:column;gap:10px">
-                  <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
-                    <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ aw.label }}</div>
-                    <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ aw.color }}">{{ aw.value }}</div>
-                  </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ aw.width }};min-width:3px;background:{{ aw.color }};transition:width .5s ease"></div></div>
-                </div>
-              </sc-for>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">On August 8, at the Battle of Gravelines, the smaller, faster English navy, with the fortunate aid of a terrible storm, decisively defeated the Armada.</div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isGrants }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Virginia Company’s two grants, 1606</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ grTabs }}" as="gt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ gt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ gt.border }};background:{{ gt.bg }};color:{{ gt.color }}">{{ gt.label }}</button>
-                </sc-for>
-              </div>
+          <sc-if value="{{ b.isIx }}" hint-placeholder-val="{{ false }}">
+            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
               <div style="display:flex;flex-direction:column;gap:8px">
-                <div style="position:relative;height:56px">
-                  <sc-for list="{{ grBands }}" as="gb" hint-placeholder-count="2">
-                    <div style="position:absolute;left:{{ gb.left }};width:{{ gb.width }};top:{{ gb.top }};height:22px;border-radius:11px;background:{{ gb.bg }};border:1px solid {{ gb.line }};display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-size:12px;color:{{ gb.text }};white-space:nowrap;overflow:hidden">{{ gb.label }}</div>
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+              </div>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
+
+              <sc-if value="{{ b.hasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ b.groups }}" as="g" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ g.headColor }}">{{ g.head }}</div>
+                      <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                        <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
+                            <sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ o.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
                   </sc-for>
                 </div>
-                <div style="position:relative;height:18px;border-top:1px solid #4a4e57">
-                  <sc-for list="{{ grTicks }}" as="gk" hint-placeholder-count="0">
-                    <div style="position:absolute;left:{{ gk.left }};top:4px;transform:translateX(-50%);font-family:'Inter',sans-serif;font-size:12px;color:#8c9199">{{ gk.label }}</div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
+                  <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;max-width:680px">{{ b.statusText }}</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
+                    <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
+                      <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasTimeline }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px solid #2c2f36;padding-top:14px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">{{ b.tlHead }}</div>
+                  <sc-for list="{{ b.tl }}" as="t" hint-placeholder-count="5">
+                    <div style="display:grid;grid-template-columns:minmax(96px,120px) 1fr;gap:4px 16px;align-items:baseline">
+                      <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#c8c4bc;font-variant-numeric:tabular-nums">{{ t.date }}</div>
+                      <div style="border-left:3px solid {{ t.color }};padding-left:12px;display:flex;flex-direction:column;gap:2px">
+                        <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ t.color }}">{{ t.track }}</span>
+                        <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.5;color:#dcd8d1">{{ t.text }}</span>
+                      </div>
+                    </div>
                   </sc-for>
                 </div>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ grSel.head }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ grSel.text }}</div>
-              </div>
+              </sc-if>
+
+              <sc-for list="{{ b.notes }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ n.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ n.color }}">{{ n.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ n.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
+
+              <sc-if value="{{ b.hasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ b.challenge }}</div>
+                  <textarea aria-label="{{ b.challenge }}" value="{{ b.chVal }}" onChange="{{ b.chChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Your answer is saved in this browser only.</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ b.btns }}" as="bt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ bt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ bt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
 
-          <sc-if value="{{ b.isBalance }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The four, side by side</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ emTabs }}" as="et" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ et.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ et.border }};background:{{ et.bg }};color:{{ et.color }}">{{ et.label }}</button>
-                </sc-for>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 28px">
-                <div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">Learned at home</div><div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ emSel.home }}</div></div>
-                <div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">Wanted</div><div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:#efcf98">{{ emSel.wanted }}</div></div>
-                <div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">In North America</div><div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ emSel.did }}</div></div>
-              </div>
-            </div>
-          </sc-if>
+
+
+
+
+
+
 
         </sc-for>
       </section>
@@ -498,7 +467,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, sp: 0, cy: 0, cpop: 0, mh: 0, ar: 0, gr: 0, em: 0, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
+  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, spI: 0, spG: '', spP: '', cyO: [], cyI: 0, mhG: '', emA: {}, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch3-notes') || '{}') }); } catch (e) {}
@@ -721,12 +690,174 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+
+    const spData = [
+      ['1513', 'Juan Ponce de León claims the area around today’s St. Augustine for the Crown, naming it Pascua Florida. He cannot establish a permanent settlement.'],
+      ['1527', 'The Narváez expedition sails to establish settlements and garrisons in Florida. Its crew of about six hundred meets disaster almost immediately in a hurricane.'],
+      ['1536', 'The four survivors of the Narváez party, among them Álvar Núñez Cabeza de Vaca and Esteban, encounter Spanish slave-catchers in Sinaloa after eight years.'],
+      ['1538–1542', 'Hernando de Soto travels nearly four thousand miles through what became the southeastern United States, becomes the first European to see the Mississippi, and dies of fever on its banks.'],
+      ['1540–1542', 'Francisco Coronado leads an expedition from Mexico as far east as Kansas, seeking fabled cities of gold. Labeled a failure by colonial authorities, it had discovered the Grand Canyon.'],
+      ['1564', 'French Protestants, the Huguenots, establish a small settlement they call Fort Caroline, north of the site of St. Augustine.'],
+      ['1565', 'Pedro Menéndez founds St. Augustine on September 8 and destroys Fort Caroline. At the inlet, 127 Frenchmen surrender; he kills 111 and spares sixteen. Two weeks later, on October 12, 134 more are killed. The inlet has been called Matanzas, “slaughters,” ever since.'],
+      ['1598', 'Don Juan de Oñate leads a heavily armed expedition into present-day New Mexico and imposes Spanish rule on the Pueblo.'],
+      ['Jan. 1599', 'After the people of Acoma kill a Spanish party, the pueblo is stormed. The sentence Oñate signed ordered one foot severed from every man over twenty-five and twenty years’ servitude for every survivor over twelve, a sentence whose execution the record leaves in dispute.'],
+      ['1661', 'Fray Alonso de Posada forbids the kachina dances and orders the missionaries to seize and burn every mask, prayer stick, and effigy they can find: sixteen hundred by their own count.'],
+      ['1675', 'Governor Juan Francisco Treviño arrests forty-seven Pueblo religious leaders for sorcery and hangs three. Among those released is a man from Ohkay Owingeh named Popé.'],
+      ['Aug. 10, 1680', 'The Pueblos rise a day early. They kill some four hundred colonists, among them twenty-one of the thirty-three Franciscans in New Mexico, lay siege to Santa Fe, and drive the survivors south to El Paso. Spain did not return for twelve years.']
+    ];
+    const cyData = [
+      ['Curiosities become equipment', 'Metal arrowheads and axes, farming tools, and copper kettles that cooked faster, traveled lighter, and outlasted clay. Equipment that good was worth restructuring a year around.'],
+      ['Labor moves into the trade', 'A season spent trapping beaver bought more than a season spent hunting and planting could produce. The surplus that had once fed a village now came from a European warehouse.'],
+      ['The commodity runs out', 'In the rush to trade, native nations depleted their lands of nearly all their fur-bearing animals. It was the ordinary logic of a boom, and it produced the ordinary result.'],
+      ['Nations encroach on one another', 'As beaver populations diminished, nations were forced to encroach upon others’ lands, producing more conflict and death.'],
+      ['Guns raise the losses', 'European guns quickly became the most coveted commodity among native peoples, and the more powerful nations inflicted unprecedented losses with them.'],
+      ['The Mourning Wars', 'To answer the dramatic loss of population, native custom demanded a replenishing of people through further military expeditions. The result was a devastating cycle of escalating retribution.']
+    ];
+    const emData = [
+      { label: 'Spain', home: 'The Reconquista, which had paid its captains in titles, land, and the labor of the people they subdued.', wanted: 'The indigenous inside its society, converted and subjected and held at the bottom of it.', did: 'Conquered, enslaved, and converted. It was the only one of the four that never had to negotiate.' },
+      { label: 'France', home: 'A nation mired in religious dissension until Henry IV, lacking settlers and silver.', wanted: 'Customers and in-laws.', did: 'Learned reciprocity because it had no alternative, and built an inland empire out of alliances.' },
+      { label: 'The Netherlands', home: 'A corporation rather than a country. The Dutch had no crown with cash, so the capital came from investors.', wanted: 'A return for its investors.', did: 'Ran a colony as a ledger entry and closed it when the entry went negative.' },
+      { label: 'England', home: 'Ireland, the proving ground for the plantation: land confiscation, English settlement, cultural and religious justification, and military force in a single enterprise.', wanted: 'The ground.', did: 'Arrived last, by way of piracy, with a preference, once tobacco made it possible, for replacing native peoples rather than governing them.' }
+    ];
+    // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
+    const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
+    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
+    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    // 1. Spain in the borderlands, 1513-1680.
+    const SP = spData.map(c => ({ tab: c[0], text: c[1] }));
+    const spI = s.spI || 0, spG = s.spG || '', spP = s.spP || '';
+    const spLast = SP.length - 1;
+    const spWait = (spI === 2 && !spG) || (spI === spLast && !spP);
+    const spGroups = [ixSteps(SP, spI, k => this.setState({ spI: k }))];
+    if (spI === 2) spGroups.push({ head: 'Guess first · the Narváez expedition sailed with about six hundred', headColor: IXB, hasNote: true, note: 'Eight years after the hurricane, the survivors walked into Spanish slave-catchers in Sinaloa. How many were there?', minW: '140px', opts: [
+      ixOpt('Four', '', spG === '4', () => this.setState({ spG: '4' })),
+      ixOpt('Forty', '', spG === '40', () => this.setState({ spG: '40' })),
+      ixOpt('Two hundred', '', spG === '200', () => this.setState({ spG: '200' }))] });
+    if (spI === spLast) spGroups.push({ head: 'Predict first · eighty years of Spanish rule in New Mexico', headColor: IXB, hasNote: true, note: 'Masks burned, religious leaders arrested and hanged, a sentence signed at Acoma. Predict how the Pueblos answered before you read the day.', minW: '160px', opts: [
+      ixOpt('They petitioned the governor', '', spP === 'pet', () => this.setState({ spP: 'pet' })),
+      ixOpt('They rose against the colony', '', spP === 'rise', () => this.setState({ spP: 'rise' })),
+      ixOpt('They left for the plains', '', spP === 'leave', () => this.setState({ spP: 'leave' }))] });
+    const spNotes = [];
+    if ((spI === 2 && spG) || (spI === spLast && spP)) spNotes.push(ixNote('s', 'The choices offered at this step are the activity’s. Everything in the panel is the chapter’s.'));
+    if (!spWait) spNotes.push(ixNote('r', 'Each panel is the chapter’s own account of that year.'));
+    const spBtns = [];
+    if (!spWait && spI < spLast) spBtns.push({ label: 'Next: ' + SP[spI + 1].tab + ' →', onClick: () => this.setState({ spI: spI + 1 }) });
+    if (spI > 0) spBtns.push({ label: '← Go back', onClick: () => this.setState({ spI: spI - 1 }) });
+    if (spI > 0 || spG || spP) spBtns.push({ label: 'Start over', onClick: () => this.setState({ spI: 0, spG: '', spP: '' }) });
+    const SPAINTL = ixBase({
+      kicker: 'Interactive · Spain in the borderlands, 1513–1680', title: 'A hundred and sixty-seven years', question: 'What did Spain hold in the borderlands, and what did it cost to hold it?',
+      intro: 'Step through the years. At two steps, answer before the panel opens.',
+      hasChoices: true, groups: spGroups,
+      hasStatus: true, statusColor: IXG, statusHead: SP[spI].tab,
+      statusText: spWait ? 'Answer above to read the panel.' : SP[spI].text,
+      notes: spNotes,
+      hasButtons: spBtns.length > 0, btns: spBtns
+    });
+
+    // 2. How the trade fed the Mourning Wars.
+    const cyO = s.cyO || [], cyI = s.cyI || 0;
+    const cyLeft = cyData.map((c, i) => i).filter(i => cyO.indexOf(i) < 0);
+    const cyDone = cyO.length === cyData.length;
+    const cyRight = cyO.filter((v, i) => v === i).length;
+    const cyGroups = [];
+    if (!cyDone) cyGroups.push({ head: 'Put the six steps in order · pick the next one', headColor: IXB, hasNote: true, note: cyO.length ? 'Placed ' + cyO.length + ' of 6. Pick the step that came next.' : 'Pick the step that came first. Each one opens with the chapter’s text once all six are placed.', minW: '180px', opts: cyLeft.map(i => ixOpt(cyData[i][0], '', false, () => this.setState({ cyO: cyO.concat([i]) }))) });
+    if (cyDone) cyGroups.push({ head: 'The chapter’s sequence', headColor: IXG, hasNote: false, note: '', minW: '180px', opts: cyData.map((c, i) => ixOpt('Step ' + (i + 1), c[0], i === cyI, () => this.setState({ cyI: i }))) });
+    const cyBtns = [];
+    if (cyDone && cyI < cyData.length - 1) cyBtns.push({ label: 'Next step →', onClick: () => this.setState({ cyI: cyI + 1 }) });
+    if (cyDone && cyI > 0) cyBtns.push({ label: '← Go back', onClick: () => this.setState({ cyI: cyI - 1 }) });
+    if (cyO.length) cyBtns.push({ label: 'Start over', onClick: () => this.setState({ cyO: [], cyI: 0 }) });
+    const CYCLE = ixBase({
+      kicker: 'Interactive · How the trade fed the Mourning Wars', title: 'Six steps, one cycle', question: 'How does a trade in kettles and axes end in a war over people?',
+      intro: 'Put the six steps in order, then open them one at a time.',
+      hasChoices: true, groups: cyGroups,
+      hasStatus: true, statusColor: cyDone ? IXG : IXB,
+      statusHead: cyDone ? 'Step ' + (cyI + 1) + ' · ' + cyData[cyI][0] : 'Placed ' + cyO.length + ' of 6',
+      statusText: cyDone ? cyData[cyI][1] : 'Place all six to open the steps.',
+      notes: cyDone ? [
+        ixNote('s', 'The ordering is the activity’s; you placed ' + cyRight + ' of 6 where the chapter has them. Every step and its text are the chapter’s.'),
+        ixNote('i', 'It was the ordinary logic of a boom, and it produced the ordinary result.')
+      ] : [ixNote('s', 'The ordering is the activity’s. Every step title is the chapter’s.')],
+      ...ixChallenge('ix-cy', 'Each step in this cycle was a reasonable answer to the step before it. Where could it have been broken, and by whom?'),
+      hasButtons: cyBtns.length > 0, btns: cyBtns
+    });
+
+    // 3. Sixty guilders, two calculations.
+    const mhG = s.mhG || '';
+    const mhCells = [];
+    if (mhG) {
+      [['Reckoned as', IXG], ['The figure', IXG], ['The source', IXG]].forEach(h => mhCells.push({ text: h[0], color: h[1], weight: '600', bg: 'transparent' }));
+      mhCells.push({ text: 'The 1846 figure', color: '#f2efe9', weight: '600', bg: 'transparent' });
+      mhCells.push({ text: '$24', color: '#efcf98', weight: '600', bg: 'transparent' });
+      mhCells.push({ text: 'A historian in 1846 calculated sixty guilders as twenty-four dollars, and that figure has been frozen in time ever since.', color: '#dcd8d1', weight: '400', bg: 'transparent' });
+      mhCells.push({ text: 'The modern figure', color: '#f2efe9', weight: '600', bg: 'transparent' });
+      mhCells.push({ text: 'about 735 euros', color: '#efcf98', weight: '600', bg: 'transparent' });
+      mhCells.push({ text: 'A modern calculation by the International Institute of Social History in Amsterdam puts sixty guilders of 1626 at about 735 euros in 2011 values, roughly $951 at the time of the calculation.', color: '#dcd8d1', weight: '400', bg: 'transparent' });
+    }
+    const MANHATTAN = ixBase({
+      kicker: 'Interactive · Sixty guilders, two calculations', title: 'What sixty guilders bought', question: 'What is a price worth when the only record of it is one line in a letter?',
+      intro: 'Read the letter, make your guess, then see how the sum has been reckoned.',
+      hasChoices: true, groups: [{ head: 'Guess first · sixty guilders of 1626', headColor: IXB, hasNote: true, note: 'The only evidence is a letter of 1626: “They have purchased the Island Manhattes from the Indians for the value of 60 guilders. It is 11,000 morgens in size.” What does that sum come to?', minW: '150px', opts: [
+        ixOpt('About twenty-four dollars', '', mhG === '24', () => this.setState({ mhG: '24' })),
+        ixOpt('About a thousand dollars', '', mhG === '1000', () => this.setState({ mhG: '1000' })),
+        ixOpt('About fifty thousand dollars', '', mhG === '50000', () => this.setState({ mhG: '50000' }))] }],
+      hasStatus: true, statusColor: mhG ? IXG : IXB,
+      statusHead: mhG ? 'Two calculations' : 'Sixty guilders of 1626, reckoned as',
+      statusText: mhG ? 'Both have been published, and they are nearly forty times apart.' : 'Make your guess above to see both figures.',
+      hasTable: !!mhG, tableHead: 'Sixty guilders of 1626, reckoned as', tableColor: IXG, tableCols: 'minmax(140px,180px) minmax(120px,160px) minmax(260px,2fr)', tableMin: '640px', cells: mhCells,
+      notes: mhG ? [
+        ixNote('r', 'The only evidence is a letter of 1626: “They have purchased the Island Manhattes from the Indians for the value of 60 guilders. It is 11,000 morgens in size.” There is no title deed.'),
+        ixNote('s', 'The three answers offered are the activity’s. Both figures and their sources are the chapter’s.'),
+        ixNote('i', 'Better than twenty-four, and still far too low a price for the island of Manhattan.')
+      ] : [
+        ixNote('r', 'The only evidence is a letter of 1626: “They have purchased the Island Manhattes from the Indians for the value of 60 guilders. It is 11,000 morgens in size.” There is no title deed.'),
+        ixNote('s', 'The three answers offered are the activity’s.')
+      ],
+      ...ixChallenge('ix-mh', 'Two published figures for the same sixty guilders stand nearly forty times apart. What would the Munsee who took the goods have called the transaction?'),
+      hasButtons: !!mhG, btns: [{ label: 'Start over', onClick: () => this.setState({ mhG: '' }) }]
+    });
+
+    // 4. The four, side by side.
+    const EMF = [['home', 'Learned at home'], ['wanted', 'Wanted'], ['did', 'In North America']];
+    const EML = [];
+    [[0, 'home'], [1, 'wanted'], [2, 'did'], [3, 'home'], [0, 'wanted'], [1, 'did'], [2, 'home'], [3, 'wanted'], [0, 'did'], [1, 'home'], [2, 'wanted'], [3, 'did']].forEach(([f, key]) => {
+      EML.push({ k: f + '-' + key, f: f, field: (EMF.filter(x => x[0] === key)[0])[1], text: emData[f][key] });
+    });
+    const emA = s.emA || {};
+    const emN = EML.filter(x => x.k in emA).length, emDone = emN === EML.length;
+    const emCur = EML.filter(x => !(x.k in emA))[0];
+    const emGroups = [];
+    if (emCur) emGroups.push({ head: 'Line ' + (emN + 1) + ' of 12 · ' + emCur.field, headColor: IXB, hasNote: true, note: emCur.text, minW: '150px', opts: emData.map((c, i) => ixOpt(c.label, '', false, () => this.setState({ emA: { ...emA, [emCur.k]: i } }))) });
+    const emCells = [];
+    if (emDone) {
+      emCells.push({ text: '', color: IXG, weight: '600', bg: 'transparent' });
+      emData.forEach(c => emCells.push({ text: c.label, color: IXG, weight: '600', bg: 'transparent' }));
+      EMF.forEach(([key, lab]) => {
+        emCells.push({ text: lab, color: '#a3a7ae', weight: '600', bg: 'transparent' });
+        emData.forEach(c => emCells.push({ text: c[key], color: '#dcd8d1', weight: '400', bg: 'transparent' }));
+      });
+    }
+    const emRight = EML.filter(x => emA[x.k] === x.f).length;
+    const BALANCE = ixBase({
+      kicker: 'Interactive · The four, side by side', title: 'Twelve lines, four empires', question: 'Did any two of these four want the same thing from North America?',
+      intro: 'Place each line with the empire it belongs to. The four stand side by side once every line is placed.',
+      hasChoices: true, groups: emGroups,
+      hasStatus: true, statusColor: emDone ? IXG : IXB,
+      statusHead: emDone ? 'Placed, with ' + emRight + ' of 12 as the chapter has them' : 'Placed ' + emN + ' of 12',
+      statusText: emDone ? 'The four stand side by side below, in the chapter’s wording.' : 'Place every line to see the four side by side.',
+      hasTable: emDone, tableHead: 'The four, side by side', tableColor: IXG, tableCols: 'minmax(130px,170px) repeat(4,minmax(180px,1fr))', tableMin: '880px', cells: emCells,
+      notes: [ixNote('s', 'The sorting is the activity’s. Every line is the chapter’s.')],
+      hasButtons: emN > 0, btns: [{ label: 'Start over', onClick: () => this.setState({ emA: {} }) }]
+    });
+
     const inserts = {
-      'Spain': { 1: [F.fortcaroline], 3: [F.places], 5: [F.macana, { isSpainTl: true }] },
-      'France': { 2: [F.champlain], 3: [{ isCycle: true }], 6: [F.jogues], 7: [{ isColony: true }] },
-      'The Netherlands': { 0: [F.voc], 1: [F.schaghen, { isManhattan: true }] },
-      'England': { 2: [{ isArmada: true }, F.armada], 3: [{ isGrants: true }] },
-      'The Balance': { 0: [{ isBalance: true }] }
+      'Spain': { 1: [F.fortcaroline], 3: [F.places], 5: [F.macana, SPAINTL] },
+      'France': { 2: [F.champlain], 3: [CYCLE], 6: [F.jogues], 7: [] },
+      'The Netherlands': { 0: [F.voc], 1: [F.schaghen, MANHATTAN] },
+      'England': { 2: [F.armada], 3: [] },
+      'The Balance': { 0: [BALANCE] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
@@ -743,71 +874,12 @@ class Component extends DCLogic {
     const tocRaw = [{ id: 'intro', num: '—', title: 'Introduction' }, { id: 'listen', num: '♪', title: 'Listen' }, ...sections.map(x => ({ id: x.id, num: x.num, title: x.title })), { id: 'questions', num: 'Q', title: 'Questions for Consideration' }, { id: 'then-and-now', num: '↔', title: 'Then and Now' }, ...(d && d.notes && d.notes.length ? [{ id: 'notes', num: 'N', title: 'Notes' }] : [])];
     const toc = tocRaw.map(t => ({ ...t, close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
-    const spData = [
-      ['1513', 'Juan Ponce de León claims the area around today’s St. Augustine for the Crown, naming it Pascua Florida. He cannot establish a permanent settlement.'],
-      ['1527', 'The Narváez expedition sails to establish settlements and garrisons in Florida. Its crew of about six hundred meets disaster almost immediately in a hurricane.'],
-      ['1536', 'The four survivors of the Narváez party, among them Álvar Núñez Cabeza de Vaca and Esteban, encounter Spanish slave-catchers in Sinaloa after eight years.'],
-      ['1538–1542', 'Hernando de Soto travels nearly four thousand miles through what became the southeastern United States, becomes the first European to see the Mississippi, and dies of fever on its banks.'],
-      ['1540–1542', 'Francisco Coronado leads an expedition from Mexico as far east as Kansas, seeking fabled cities of gold. Labeled a failure by colonial authorities, it had discovered the Grand Canyon.'],
-      ['1564', 'French Protestants, the Huguenots, establish a small settlement they call Fort Caroline, north of the site of St. Augustine.'],
-      ['1565', 'Pedro Menéndez founds St. Augustine on September 8 and destroys Fort Caroline. At the inlet, 127 Frenchmen surrender; he kills 111 and spares sixteen. Two weeks later, on October 12, 134 more are killed. The inlet has been called Matanzas, “slaughters,” ever since.'],
-      ['1598', 'Don Juan de Oñate leads a heavily armed expedition into present-day New Mexico and imposes Spanish rule on the Pueblo.'],
-      ['Jan. 1599', 'After the people of Acoma kill a Spanish party, the pueblo is stormed. The sentence Oñate signed ordered one foot severed from every man over twenty-five and twenty years’ servitude for every survivor over twelve, a sentence whose execution the record leaves in dispute.'],
-      ['1661', 'Fray Alonso de Posada forbids the kachina dances and orders the missionaries to seize and burn every mask, prayer stick, and effigy they can find: sixteen hundred by their own count.'],
-      ['1675', 'Governor Juan Francisco Treviño arrests forty-seven Pueblo religious leaders for sorcery and hangs three. Among those released is a man from Ohkay Owingeh named Popé.'],
-      ['Aug. 10, 1680', 'The Pueblos rise a day early. They kill some four hundred colonists, among them twenty-one of the thirty-three Franciscans in New Mexico, lay siege to Santa Fe, and drive the survivors south to El Paso. Spain did not return for twelve years.']
-    ];
-    const spTabs = spData.map((c, i) => ({ label: c[0], onClick: () => this.setState({ sp: i }), ...tab(i === s.sp) }));
 
-    const cyData = [
-      ['Curiosities become equipment', 'Metal arrowheads and axes, farming tools, and copper kettles that cooked faster, traveled lighter, and outlasted clay. Equipment that good was worth restructuring a year around.'],
-      ['Labor moves into the trade', 'A season spent trapping beaver bought more than a season spent hunting and planting could produce. The surplus that had once fed a village now came from a European warehouse.'],
-      ['The commodity runs out', 'In the rush to trade, native nations depleted their lands of nearly all their fur-bearing animals. It was the ordinary logic of a boom, and it produced the ordinary result.'],
-      ['Nations encroach on one another', 'As beaver populations diminished, nations were forced to encroach upon others’ lands, producing more conflict and death.'],
-      ['Guns raise the losses', 'European guns quickly became the most coveted commodity among native peoples, and the more powerful nations inflicted unprecedented losses with them.'],
-      ['The Mourning Wars', 'To answer the dramatic loss of population, native custom demanded a replenishing of people through further military expeditions. The result was a devastating cycle of escalating retribution.']
-    ];
-    const cySteps = cyData.map((c, i) => ({ n: 'Step ' + (i + 1), name: c[0], onClick: () => this.setState({ cy: i }), ...tab(i === s.cy) }));
 
-    const cpData = [
-      { label: 'In the colonies', note: 'From that small population France claimed a vast inland arc, from the St. Lawrence through the Great Lakes and down the Ohio and Mississippi.', rows: [['New Amsterdam, 1664', 2500, 'some 2,500', B], ['New France, 1698', 15200, '15,200', G], ['England’s mainland colonies, 1700', 250000, 'roughly a quarter of a million', R]] },
-      { label: 'At home', note: 'The Netherlands lacked the population to fill New Amsterdam.', rows: [['The Netherlands', 1500000, '1.5 million', B], ['Britain', 5000000, 'five million', R], ['France', 20000000, 'twenty million', G]] }
-    ];
-    const cpG = cpData[s.cpop], cpMax = Math.max(...cpG.rows.map(r => r[1]));
-    const cpTabs = cpData.map((c, i) => ({ label: c.label, onClick: () => this.setState({ cpop: i }), ...tab(i === s.cpop) }));
-    const cpRows = cpG.rows.map(r => ({ label: r[0], value: r[2], width: (r[1] / cpMax * 100) + '%', color: r[3] }));
 
-    const mhData = [
-      { label: 'The 1846 figure', value: '$24', text: 'A historian in 1846 calculated sixty guilders as twenty-four dollars, and that figure has been frozen in time ever since.' },
-      { label: 'The modern figure', value: 'about 735 euros', text: 'A modern calculation by the International Institute of Social History in Amsterdam puts sixty guilders of 1626 at about 735 euros in 2011 values, roughly $951 at the time of the calculation. Better than twenty-four, and still far too low a price for the island of Manhattan.' }
-    ];
-    const mhTabs = mhData.map((c, i) => ({ label: c.label, onClick: () => this.setState({ mh: i }), ...tab(i === s.mh) }));
 
-    const arData = [
-      { label: 'Ships', rows: [['Spain', 130, 'some 130 ships', R], ['England', 197, '197 vessels', G]] },
-      { label: 'Men', rows: [['Spain', 30000, 'close to 30,000', R], ['England', 16000, '16,000', G]] }
-    ];
-    const arG = arData[s.ar], arMax = Math.max(...arG.rows.map(r => r[1]));
-    const arTabs = arData.map((c, i) => ({ label: c.label, onClick: () => this.setState({ ar: i }), ...tab(i === s.ar) }));
-    const arRows = arG.rows.map(r => ({ label: r[0], value: r[2], width: (r[1] / arMax * 100) + '%', color: r[3] }));
 
-    const LX = v => ((v - 32) / 15 * 100);
-    const grData = [
-      { label: 'Virginia Company of London', from: 34, to: 41, head: '34 to 41 degrees north', text: 'The London Company went first and planted Jamestown on the James River in May 1607.' },
-      { label: 'Plymouth Company', from: 38, to: 45, head: '38 to 45 degrees north', text: 'That August the Plymouth Company planted its own colony on the coast of present-day Maine. It lasted one winter and was abandoned the following autumn.' },
-      { label: 'The climate', from: 0, to: 0, head: '29 degrees, not 44', text: 'The Maine site was chosen because it was expected to share London’s climate. It did not. The average January temperature in Boston is 29 degrees Fahrenheit; in London it is 44.' }
-    ];
-    const grTabs = grData.map((c, i) => ({ label: c.label, onClick: () => this.setState({ gr: i }), ...tab(i === s.gr) }));
-    const grBands = grData.slice(0, 2).map((c, i) => { const on = s.gr === i; return { label: c.label, left: LX(c.from) + '%', width: (LX(c.to) - LX(c.from)) + '%', top: i ? '30px' : '2px', bg: on ? G : 'rgba(255,255,255,.07)', line: on ? G : '#4a4e57', text: on ? '#16171a' : '#c8c4bc' }; });
-    const grTicks = [34, 38, 41, 45].map(v => ({ left: LX(v) + '%', label: v + '°N' }));
 
-    const emData = [
-      { label: 'Spain', home: 'The Reconquista, which had paid its captains in titles, land, and the labor of the people they subdued.', wanted: 'The indigenous inside its society, converted and subjected and held at the bottom of it.', did: 'Conquered, enslaved, and converted. It was the only one of the four that never had to negotiate.' },
-      { label: 'France', home: 'A nation mired in religious dissension until Henry IV, lacking settlers and silver.', wanted: 'Customers and in-laws.', did: 'Learned reciprocity because it had no alternative, and built an inland empire out of alliances.' },
-      { label: 'The Netherlands', home: 'A corporation rather than a country. The Dutch had no crown with cash, so the capital came from investors.', wanted: 'A return for its investors.', did: 'Ran a colony as a ledger entry and closed it when the entry went negative.' },
-      { label: 'England', home: 'Ireland, the proving ground for the plantation: land confiscation, English settlement, cultural and religious justification, and military force in a single enterprise.', wanted: 'The ground.', did: 'Arrived last, by way of piracy, with a preference, once tobacco made it possible, for replacing native peoples rather than governing them.' }
-    ];
-    const emTabs = emData.map((c, i) => ({ label: c.label, onClick: () => this.setState({ em: i }), ...tab(i === s.em) }));
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
@@ -868,13 +940,6 @@ class Component extends DCLogic {
       minutes: d ? Math.round(d.words / 230) : '—', sectionCount: sections.length || '—',
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
-      spTabs, spSel: { date: spData[s.sp][0], text: spData[s.sp][1] },
-      cySteps, cySel: { text: cyData[s.cy][1] }, cyNext: () => this.setState({ cy: (s.cy + 1) % cyData.length }), cyNextLabel: s.cy === cyData.length - 1 ? '↻ And the cycle begins again' : 'Next step →',
-      cpTabs, cpRows, cpNote: cpG.note,
-      mhTabs, mhSel: mhData[s.mh],
-      arTabs, arRows,
-      grTabs, grBands, grTicks, grSel: grData[s.gr],
-      emTabs, emSel: emData[s.em],
       hasNotes: !!(d && d.notes && d.notes.length),
       noteGroups,
       fnShow: s.fn > 0, fnN: String(s.fn || ''), fnAria: 'Note ' + (s.fn || ''), fnText: (((d && d.notes) || []).find(x => x.n === s.fn) || { text: '' }).text,
