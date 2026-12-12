@@ -89,7 +89,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">10</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">8</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">10</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
@@ -209,51 +209,100 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </figure>
           </sc-if>
 
-          <sc-if value="{{ b.isRope }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The arithmetic of Trenton</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ rpTabs }}" as="rt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ rt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ rt.border }};background:{{ rt.bg }};color:{{ rt.color }}">{{ rt.label }}</button>
-                </sc-for>
+          <sc-if value="{{ b.isIx }}" hint-placeholder-val="{{ false }}">
+            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ rpSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ rpSel.text }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Washington lost battle after battle and kept his army alive.</div>
-            </div>
-          </sc-if>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
 
-          <sc-if value="{{ b.isPlan }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The plan that broke in half, 1777</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ plTabs }}" as="lt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ lt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ lt.border }};background:{{ lt.bg }};color:{{ lt.color }}">{{ lt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ plSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ plSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The union of the two armies was meant to divide New England from the rest of the colonies.</div>
-            </div>
-          </sc-if>
+              <sc-if value="{{ b.hasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ b.groups }}" as="g" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ g.headColor }}">{{ g.head }}</div>
+                      <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                        <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
+                            <sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ o.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
 
-          <sc-if value="{{ b.isArnold }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Benedict Arnold, 1777–1781</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ arTabs }}" as="at" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ at.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ at.border }};background:{{ at.bg }};color:{{ at.color }}">{{ at.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ arSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ arSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">That choice does not erase his earlier service. His earlier service does not excuse his betrayal.</div>
+              <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
+                  <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;max-width:680px">{{ b.statusText }}</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
+                    <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
+                      <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasTimeline }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px solid #2c2f36;padding-top:14px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">{{ b.tlHead }}</div>
+                  <sc-for list="{{ b.tl }}" as="t" hint-placeholder-count="5">
+                    <div style="display:grid;grid-template-columns:minmax(96px,120px) 1fr;gap:4px 16px;align-items:baseline">
+                      <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#c8c4bc;font-variant-numeric:tabular-nums">{{ t.date }}</div>
+                      <div style="border-left:3px solid {{ t.color }};padding-left:12px;display:flex;flex-direction:column;gap:2px">
+                        <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ t.color }}">{{ t.track }}</span>
+                        <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.5;color:#dcd8d1">{{ t.text }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-for list="{{ b.notes }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ n.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ n.color }}">{{ n.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ n.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
+
+              <sc-if value="{{ b.hasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ b.challenge }}</div>
+                  <textarea aria-label="{{ b.challenge }}" value="{{ b.chVal }}" onChange="{{ b.chChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Your answer is saved in this browser only.</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ b.btns }}" as="bt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ bt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ bt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
 
@@ -305,52 +354,6 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </div>
           </sc-if>
 
-          <sc-if value="{{ b.isWomen }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Women’s war</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ wmTabs }}" as="mt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ mt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ mt.border }};background:{{ mt.bg }};color:{{ mt.color }}">{{ mt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ wmSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ wmSel.text }}</div>
-              </div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isSix }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Six Nations divide</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ sxTabs }}" as="xt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ xt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ xt.border }};background:{{ xt.bg }};color:{{ xt.color }}">{{ xt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ sxSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ sxSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Allies or enemies, it made little difference.</div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isRanks }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Black soldiers and the Patriot ranks</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ rkTabs }}" as="kt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ kt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ kt.border }};background:{{ kt.bg }};color:{{ kt.color }}">{{ kt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ rkSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ rkSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The army accepted those willing to serve; the republic would take much longer to accept them as equals.</div>
-            </div>
-          </sc-if>
 
         </sc-for>
       </section>
@@ -496,7 +499,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, rp: 0, pl: 0, ar: 0, wm: 0, sx: 0, rk: 0, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
+  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, arI: 0, arG: '', arM: '', wm: {}, wmV: '', sxI: 0, sxP: '', rkI: 0, rkP: '', rkG: '', fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch9-notes') || '{}') }); } catch (e) {}
@@ -735,18 +738,174 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+    // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
+    const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
+    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
+    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    // 1. Benedict Arnold, 1777-1781.
+    const AR = [
+      { tab: 'Saratoga, 1777', date: 'Saratoga, 1777', text: 'Gates reluctantly provided Arnold with a mere two thousand of the twelve thousand available and with a warning that should Arnold need reinforcements, they would not be available. Capitalizing on the confusion of the British soldiers, Arnold charged into the chaos of devastating artillery and grape shot (a cannon-fired spray of iron balls).' },
+      { tab: 'May 1779', date: 'May 1779', text: 'Wounded, in financial trouble, and married to Peggy Shippen (whose Philadelphia family kept British sympathies and contacts), he opened a secret correspondence with the British in May 1779, while he commanded in Philadelphia.' },
+      { tab: '1780', date: '1780', text: 'In 1780 he sought and won the command at West Point, the fortress that guarded the Hudson, and agreed to deliver it for money and a British commission. The plan collapsed when British Major John André fell into American hands carrying the papers that exposed it. Arnold escaped to the British lines, and the Patriots hanged André as a spy.' },
+      { tab: '1781', date: '1781', text: 'Arnold’s next appearance in this war came in a British uniform, burning Richmond.' },
+      { tab: 'The monument', date: 'The monument', text: 'On the battlefield today, a monument marks the spot where Arnold’s leg was shattered at Breymann’s Redoubt — a carved boot — and his name appears nowhere on it.' }
+    ];
+    const arI = s.arI || 0, arG = s.arG || '', arM = s.arM || '';
+    const arCur = AR[arI], arWait = (arI === 0 && !arG) || (arI === 4 && !arM);
+    const arGroups = [ixSteps(AR, arI, k => this.setState({ arI: k }))];
+    if (arI === 0) arGroups.push({ head: 'Guess first · how many men did Gates give Arnold?', headColor: IXB, hasNote: true, note: 'Twelve thousand were available, and Gates was notoriously timid. Guess the number before you read it.', minW: '160px', opts: [
+      ixOpt('Two thousand', '', arG === '2', () => this.setState({ arG: '2' })),
+      ixOpt('Six thousand', '', arG === '6', () => this.setState({ arG: '6' })),
+      ixOpt('All twelve thousand', '', arG === '12', () => this.setState({ arG: '12' }))] });
+    if (arI === 4) arGroups.push({ head: 'Decide first · how should the battlefield remember him?', headColor: IXB, hasNote: true, note: 'A monument marks the spot where his leg was shattered. Decide what it should say before you read what the victors chose.', minW: '180px', opts: [
+      ixOpt('His name on it', '', arM === 'name', () => this.setState({ arM: 'name' })),
+      ixOpt('No monument at all', '', arM === 'none', () => this.setState({ arM: 'none' })),
+      ixOpt('The deed without the name', '', arM === 'deed', () => this.setState({ arM: 'deed' }))] });
+    const arNotes = [];
+    if (arI === 0 && arG) arNotes.push(ixNote('r', 'The Continentals overran Burgoyne’s army, forcing the surrender of nearly 6,000 soldiers. Considered the turning point of the war, the victory at Saratoga increased the opposition against the war in London and simultaneously convinced the French to officially enter the war as an American ally.'));
+    if (arI === 4 && arM) {
+      arNotes.push(ixNote('s', 'Your choice of monument is part of the activity and changes nothing about the record.'));
+      arNotes.push(ixNote('r', 'The victors decided whose names belonged in the story of their Revolution. The monument records that decision: the deed without the man.'));
+      arNotes.push(ixNote('i', 'That choice does not erase his earlier service. His earlier service does not excuse his betrayal.'));
+    }
+    if (arI === 0) arNotes.push(ixNote('s', 'The three answers are the activity’s. The numbers are the chapter’s.'));
+    const arBtns = [];
+    if (!arWait && arI < AR.length - 1) arBtns.push({ label: 'Next: ' + AR[arI + 1].tab + ' →', onClick: () => this.setState({ arI: arI + 1 }) });
+    if (arI > 0) arBtns.push({ label: '← Go back', onClick: () => this.setState({ arI: arI - 1 }) });
+    if (arI > 0 || arG || arM) arBtns.push({ label: 'Start over', onClick: () => this.setState({ arI: 0, arG: '', arM: '' }) });
+    const ARNOLD = ixBase({
+      kicker: 'Interactive · Benedict Arnold, 1777–1781', title: 'The deed without the man', question: 'Who decides whose name belongs in the story of a revolution?',
+      intro: 'Follow him from Saratoga to Richmond, then decide what the battlefield should say about him.',
+      hasChoices: true, groups: arGroups,
+      hasStatus: true, statusColor: IXG, statusHead: arCur.date,
+      statusText: arWait ? (arI === 0 ? 'Make your guess above to read the battle.' : 'Make your choice above to see what the victors decided.') : arCur.text,
+      notes: arNotes,
+      ...(arI === AR.length - 1 && arM ? ixChallenge('ix-ar', 'The chapter says the difference between treason and patriotism is determined largely by the outcome. Test that against Arnold: what would have to have gone differently for the boot to carry his name?') : {}),
+      hasButtons: arBtns.length > 0, btns: arBtns
+    });
+
+    // 2. Women's war: sort the work, then one prediction.
+    const WMP = [['bo', 'Boycotts'], ['hf', 'The home front'], ['cp', 'The camps'], ['rk', 'In the ranks']];
+    const WM = [
+      { k: 'w1', a: 'bo', t: 'They supported economic boycotts of British-made goods and produced materials for their families.' },
+      { k: 'w2', a: 'bo', t: 'Some attended public meetings against British rule; others raised money for the Patriot cause.' },
+      { k: 'w3', a: 'hf', t: 'They ran farms and shops, managed finances, and took on the responsibilities their absent husbands and sons had left behind.' },
+      { k: 'w4', a: 'cp', t: 'Married and unmarried women followed the Continental Army from camp to camp.' },
+      { k: 'w5', a: 'cp', t: 'In camp, they washed clothes, mended uniforms, prepared meals, and nursed the sick and wounded.' },
+      { k: 'w6', a: 'rk', t: 'Deborah Sampson Gannett disguised herself as a man and joined the Continental Army.' }
+    ];
+    const wm = s.wm || {}, wmV = s.wmV || '';
+    const wmN = WM.filter(x => wm[x.k]).length, wmDone = wmN === WM.length;
+    const wmLab = v => (WMP.find(p => p[0] === v) || ['', ''])[1];
+    const wmGroups = WM.map((x, i) => ({ head: 'Item ' + (i + 1) + ' of 6' + (wmDone ? (wm[x.k] === x.a ? ' · as the chapter has it' : ' · the chapter places this under ' + wmLab(x.a)) : ''), headColor: wmDone ? (wm[x.k] === x.a ? IXG : IXR) : IXB, hasNote: true, note: x.t, minW: '140px', opts: WMP.map(([v, label]) => ixOpt(label, '', wm[x.k] === v, () => this.setState({ wm: { ...wm, [x.k]: v } }))) }));
+    if (wmDone) wmGroups.push({ head: 'Predict · could any women vote after the war?', headColor: IXB, hasNote: true, note: 'By the end of the war, women’s sense of self-worth had grown immensely. Predict what that meant for the vote.', minW: '150px', opts: [
+      ixOpt('Yes, somewhere', '', wmV === 'y', () => this.setState({ wmV: 'y' })),
+      ixOpt('No, nowhere', '', wmV === 'n', () => this.setState({ wmV: 'n' }))] });
+    const wmRight = WM.filter(x => wm[x.k] === x.a).length;
+    const wmNotes = [];
+    if (wmDone && wmV) {
+      wmNotes.push(ixNote('r', 'The Constitution left voting qualifications to the states, and in New Jersey, eligible women could vote until 1807.'));
+      wmNotes.push(ixNote('i', 'Through these widespread activities, women expanded traditional concepts of gender roles, proving to be highly capable and effective partners in the Revolution.'));
+    }
+    wmNotes.push(ixNote('s', 'The four piles and the prediction are the activity’s. Every item is the chapter’s.'));
+    const WOMEN = ixBase({
+      kicker: 'Interactive · Women’s war', title: 'Four kinds of war work', question: 'What did a war fought for liberty change for the women who fought it?',
+      intro: 'Place each kind of work where the chapter puts it, then make one prediction.',
+      hasChoices: true, groups: wmGroups,
+      hasStatus: true, statusColor: wmDone && wmV ? IXG : IXB,
+      statusHead: wmDone ? (wmV ? 'After the war' : 'Sorted, with ' + wmRight + ' of 6 as the chapter has them') : 'Sorted ' + wmN + ' of 6',
+      statusText: wmDone ? (wmV ? 'By the end of the war, women’s sense of self-worth had grown immensely.' : 'Make the prediction below.') : 'Sort every item to go on.',
+      notes: wmNotes,
+      hasButtons: !!(wmN || wmV), btns: [{ label: 'Start over', onClick: () => this.setState({ wm: {}, wmV: '' }) }]
+    });
+
+    // 3. The Six Nations divide.
+    const SX = [
+      { tab: 'Neutrality', date: 'Neutrality', text: 'The Iroquois Confederacy attempted to maintain neutrality at the beginning the conflict, determining it was a “white man’s war.” As in the French and Indian War, Native Americans used the hostilities as an opportunity to profit by playing the English against one another.' },
+      { tab: 'Four nations', date: 'Four nations', text: 'Following a broken promise by the Continental Army, the Iroquois council met to decide their course of action. Four of the six nations opted to join the British, while the remaining two nations sided with the colonists.' },
+      { tab: 'Two nations', date: 'Two nations', text: 'The Oneida and Tuscarora had fought beside the Patriots. In the South, the Cherokee Nation joined the British, hoping to halt colonial encroachment.' },
+      { tab: 'The treaty', date: 'The treaty', text: 'When the fighting ended, Britain and the United States drew up the Treaty of Paris without a single Native nation represented. Britain signed away everything from the Great Lakes to Florida and from the Atlantic to the Mississippi, land that belonged, by any measure but a European one, to the nations no one had invited.' }
+    ];
+    const sxI = s.sxI || 0, sxP = s.sxP || '';
+    const sxCur = SX[sxI], sxWait = sxI === 3 && !sxP;
+    const sxGroups = [ixSteps(SX, sxI, k => this.setState({ sxI: k }))];
+    if (sxI === 3) sxGroups.push({ head: 'Predict first · what did the peace do for the Oneida and Tuscarora?', headColor: IXB, hasNote: true, note: 'They had fought beside the Patriots, and the Patriots had won. Predict what the treaty meant for their lands.', minW: '200px', opts: [
+      ixOpt('They kept their lands', '', sxP === 'keep', () => this.setState({ sxP: 'keep' })),
+      ixOpt('They lost them along with the nations that fought against the Patriots', '', sxP === 'lost', () => this.setState({ sxP: 'lost' }))] });
+    const sxNotes = [];
+    if (sxI === 3 && sxP) {
+      sxNotes.push(ixNote('r', 'Allies or enemies, it made little difference: the Oneida and Tuscarora, who had fought beside the Patriots, lost their lands right along with the nations that had fought against them.'));
+      sxNotes.push(ixNote('i', 'For many Native Americans, the American Revolution marked the end for traditional Indian societies as England became powerless to prevent further incursions by white settlers into Indian Territory.'));
+      sxNotes.push(ixNote('s', 'The two answers are the activity’s. The treaty and its result are the chapter’s.'));
+    }
+    const sxBtns = [];
+    if (!sxWait && sxI < SX.length - 1) sxBtns.push({ label: 'Next: ' + SX[sxI + 1].tab + ' →', onClick: () => this.setState({ sxI: sxI + 1 }) });
+    if (sxI > 0) sxBtns.push({ label: '← Go back', onClick: () => this.setState({ sxI: sxI - 1 }) });
+    if (sxI > 0 || sxP) sxBtns.push({ label: 'Start over', onClick: () => this.setState({ sxI: 0, sxP: '' }) });
+    const SIX = ixBase({
+      kicker: 'Interactive · The Six Nations divide', title: 'A confederacy choosing sides', question: 'What does an alliance buy a nation that is not at the table?',
+      intro: 'Follow the Confederacy from neutrality to the treaty, and predict the ending before you read it.',
+      hasChoices: true, groups: sxGroups,
+      hasStatus: true, statusColor: IXG, statusHead: sxCur.date,
+      statusText: sxWait ? 'Make your prediction above to read the treaty.' : sxCur.text,
+      notes: sxNotes,
+      ...(sxI === SX.length - 1 && sxP ? ixChallenge('ix-sx', 'The Oneida and Tuscarora chose the winning side and lost anyway. What would it have taken for that choice to protect them, and what does the answer say about the new nation?') : {}),
+      hasButtons: sxBtns.length > 0, btns: sxBtns
+    });
+
+    // 4. Black soldiers and the Patriot ranks.
+    const RK = [
+      { tab: '1775', date: '1775', text: 'The Continental Army did not want them, at least not at first: Washington and Congress both closed its ranks to Black men. New England’s militias took Black men from the start, and many of them stood on Breed’s Hill in June 1775, at the battle history misnamed for Bunker Hill.' },
+      { tab: 'January 1776', date: 'January 1776', text: 'In January 1776 he allowed free Black men who had already served to reenlist, and within a year the requirement of prior service disappeared.' },
+      { tab: 'First Rhode Island', date: 'First Rhode Island', text: 'The First Rhode Island made the bargain plain: an enslaved man who enlisted walked free the day he passed muster. The regiment fought at Newport in 1778 and stood in the lines at Yorktown in 1781.' },
+      { tab: 'March 1779', date: 'March 1779', text: 'South Carolina and Georgia said no. Neither would trade its slaves for its independence.' },
+      { tab: 'The answer', date: 'The answer', text: 'In the end, more than 5,000 African Americans took up arms for the Patriot cause. An estimated 20,000 enslaved people fled to the British lines, and many fought alongside the British or aided the British army as nurses, cooks, and general laborers.' }
+    ];
+    const rkI = s.rkI || 0, rkP = s.rkP || '', rkG = s.rkG || '';
+    const rkCur = RK[rkI], rkWait = (rkI === 3 && !rkP) || (rkI === 4 && !rkG);
+    const rkGroups = [ixSteps(RK, rkI, k => this.setState({ rkI: k }))];
+    if (rkI === 3) rkGroups.push({ head: 'Predict first · how did South Carolina and Georgia answer?', headColor: IXB, hasNote: true, note: 'In March 1779, Congress urged South Carolina and Georgia to raise battalions of enslaved men, promising owners up to $1,000 for each one and the soldiers their freedom at war’s end.', minW: '150px', opts: [
+      ixOpt('They said yes', '', rkP === 'y', () => this.setState({ rkP: 'y' })),
+      ixOpt('They said no', '', rkP === 'n', () => this.setState({ rkP: 'n' }))] });
+    if (rkI === 4) rkGroups.push({ head: 'Guess first · which side did more African Americans go to?', headColor: IXB, hasNote: true, note: 'Both sides made offers, and both were counted afterward. Guess before you read the figures.', minW: '160px', opts: [
+      ixOpt('The Patriots', '', rkG === 'p', () => this.setState({ rkG: 'p' })),
+      ixOpt('The British', '', rkG === 'b', () => this.setState({ rkG: 'b' }))] });
+    const rkNotes = [];
+    if (rkI === 0) rkNotes.push(ixNote('r', 'Across the North, Black and white soldiers shared the same regiments and drew the same pay, an integration the United States Army would not see again until the Korean War.'));
+    if (rkI === 2) rkNotes.push(ixNote('r', 'The state assembly declared, "Every slave so enlisting shall, upon his passing muster … be immediately discharged from the service of his master … and be absolutely free."'));
+    if (rkI === 4 && rkG) {
+      rkNotes.push(ixNote('r', 'African Americans’ choices in the war, as the chapter counts them: more than five thousand with the Patriots, an estimated twenty thousand to the British lines. Estimates, not tallies.'));
+      rkNotes.push(ixNote('i', 'The irony of the War for Independence is that it widened the gap between free Americans and those remaining in bondage.'));
+    }
+    if (rkI === 3 || rkI === 4) rkNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The offer, the answer and the figures are the chapter’s.'));
+    const rkBtns = [];
+    if (!rkWait && rkI < RK.length - 1) rkBtns.push({ label: 'Next: ' + RK[rkI + 1].tab + ' →', onClick: () => this.setState({ rkI: rkI + 1 }) });
+    if (rkI > 0) rkBtns.push({ label: '← Go back', onClick: () => this.setState({ rkI: rkI - 1 }) });
+    if (rkI > 0 || rkP || rkG) rkBtns.push({ label: 'Start over', onClick: () => this.setState({ rkI: 0, rkP: '', rkG: '' }) });
+    const RANKS = ixBase({
+      kicker: 'Interactive · Black soldiers and the Patriot ranks', title: 'Which army would have them', question: 'When both sides offer freedom, what is the offer actually worth?',
+      intro: 'Step through the army’s changes of mind. Two steps ask you to decide before the chapter answers.',
+      hasChoices: true, groups: rkGroups,
+      hasStatus: true, statusColor: IXG, statusHead: rkCur.date,
+      statusText: rkWait ? (rkI === 3 ? 'Make your prediction above to see their answer.' : 'Make your guess above to see the figures.') : rkCur.text,
+      notes: rkNotes,
+      hasButtons: rkBtns.length > 0, btns: rkBtns
+    });
+
     const inserts = {
       'Valley Forge': { 0: [F.trego] },
       'The Other Battlefield': { 0: [F.reduced] },
-      'Crossing the Delaware': { 0: [F.leutze], 1: [{ isRope: true }] },
-      'The Plan That Broke in Half': { 0: [{ isPlan: true }] },
-      'Saratoga': { 0: [F.rifle], 2: [{ isArnold: true }] },
+      'Crossing the Delaware': { 0: [F.leutze] },
+      'Saratoga': { 0: [F.rifle], 2: [ARNOLD] },
       'Clinton’s Gamble': { 3: [{ isCamden: true }], 5: [{ isKings: true }] },
       'The Swamp Fox': { 2: [{ isCowpens: true }] },
       'Yorktown': { 0: [F.hills, F.forces] },
-      'Women and the Revolution': { 1: [{ isWomen: true }], 2: [F.abigail] },
-      'Native Nations and the Revolution': { 0: [F.brant, { isSix: true }] },
-      'African Americans and the Revolution': { 2: [F.deverger, { isRanks: true }], 3: [F.counts] }
+      'Women and the Revolution': { 1: [WOMEN], 2: [F.abigail] },
+      'Native Nations and the Revolution': { 0: [F.brant, SIX] },
+      'African Americans and the Revolution': { 2: [F.deverger, RANKS], 3: [F.counts] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
@@ -771,43 +930,6 @@ class Component extends DCLogic {
     const cmRows = barRows([['Gates’s army', 3700, 'nearly 3,700', B], ['British under Cornwallis', 2200, 'roughly 2,200', R], ['American losses', 1000, 'above a thousand', B], ['British casualties', 333, 'a third of that', R]], 3700);
     const kmRows = barRows([['Patriot militia, the Overmountain Men', 900, 'roughly nine hundred', B], ['Loyalist militia under Ferguson', 1000, 'more than a thousand', R], ['Patriot losses', 100, 'under a hundred', B], ['Loyalist casualties, including prisoners', 1000, 'over a thousand', R]], 1000);
     const cpRows = barRows([['American casualties', 150, 'under 150', B], ['British losses, including prisoners', 870, 'approaching 870', R]], 870);
-    const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
-    const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
-    const rpData = [
-      ['Britain', 'Britain had to win, battle after battle, three thousand miles from home.'],
-      ['America', 'The Patriots only had to keep an army in the field and a government in being until the most powerful nation on earth tired of paying for the war.'],
-      ['Ali, 1974', 'Muhammad Ali leaned back on the ropes against George Foreman, covered up, and let the bigger man punch himself into exhaustion. When Foreman’s arms came down in the eighth round, Ali knocked him out.']
-    ];
-    const plData = [
-      ['Burgoyne', 'Ordered to march south from Lake Champlain toward the Hudson River.'],
-      ['Howe', 'Expected to move north from New York to meet him. Howe went to Philadelphia instead.'],
-      ['Gates', 'Commanded colonial forces in upstate New York, awaiting the British army from Canada.']
-    ];
-    const arData = [
-      ['Saratoga, 1777', 'With two thousand of the twelve thousand available, Arnold charged into the chaos of artillery and grapeshot, and his leg was shattered at Breymann’s Redoubt.'],
-      ['May 1779', 'Wounded, in financial trouble, and married to Peggy Shippen, he opened a secret correspondence with the British while he commanded in Philadelphia.'],
-      ['1780', 'He won the command at West Point and agreed to deliver it for money and a British commission. The plan collapsed when Major John André was captured carrying the papers.'],
-      ['1781', 'Arnold’s next appearance in this war came in a British uniform, burning Richmond.']
-    ];
-    const wmData = [
-      ['Boycotts', 'Patriot women supported economic boycotts of British-made goods and produced materials for their families. Some attended public meetings; others raised money for the cause.'],
-      ['The home front', 'With husbands and sons away, women ran farms and shops, managed finances, and took on the responsibilities the men had left behind.'],
-      ['The camps', 'Women followed the Continental Army from camp to camp. They washed clothes, mended uniforms, prepared meals, and nursed the sick and wounded.'],
-      ['In the ranks', 'Deborah Sampson Gannett disguised herself as a man and joined the Continental Army.']
-    ];
-    const sxData = [
-      ['Neutrality', 'The Iroquois Confederacy first tried to stay out of what it called a “white man’s war.”'],
-      ['Four nations', 'After a broken promise by the Continental Army, four of the six nations joined the British.'],
-      ['Two nations', 'The Oneida and Tuscarora sided with the colonists, and lost their lands right along with the nations that had fought against them.'],
-      ['The treaty', 'Britain and the United States drew up the Treaty of Paris without a single Native nation represented.']
-    ];
-    const rkData = [
-      ['1775', 'Washington and Congress closed the Continental Army to Black men. New England’s militias took them from the start, and many stood on Breed’s Hill.'],
-      ['January 1776', 'Washington allowed free Black men who had already served to reenlist. Within a year the requirement of prior service disappeared.'],
-      ['First Rhode Island', 'An enslaved man who enlisted walked free the day he passed muster. The regiment fought at Newport in 1778 and stood in the lines at Yorktown.'],
-      ['March 1779', 'Congress urged South Carolina and Georgia to raise battalions of enslaved men, promising owners up to $1,000 each and the soldiers their freedom.'],
-      ['The answer', 'South Carolina and Georgia said no. Neither would trade its slaves for its independence.']
-    ];
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
@@ -869,12 +991,6 @@ class Component extends DCLogic {
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
       cmRows, kmRows, cpRows,
-      rpTabs: tlTabs(rpData, 'rp'), rpSel: sel(rpData, 'rp'),
-      plTabs: tlTabs(plData, 'pl'), plSel: sel(plData, 'pl'),
-      arTabs: tlTabs(arData, 'ar'), arSel: sel(arData, 'ar'),
-      wmTabs: tlTabs(wmData, 'wm'), wmSel: sel(wmData, 'wm'),
-      sxTabs: tlTabs(sxData, 'sx'), sxSel: sel(sxData, 'sx'),
-      rkTabs: tlTabs(rkData, 'rk'), rkSel: sel(rkData, 'rk'),
       hasNotes: !!(d && d.notes && d.notes.length),
       noteGroups,
       fnShow: s.fn > 0, fnN: String(s.fn || ''), fnAria: 'Note ' + (s.fn || ''), fnText: (((d && d.notes) || []).find(x => x.n === s.fn) || { text: '' }).text,

@@ -89,7 +89,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">12</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">10</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">11</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
@@ -210,19 +210,100 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </div>
           </sc-if>
 
-          <sc-if value="{{ b.isCycle }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The pattern, 1765–1766</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ cyTabs }}" as="yt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ yt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ yt.border }};background:{{ yt.bg }};color:{{ yt.color }}">{{ yt.label }}</button>
-                </sc-for>
+          <sc-if value="{{ b.isIx }}" hint-placeholder-val="{{ false }}">
+            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ cySel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ cySel.text }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Provocation, resistance, retreat, reassertion — each cycle running hotter than the last.</div>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
+
+              <sc-if value="{{ b.hasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ b.groups }}" as="g" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ g.headColor }}">{{ g.head }}</div>
+                      <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                        <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
+                            <sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ o.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
+                  <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;max-width:680px">{{ b.statusText }}</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
+                    <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
+                      <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasTimeline }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px solid #2c2f36;padding-top:14px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">{{ b.tlHead }}</div>
+                  <sc-for list="{{ b.tl }}" as="t" hint-placeholder-count="5">
+                    <div style="display:grid;grid-template-columns:minmax(96px,120px) 1fr;gap:4px 16px;align-items:baseline">
+                      <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#c8c4bc;font-variant-numeric:tabular-nums">{{ t.date }}</div>
+                      <div style="border-left:3px solid {{ t.color }};padding-left:12px;display:flex;flex-direction:column;gap:2px">
+                        <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ t.color }}">{{ t.track }}</span>
+                        <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.5;color:#dcd8d1">{{ t.text }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-for list="{{ b.notes }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ n.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ n.color }}">{{ n.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ n.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
+
+              <sc-if value="{{ b.hasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ b.challenge }}</div>
+                  <textarea aria-label="{{ b.challenge }}" value="{{ b.chVal }}" onChange="{{ b.chChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Your answer is saved in this browser only.</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ b.btns }}" as="bt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ bt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ bt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
 
@@ -345,38 +426,6 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </div>
           </sc-if>
 
-          <sc-if value="{{ b.isTea }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Two readings of the Tea Party</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ teTabs }}" as="et" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ et.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ et.border }};background:{{ et.bg }};color:{{ et.color }}">{{ et.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ teSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ teSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Both readings are true. Self-interest and principle pointed the same direction that winter, and neither cancels the other.</div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isIntolerable }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Intolerable Acts, 1774</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ inTabs }}" as="it" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ it.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ it.border }};background:{{ it.bg }};color:{{ it.color }}">{{ it.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ inSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ inSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The acts had been designed to isolate Massachusetts. They accomplished the opposite of everything they attempted.</div>
-            </div>
-          </sc-if>
-
           <sc-if value="{{ b.isBunker }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
               <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Chart · Breed’s and Bunker Hill, June 17, 1775</div>
@@ -394,53 +443,6 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </div>
           </sc-if>
 
-          <sc-if value="{{ b.isDecl }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The Declaration’s three movements</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ dcTabs }}" as="dt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ dt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ dt.border }};background:{{ dt.bg }};color:{{ dt.color }}">{{ dt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ dcSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ dcSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Aimed at three audiences: the undecided at home, the soldiers who would have to fight, and the foreign courts — France above all.</div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isRecord }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Jefferson’s record on slavery</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ jrTabs }}" as="jt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ jt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ jt.border }};background:{{ jt.bg }};color:{{ jt.color }}">{{ jt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ jrSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ jrSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">He was honest at the scale of the nation and evasive at the scale of Monticello.</div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isWords }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Who read the sentence back</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ wdTabs }}" as="wt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ wt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ wt.border }};background:{{ wt.bg }};color:{{ wt.color }}">{{ wt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ wdSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ wdSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The men who wrote “all men are created equal” meant it narrowly. The people they left out took them at their word.</div>
-            </div>
-          </sc-if>
 
         </sc-for>
       </section>
@@ -586,7 +588,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, cy: 0, vd: 0, wb: 0, wbr: -1, wl: 0, wlr: -1, te: 0, in: 0, dc: 0, jr: 0, wd: 0, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
+  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, cy: {}, cyE: '', vd: 0, wb: 0, wbr: -1, wl: 0, wlr: -1, teR: '', jrI: 0, jrV: '', jrF: '', wd: {}, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch8-notes') || '{}') }); } catch (e) {}
@@ -810,6 +812,8 @@ class Component extends DCLogic {
     const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
     const tab = on => ({ bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
     const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c8-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? 'Credit: ' + credit : '', hasCredit: !!credit });
+    const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
+    const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
     const F = {
       massacre: img('bloody-massacre', '1400/1642', '640px', 'Figure 8.2 · The Bloody Massacre perpetrated in King Street, engraved by Paul Revere after a design by Henry Pelham, Boston, 1770. Revere’s print appeared on or about March 28, 1770, three weeks after the shooting.', 'Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-01657'),
       malcom: img('malcom-godefroy', '1400/1029', '760px', 'Figure 8.1 · François Godefroy, John Malcom, engraving, Paris, late eighteenth century. The lettering below the plate dates the scene to January 25, 1774: a Boston crowd lowers the customs officer from his window into a cart, and at left the women of the crowd carry the tar and a basket of feathers.', 'Wellcome Collection, 43311i. Public Domain Mark. Cropped for this edition'),
@@ -826,22 +830,150 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const three = (key, conflict) => ({ isThree: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+    // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
+    const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
+    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
+    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    // 1. The pattern, 1765-1766: sort the four stages.
+    const CYP = [['pro', 'Provocation'], ['res', 'Resistance'], ['ret', 'Retreat'], ['rea', 'Reassertion']];
+    const CY = [
+      { k: 'c1', a: 'pro', t: 'The Stamp Act, 1765: newspapers, pamphlets, legal papers, even playing cards had to carry an official stamp. The Sugar Act had touched a few colonists; the Stamp Act touched nearly all of them.' },
+      { k: 'c2', a: 'res', t: 'The Stamp Act Congress challenged the vice-admiralty courts and “taxation without representation,” and the Sons of Liberty wrecked the stamp collector’s home and gutted Lieutenant Governor Hutchinson’s mansion.' },
+      { k: 'c3', a: 'ret', t: 'In 1766 Parliament repealed the Stamp Act as costing more than it earned.' },
+      { k: 'c4', a: 'rea', t: 'In the same breath, the Declaratory Act asserted Parliament’s right to legislate for the colonies “in all cases whatsoever.”' }
+    ];
+    const cy = s.cy || {}, cyE = s.cyE || '';
+    const cyN = CY.filter(x => cy[x.k]).length, cyDone = cyN === CY.length;
+    const cyLab = v => (CYP.find(p => p[0] === v) || ['', ''])[1];
+    const cyGroups = CY.map((x, i) => ({ head: 'Event ' + (i + 1) + ' of 4' + (cyDone ? (cy[x.k] === x.a ? ' · as the chapter has it' : ' · the chapter calls this ' + cyLab(x.a)) : ''), headColor: cyDone ? (cy[x.k] === x.a ? IXG : IXR) : IXB, hasNote: true, note: x.t, minW: '140px', opts: CYP.map(([v, label]) => ixOpt(label, '', cy[x.k] === v, () => this.setState({ cy: { ...cy, [x.k]: v } }))) }));
+    if (cyDone) cyGroups.push({ head: 'Answer · did the repeal end the argument?', headColor: IXB, hasNote: true, note: 'Parliament backed down on the tax. Decide what that settled before you read the chapter’s answer.', minW: '150px', opts: [
+      ixOpt('Yes, it ended it', '', cyE === 'y', () => this.setState({ cyE: 'y' })),
+      ixOpt('No, it did not', '', cyE === 'n', () => this.setState({ cyE: 'n' }))] });
+    const cyRight = CY.filter(x => cy[x.k] === x.a).length;
+    const cyNotes = [];
+    if (cyDone && cyE) cyNotes.push(ixNote('i', 'The first crisis had ended in what looked like a colonial victory. What it had actually established was the pattern: provocation, resistance, retreat, reassertion — each cycle running hotter than the last.'));
+    cyNotes.push(ixNote('s', 'The four stages and the yes-or-no are the activity’s. Every event is the chapter’s.'));
+    const CYCLE = ixBase({
+      kicker: 'Interactive · The pattern, 1765–1766', title: 'Four moves, one pattern', question: 'What does a government teach when it backs down and insists at the same time?',
+      intro: 'Place each event in the stage it belongs to, then answer one question.',
+      hasChoices: true, groups: cyGroups,
+      hasStatus: true, statusColor: cyDone && cyE ? IXG : IXB,
+      statusHead: cyDone ? (cyE ? 'The pattern' : 'Placed, with ' + cyRight + ' of 4 as the chapter has them') : 'Placed ' + cyN + ' of 4',
+      statusText: cyDone ? (cyE ? 'The first crisis had ended in what looked like a colonial victory.' : 'Answer the question below.') : 'Place every event to go on.',
+      notes: cyNotes,
+      hasButtons: !!(cyN || cyE), btns: [{ label: 'Start over', onClick: () => this.setState({ cy: {}, cyE: '' }) }]
+    });
+
+    // 2. Two readings of the Tea Party.
+    const te = s.teR || '';
+    const teGroups = [
+      { head: 'Turf', headColor: IXG, hasNote: true, note: 'The first drug war of the New World: a battle over turf, fought by merchants watching a subsidized monopoly sell a cheaper and better product into their market.', minW: '200px', opts: [] },
+      { head: 'Principle', headColor: IXG, hasNote: true, note: 'Exactly what its organizers said it was: a refusal to swallow a constitutional principle dissolved in discounted tea.', minW: '200px', opts: [] },
+      { head: 'Rule · which reading is it?', headColor: IXB, hasNote: true, note: 'Both readings are on the table. Rule before you read the chapter’s answer.', minW: '150px', opts: [
+        ixOpt('Turf', '', te === 't', () => this.setState({ teR: 't' })),
+        ixOpt('Principle', '', te === 'p', () => this.setState({ teR: 'p' })),
+        ixOpt('Both', '', te === 'b', () => this.setState({ teR: 'b' }))] }
+    ];
+    const teNotes = [];
+    if (te) {
+      teNotes.push(ixNote('s', 'Your ruling is part of the activity and changes nothing about the record.'));
+      teNotes.push(ixNote('i', 'Both readings are true. Self-interest and principle pointed the same direction that winter, and neither cancels the other.'));
+    }
+    const TEA = ixBase({
+      kicker: 'Interactive · Two readings of the Tea Party', title: 'Turf or principle', question: 'Does knowing what a protest was worth to its organizers change what it meant?',
+      intro: 'Read both accounts of the same night, then rule between them.',
+      hasChoices: true, groups: teGroups,
+      hasStatus: true, statusColor: te ? IXG : IXB,
+      statusHead: te ? 'The chapter’s answer' : 'Two readings',
+      statusText: te ? 'They were, not incidentally, the men whose smuggling fortunes the act was built to destroy.' : 'Rule above to see the chapter’s answer.',
+      notes: teNotes,
+      ...(te ? ixChallenge('ix-te', 'Pick a protest you know about today and ask the same two questions of it. Whose interests does it serve, and what principle does it claim? Does either answer settle the other?') : {}),
+      hasButtons: !!te, btns: [{ label: 'Start over', onClick: () => this.setState({ teR: '' }) }]
+    });
+
+    // 3. Jefferson's record on slavery.
+    const JR = [
+      { tab: '1769', date: '1769', text: 'At twenty-six, he seconded a motion in the House of Burgesses to ease private manumission, and was treated with open hostility by his colleagues for raising it.' },
+      { tab: '1784', date: '1784', text: 'He drafted an ordinance banning slavery from every western territory after 1800. It failed in Congress by a single vote, because one delegate who favored it was too sick to attend.' },
+      { tab: '1787', date: '1787', text: 'The Northwest Ordinance carried a version of his ban into law across the territory that became Ohio, Indiana, Illinois, Michigan, and Wisconsin.' },
+      { tab: 'Monticello', date: 'Monticello', text: 'Over his lifetime Jefferson enslaved some six hundred people. He freed only ten — all of them members of the Hemings family, half of them only in his will.' }
+    ];
+    const jrI = s.jrI || 0, jrV = s.jrV || '', jrF = s.jrF || '';
+    const jrCur = JR[jrI], jrWait = (jrI === 1 && !jrV) || (jrI === 3 && !jrF);
+    const jrGroups = [ixSteps(JR, jrI, k => this.setState({ jrI: k }))];
+    if (jrI === 1) jrGroups.push({ head: 'Guess first · how close did the ordinance come?', headColor: IXB, hasNote: true, note: 'He drafted a ban on slavery in every western territory after 1800, and put it before Congress. Guess the margin.', minW: '160px', opts: [
+      ixOpt('It passed easily', '', jrV === 'pass', () => this.setState({ jrV: 'pass' })),
+      ixOpt('It failed by a single vote', '', jrV === 'one', () => this.setState({ jrV: 'one' })),
+      ixOpt('It failed badly', '', jrV === 'bad', () => this.setState({ jrV: 'bad' }))] });
+    if (jrI === 3) jrGroups.push({ head: 'Guess first · how many of the six hundred did he free?', headColor: IXB, hasNote: true, note: 'Over his lifetime Jefferson enslaved some six hundred people. Guess how many he freed.', minW: '140px', opts: [
+      ixOpt('None', '', jrF === '0', () => this.setState({ jrF: '0' })),
+      ixOpt('Only ten', '', jrF === '10', () => this.setState({ jrF: '10' })),
+      ixOpt('About half', '', jrF === 'half', () => this.setState({ jrF: 'half' }))] });
+    const jrNotes = [];
+    if (jrI === 3 && jrF) {
+      jrNotes.push(ixNote('r', 'He risked real political capital to write slavery’s restriction into the law of the land, and never seriously moved against the specific, comfortable arrangement of his own house.'));
+      jrNotes.push(ixNote('i', 'He was honest at the scale of the nation and evasive at the scale of Monticello, in the same lifetime, and there is no evidence he ever resolved the contradiction to himself.'));
+    }
+    if (jrI === 1 || jrI === 3) jrNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. The dates, the single vote, the six hundred and the ten are the chapter’s.'));
+    const jrBtns = [];
+    if (!jrWait && jrI < JR.length - 1) jrBtns.push({ label: 'Next: ' + JR[jrI + 1].tab + ' →', onClick: () => this.setState({ jrI: jrI + 1 }) });
+    if (jrI > 0) jrBtns.push({ label: '← Go back', onClick: () => this.setState({ jrI: jrI - 1 }) });
+    if (jrI > 0 || jrV || jrF) jrBtns.push({ label: 'Start over', onClick: () => this.setState({ jrI: 0, jrV: '', jrF: '' }) });
+    const RECORD = ixBase({
+      kicker: 'Interactive · Jefferson’s record on slavery', title: 'The nation and the house', question: 'Can a man write a principle into law and refuse it at his own door?',
+      intro: 'Step through four moments in one lifetime. Two of them ask you to guess first.',
+      hasChoices: true, groups: jrGroups,
+      hasStatus: true, statusColor: IXG, statusHead: jrCur.date,
+      statusText: jrWait ? 'Make your guess above to read the chapter’s answer.' : jrCur.text,
+      notes: jrNotes,
+      ...(jrI === JR.length - 1 && jrF ? ixChallenge('ix-jr', 'One vote in 1784 would have barred slavery from every western territory after 1800. What would that have changed, and what does it say that the man who drafted it freed ten of six hundred?') : {}),
+      hasButtons: jrBtns.length > 0, btns: jrBtns
+    });
+
+    // 4. Who read the sentence back.
+    const WDR = [['sf', 'Seneca Falls, 1848'], ['fd', 'Douglass, 1852'], ['al', 'Lincoln'], ['mk', 'King']];
+    const WD = [
+      { k: 'd1', a: 'sf', t: 'Rewrote the sentence, adding only two words: “and women.”' },
+      { k: 'd2', a: 'fd', t: '“This Fourth of July is yours, not mine. You may rejoice, I must mourn.”' },
+      { k: 'd3', a: 'al', t: 'Called it “a standard maxim for free society.”' },
+      { k: 'd4', a: 'mk', t: 'Called it a promissory note.' }
+    ];
+    const wd = s.wd || {}, wdN = WD.filter(x => wd[x.k]).length, wdDone = wdN === WD.length;
+    const wdLab = v => (WDR.find(r => r[0] === v) || ['', ''])[1];
+    const wdGroups = WD.map((x, i) => ({ head: 'What they did with it · ' + (i + 1) + ' of 4' + (wdDone ? (wd[x.k] === x.a ? ' · as the chapter has it' : ' · the chapter gives this to ' + wdLab(x.a)) : ''), headColor: wdDone ? (wd[x.k] === x.a ? IXG : IXR) : IXB, hasNote: true, note: x.t, minW: '150px', opts: WDR.map(([v, label]) => ixOpt(label, '', wd[x.k] === v, () => this.setState({ wd: { ...wd, [x.k]: v } }))) }));
+    const wdRight = WD.filter(x => wd[x.k] === x.a).length;
+    const wdNotes = [];
+    if (wdDone) wdNotes.push(ixNote('i', 'In essence, the men who wrote “all men are created equal” meant it narrowly. The people they left out took them at their word.'));
+    wdNotes.push(ixNote('s', 'The matching is the activity’s. Every reader and every phrase is the chapter’s.'));
+    const WORDS = ixBase({
+      kicker: 'Interactive · Who read the sentence back', title: 'Four readers, one sentence', question: 'What happens to a promise when the people it left out claim it?',
+      intro: 'Match each line to the reader who said it.',
+      hasChoices: true, groups: wdGroups,
+      hasStatus: true, statusColor: wdDone ? IXG : IXB,
+      statusHead: wdDone ? 'Taken at their word · ' + wdRight + ' of 4 matched as the chapter has them' : 'Matched ' + wdN + ' of 4',
+      statusText: wdDone ? 'Douglass simply read the document back to the people who claimed it. He was not the first, and he would not be the last.' : 'Match all four to see the closing line.',
+      notes: wdNotes,
+      hasButtons: wdN > 0, btns: [{ label: 'Start over', onClick: () => this.setState({ wd: {} }) }]
+    });
+
     const inserts = {
       'The Sugar Act': { 0: [{ isSugar: true }] },
-      'The Stamp Act': { 1: [F.malcom], 3: [{ isCycle: true }] },
+      'The Stamp Act': { 1: [F.malcom], 3: [CYCLE] },
       'The Townshend Acts': { 1: [{ isBoston: true }] },
       'The Boston Massacre': { pre: [F.massacre, { isWitB: true }], 0: [three('lmp-massacre-', 'The Boston Massacre')] },
-      'The Tea Act': { 0: [{ isTea: true }] },
+      'The Tea Act': { 0: [TEA] },
       'The Boston Tea Party': { 0: [F.tea] },
-      'The Intolerable Acts': { 0: [{ isIntolerable: true }] },
       'Lexington and Concord': { pre: [{ isWitL: true }], 0: [F.wollen], 3: [F.dunmore], 4: [F.jamaica] },
       'Breed’s and Bunker Hill': { 0: [F.pyle, { isBunker: true }] },
       'The Last Argument for the King': { pre: [F.timeline] },
       'Common Sense': { 0: [F.paine] },
-      'Independence': { 0: [F.committee], 1: [{ isDecl: true }] },
+      'Independence': { 0: [F.committee] },
       'The clause that was cut': { 0: [F.draft] },
-      'Jefferson’s Record': { 0: [{ isRecord: true }] },
-      'What the words did next': { 3: [{ isWords: true }] }
+      'Jefferson’s Record': { 0: [RECORD] },
+      'What the words did next': { 3: [WORDS] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
@@ -866,14 +998,6 @@ class Component extends DCLogic {
     const suRows = barRows([['Molasses Act, 1733 — largely evaded', 6, 'six pence', B], ['Sugar Act, 1764 — strictly enforced', 3, 'three pence', R]], 6);
     const boRows = barRows([['Townspeople of Boston', 15000, 'about fifteen thousand', G], ['British soldiers', 4000, 'near four thousand', R]], 15000);
     const bkRows = barRows([['British troops sent up the hill', 2200, 'some 2,200', R], ['British killed or wounded', 1054, '1,054', R], ['Militiamen in the works', 500, 'perhaps five hundred', B], ['American losses', 400, 'over four hundred', B]], 2200);
-    const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
-    const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
-    const cyData = [
-      ['Provocation', 'The Stamp Act, 1765: newspapers, pamphlets, legal papers, even playing cards had to carry an official stamp. The Sugar Act had touched a few colonists; the Stamp Act touched nearly all of them.'],
-      ['Resistance', 'The Stamp Act Congress challenged the vice-admiralty courts and “taxation without representation,” and the Sons of Liberty wrecked the stamp collector’s home and gutted Lieutenant Governor Hutchinson’s mansion.'],
-      ['Retreat', 'In 1766 Parliament repealed the Stamp Act as costing more than it earned.'],
-      ['Reassertion', 'In the same breath, the Declaratory Act asserted Parliament’s right to legislate for the colonies “in all cases whatsoever.”']
-    ];
     const vdData = [
       ['The engraving', 'Paul Revere’s The Bloody Massacre carried the scene through the colonies and converted moderates into radicals wholesale.'],
       ['The defense', 'John Adams took the soldiers’ defense when no one else would, and walked a Boston jury through the testimony: the ice and oyster shells and clubs, the soldier knocked to the ground, the voices in the dark.'],
@@ -883,34 +1007,6 @@ class Component extends DCLogic {
     const wbOpts = ['Preston gave the order', 'Preston did not give the order', 'The testimony can’t settle it'];
     const wlData = [["Parker", "Captain John Parker", "Sworn deposition · Lexington, April 25, 1775", "“…ordered our Militia to disperse and not to fire — Immediately said Troops made their Appearance and rushed furiously, fired upon and killed eight of our Party, without receiving any Provocation therefor from us.”", "National Archives, Records of the Continental and Confederation Congresses."], ["The militiamen", "Nathaniel Mullikin, Philip Russell, and 32 other Lexington militiamen", "Joint sworn deposition · April 25, 1775", "“…not a gun was fired by any person in our company on the regulars to our knowledge before they fired on us.”", "Deposition of Nathaniel Mullikin, Philip Russell, and others, Lexington, April 25, 1775 (No. 7), Records of the Continental and Confederation Congresses, National Archives; printed in A Narrative of the Excursion and Ravages of the King’s Troops (Worcester: Isaiah Thomas, 1775)."], ["Pitcairn", "Major John Pitcairn to General Thomas Gage", "Officer’s report · Boston, April 26, 1775", "“I instantly called to the soldiers not to fire, but surround and disarm them.” He reported that “some of the rebels who had jumped over the wall fired four or five shots at the soldiers,” that “my horse was wounded in two places, from some quarter or other,” and that “several shots were fired from a meeting house on our left.” He conceded that the light infantry “began a scattered fire” against his orders.", "Gage Papers, Clements Library."]];
     const wlOpts = ['The militia fired first', 'The regulars fired first', 'The evidence can’t settle it'];
-    const teData = [
-      ['Turf', 'The first drug war of the New World: a battle over turf, fought by merchants watching a subsidized monopoly sell a cheaper and better product into their market.'],
-      ['Principle', 'Exactly what its organizers said it was: a refusal to swallow a constitutional principle dissolved in discounted tea.']
-    ];
-    const inData = [
-      ['Port Act', 'Closed Boston harbor to all trade until the tea was paid for — punishing the many for the actions of a few.'],
-      ['Massachusetts Government Act', 'Took away the colony’s 1691 charter, dissolved the elected government, curtailed town meetings, and gave Britain direct control. The Committees of Correspondence simply resumed the legislature’s duties.'],
-      ['Administration of Justice Act', 'Let royal officials accused of crimes be tried in Britain or elsewhere in the empire.'],
-      ['Quartering Act', 'Applying to all the colonies, it housed troops in unoccupied buildings — not, despite enduring legend, in private homes.'],
-      ['Quebec Act', 'Endorsed French civil law — trials without juries — and the free practice of Catholicism in Canada. The Boston elite feared Massachusetts would share the fate.']
-    ];
-    const dcData = [
-      ['I · Natural rights', 'The affirmation of natural rights. Equality in 1776 meant political equality: no man is born with the right to rule another, no king holds authority by nature.'],
-      ['II · The indictment', 'The long indictment of the king — the oldest form of the breakup letter: it is addressed to one man, and it itemizes.'],
-      ['III · The resolution', 'The resolution for independence. On July 2 the Lee resolution passed, twelve colonies to none, New York abstaining; on July 4 the Declaration itself was adopted.']
-    ];
-    const jrData = [
-      ['1769', 'At twenty-six, he seconded a motion in the House of Burgesses to ease private manumission, and was treated with open hostility by his colleagues for raising it.'],
-      ['1784', 'He drafted an ordinance banning slavery from every western territory after 1800. It failed in Congress by a single vote, because one delegate who favored it was too sick to attend.'],
-      ['1787', 'The Northwest Ordinance carried a version of his ban into law across the territory that became Ohio, Indiana, Illinois, Michigan, and Wisconsin.'],
-      ['Monticello', 'Over his lifetime Jefferson enslaved some six hundred people. He freed only ten — all of them members of the Hemings family, half of them only in his will.']
-    ];
-    const wdData = [
-      ['1848', 'The women at Seneca Falls rewrote the sentence, adding only two words: “and women.”'],
-      ['1852', 'Frederick Douglass, at Corinthian Hall in Rochester: “This Fourth of July is yours, not mine. You may rejoice, I must mourn.”'],
-      ['Lincoln', 'Called it “a standard maxim for free society.”'],
-      ['King', 'Called it a promissory note.']
-    ];
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
@@ -972,17 +1068,11 @@ class Component extends DCLogic {
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
       suRows, boRows, bkRows,
-      cyTabs: tlTabs(cyData, 'cy'), cySel: sel(cyData, 'cy'),
       vdTabs: tlTabs(vdData, 'vd'), vdSel: sel(vdData, 'vd'),
       wbTabs: tlTabs(wbData, 'wb'), wbSel: { who: wbData[s.wb][1], kind: wbData[s.wb][2], text: wbData[s.wb][3], src: wbData[s.wb][4] },
       wbBtns: wbOpts.map((t, i) => ({ label: t, onClick: () => this.setState({ wbr: i }), ...tab(i === s.wbr) })), wbDone: s.wbr >= 0, wbMine: s.wbr >= 0 ? wbOpts[s.wbr] : '',
       wlTabs: tlTabs(wlData, 'wl'), wlSel: { who: wlData[s.wl][1], kind: wlData[s.wl][2], text: wlData[s.wl][3], src: wlData[s.wl][4] },
       wlBtns: wlOpts.map((t, i) => ({ label: t, onClick: () => this.setState({ wlr: i }), ...tab(i === s.wlr) })), wlDone: s.wlr >= 0, wlMine: s.wlr >= 0 ? wlOpts[s.wlr] : '',
-      teTabs: tlTabs(teData, 'te'), teSel: sel(teData, 'te'),
-      inTabs: tlTabs(inData, 'in'), inSel: sel(inData, 'in'),
-      dcTabs: tlTabs(dcData, 'dc'), dcSel: sel(dcData, 'dc'),
-      jrTabs: tlTabs(jrData, 'jr'), jrSel: sel(jrData, 'jr'),
-      wdTabs: tlTabs(wdData, 'wd'), wdSel: sel(wdData, 'wd'),
       hasNotes: !!(d && d.notes && d.notes.length),
       noteGroups,
       fnShow: s.fn > 0, fnN: String(s.fn || ''), fnAria: 'Note ' + (s.fn || ''), fnText: (((d && d.notes) || []).find(x => x.n === s.fn) || { text: '' }).text,
