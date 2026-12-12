@@ -203,18 +203,100 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </figure>
           </sc-if>
 
-          <sc-if value="{{ b.isDissent }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Dissent and its limits, 1631–1663</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ dsTabs }}" as="dt" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ dt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ dt.border }};background:{{ dt.bg }};color:{{ dt.color }}">{{ dt.label }}</button>
-                </sc-for>
+          <sc-if value="{{ b.isIx }}" hint-placeholder-val="{{ false }}">
+            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ b.kicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ b.title }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ b.question }}</div>
               </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ dsSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ dsSel.text }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
               </div>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ b.intro }}</div>
+
+              <sc-if value="{{ b.hasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ b.groups }}" as="g" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ g.headColor }}">{{ g.head }}</div>
+                      <sc-if value="{{ g.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ g.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ g.minW }},1fr));gap:10px">
+                        <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ o.pressed }}" onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ o.label }}</span>
+                            <sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ o.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasStatus }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:6px;border-left:3px solid {{ b.statusColor }};padding:4px 0 4px 16px">
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.2;color:{{ b.statusColor }}">{{ b.statusHead }}</div>
+                  <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;max-width:680px">{{ b.statusText }}</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasTable }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;border-top:1px solid #2c2f36;padding-top:14px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ b.tableColor }};margin-bottom:10px">{{ b.tableHead }}</div>
+                  <div style="display:grid;grid-template-columns:{{ b.tableCols }};min-width:{{ b.tableMin }};font-family:'Inter',sans-serif;font-size:13px;line-height:1.45">
+                    <sc-for list="{{ b.cells }}" as="c" hint-placeholder-count="6">
+                      <div style="padding:9px 10px;border-bottom:1px solid #23262d;color:{{ c.color }};font-weight:{{ c.weight }};background:{{ c.bg }}">{{ c.text }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasTimeline }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top:1px solid #2c2f36;padding-top:14px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">{{ b.tlHead }}</div>
+                  <sc-for list="{{ b.tl }}" as="t" hint-placeholder-count="5">
+                    <div style="display:grid;grid-template-columns:minmax(96px,120px) 1fr;gap:4px 16px;align-items:baseline">
+                      <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#c8c4bc;font-variant-numeric:tabular-nums">{{ t.date }}</div>
+                      <div style="border-left:3px solid {{ t.color }};padding-left:12px;display:flex;flex-direction:column;gap:2px">
+                        <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ t.color }}">{{ t.track }}</span>
+                        <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.5;color:#dcd8d1">{{ t.text }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-for list="{{ b.notes }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ n.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ n.color }}">{{ n.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ n.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
+
+              <sc-if value="{{ b.hasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ b.challenge }}</div>
+                  <textarea aria-label="{{ b.challenge }}" value="{{ b.chVal }}" onChange="{{ b.chChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Your answer is saved in this browser only.</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ b.hasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ b.btns }}" as="bt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ bt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ bt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
 
@@ -295,52 +377,6 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
             </div>
           </sc-if>
 
-          <sc-if value="{{ b.isThinkers }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The thinkers and their books</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ thTabs }}" as="ht" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ ht.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ ht.border }};background:{{ ht.bg }};color:{{ ht.color }}">{{ ht.label }}</button>
-                </sc-for>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">{{ thSel.who }}</div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ thSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ thSel.text }}</div>
-              </div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isAndover }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Andover: the land that did not grow</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ anTabs }}" as="at" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ at.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ at.border }};background:{{ at.bg }};color:{{ at.color }}">{{ at.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ anSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ anSel.text }}</div>
-              </div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isLights }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Old Lights and New Lights</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ olTabs }}" as="ot" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ ot.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ ot.border }};background:{{ ot.bg }};color:{{ ot.color }}">{{ ot.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ olSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ olSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The division soon spilled into politics.</div>
-            </div>
-          </sc-if>
 
         </sc-for>
       </section>
@@ -486,7 +522,7 @@ textarea:focus{outline:none;border-color:#efcf98 !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, ds: 0, rg: 0, th: 0, an: 0, ol: 0, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
+  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, dsI: 0, dsW: '', dsH: '', rg: 0, th: {}, anI: 0, anC: '', anM: '', anS: '', ol: {}, olP: '', fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch6-notes') || '{}') }); } catch (e) {}
@@ -722,8 +758,157 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+    // ---- Interactives. Gold = historical record, blue = simulation, rust = interpretation. ----
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
+    const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
+    const ixBase = o => ({ isIx: true, hasChoices: false, groups: [], hasStatus: false, statusColor: IXG, statusHead: '', statusText: '', hasTable: false, tableHead: '', tableColor: IXG, tableCols: '1fr', tableMin: '0', cells: [], hasTimeline: false, tlHead: '', tl: [], notes: [], hasChallenge: false, challenge: '', chVal: '', chChange: () => {}, hasButtons: false, btns: [], ...o });
+    const ixChallenge = (key, q) => ({ hasChallenge: true, challenge: q, chVal: s.notes[key] || '', chChange: e => this.setNote(key, e.target.value) });
+    const ixSteps = (list, i, go) => ({ head: 'The sequence', headColor: IXG, hasNote: false, note: '', minW: '120px', opts: list.slice(0, i + 1).map((x, k) => ixOpt(x.tab, '', k === i, () => go(k))) });
+    // 1. Dissent and its limits, 1631-1663: two trials, two rulings.
+    const DS = [
+      { tab: '1631', date: '1631', text: 'Roger Williams, a London-born, Cambridge-educated minister who had become a Separatist, arrived in the Massachusetts Bay Colony in 1631 seeking like-minded believers. At the outset the Puritans welcomed him, but they soon judged his views too radical—especially his respect for Native peoples and his insistence that political authority must be separated from religious authority.' },
+      { tab: '1634', date: '1634', text: 'Anne Hutchinson arrives in Boston and quickly becomes one of the colony’s most influential religious thinkers. She begins holding meetings in her home to discuss Scripture.' },
+      { tab: '1635', date: '1635', text: 'In 1635 Williams was tried, convicted of sedition and heresy, and banished.' },
+      { tab: '1636', date: '1636', text: 'He flees south in the winter, finds shelter among the Wampanoag, and acquires land at the head of Narragansett Bay from the Narragansett sachems Canonicus and Miantonomo. There he founds Providence, where people of every faith were welcome, including Catholics and Jews.' },
+      { tab: 'The trial', date: 'The trial', text: 'Hutchinson met her accusers on their own ground: Scripture. On the second day she claimed she had heard “the voice of his own spirit to my soul.” The court heard heresy, and the sentence of banishment followed.' },
+      { tab: '1644', date: '1644', text: 'Williams secures a patent from Parliament uniting the settlements.' },
+      { tab: '1660', date: '1660', text: 'Mary Dyer, a Quaker banished from Massachusetts, is hanged on Boston Common for returning to the colony.' },
+      { tab: '1662', date: '1662', text: 'A synod of ministers adopts the Half-Way Covenant, which allowed the children of baptized but unconverted parents to be baptized themselves: partial membership without the conversion experience full membership required.' },
+      { tab: '1663', date: '1663', text: 'John Clarke obtains a royal charter from Charles II for Rhode Island and Providence Plantations. No person in the colony would be “molested, punished, disquieted, or called in question” for differences of opinion in matters of religion.' }
+    ];
+    const dsI = s.dsI || 0, dsW = s.dsW || '', dsH = s.dsH || '';
+    const dsCur = DS[dsI], dsWait = (dsI === 2 && !dsW) || (dsI === 4 && !dsH);
+    const dsGroups = [ixSteps(DS, dsI, k => this.setState({ dsI: k }))];
+    if (dsI === 2) dsGroups.push({ head: 'Rule first · you sit on the court, 1635', headColor: IXB, hasNote: true, note: 'Civil government, he argued, should punish crimes such as murder and theft; it had no rightful power over matters of conscience such as blasphemy. Rule before you read what the court did.', minW: '170px', opts: [
+      ixOpt('Let him stay', '', dsW === 'stay', () => this.setState({ dsW: 'stay' })),
+      ixOpt('Banish him', '', dsW === 'ban', () => this.setState({ dsW: 'ban' }))] });
+    if (dsI === 4) dsGroups.push({ head: 'Rule first · the same court hears Hutchinson', headColor: IXB, hasNote: true, note: 'Pressed on how she could be certain it was God’s voice, she pointed to Abraham. Abraham had known by an immediate voice that God commanded him to sacrifice Isaac; she, too, had heard “the voice of his own spirit to my soul.” Rule before you read the sentence.', minW: '170px', opts: [
+      ixOpt('Let her stay', '', dsH === 'stay', () => this.setState({ dsH: 'stay' })),
+      ixOpt('Banish her', '', dsH === 'ban', () => this.setState({ dsH: 'ban' }))] });
+    const dsNotes = [];
+    if (dsI === 2 && dsW) {
+      dsNotes.push(ixNote('s', 'Your ruling is part of the activity and changes nothing about the record.'));
+      dsNotes.push(ixNote('r', 'The court convicted him of sedition and heresy. They soon judged his views too radical—especially his respect for Native peoples and his insistence that political authority must be separated from religious authority.'));
+    }
+    if (dsI === 4 && dsH) {
+      dsNotes.push(ixNote('s', 'Your ruling is part of the activity and changes nothing about the record.'));
+      dsNotes.push(ixNote('r', 'By asserting that the Spirit addressed her soul independently of that order, Hutchinson placed her own illumination above the colony’s ordained authority. The court heard heresy, and the sentence of banishment followed.'));
+    }
+    const dsBtns = [];
+    if (!dsWait && dsI < DS.length - 1) dsBtns.push({ label: 'Next: ' + DS[dsI + 1].tab + ' →', onClick: () => this.setState({ dsI: dsI + 1 }) });
+    if (dsI > 0) dsBtns.push({ label: '← Go back', onClick: () => this.setState({ dsI: dsI - 1 }) });
+    if (dsI > 0 || dsW || dsH) dsBtns.push({ label: 'Start over', onClick: () => this.setState({ dsI: 0, dsW: '', dsH: '' }) });
+    const DISSENT = ixBase({
+      kicker: 'Interactive · Dissent and its limits, 1631–1663', title: 'Two defendants, one court', question: 'How much disagreement can a colony built on conscience allow?',
+      intro: 'Step through thirty-two years. Twice the court asks you to rule before the chapter tells you what it did.',
+      hasChoices: true, groups: dsGroups,
+      hasStatus: true, statusColor: IXG, statusHead: dsCur.date,
+      statusText: dsWait ? 'Make your ruling above to read the court’s.' : dsCur.text,
+      notes: dsNotes,
+      ...(dsI === DS.length - 1 ? ixChallenge('ix-ds', 'The same colony that banished Williams in 1635 chartered a neighbor in 1663 where no one could be questioned over religion. What changed in those years, and what did not?') : {}),
+      hasButtons: dsBtns.length > 0, btns: dsBtns
+    });
+
+    // 2. The thinkers and their books: match each man to his book.
+    const THB = [['bc', 'Francis Bacon'], ['lo', 'John Locke'], ['mo', 'Montesquieu'], ['ro', 'Jean-Jacques Rousseau']];
+    const TH = [
+      { k: 'b1', a: 'bc', bk: 'Novum Organum, 1620', t: 'The “new instrument” of learning urged its readers to view the world empirically and obtain knowledge through their own inquiry.' },
+      { k: 'b2', a: 'lo', bk: 'Two Treatises of Government, published anonymously in 1689', t: 'The natural state of man was to be free. Civil rulers derived their authority from the consent of the governed and held their power as a public trust, and rebellion was justified if a government failed to protect the natural rights of life, liberty, and property.' },
+      { k: 'b3', a: 'mo', bk: 'The Spirit of the Laws, 1748', t: 'Despotism rested on fear and a republic on virtue. An ideal government contained a separation of powers, the makers of the law kept separate from those who executed it, with no one person to be judge, jury, and executioner.' },
+      { k: 'b4', a: 'ro', bk: 'The Social Contract, 1762', t: 'A people and its government were bound in a compact. The people, not the government, were the source of political power, popular sovereignty, and the whole citizenry contributed to the “general will.”' }
+    ];
+    const th = s.th || {}, thN = TH.filter(x => th[x.k]).length, thDone = thN === TH.length;
+    const thLab = v => (THB.find(r => r[0] === v) || ['', ''])[1];
+    const thGroups = TH.map(x => ({ head: x.bk + (th[x.k] ? (th[x.k] === x.a ? ' · ' + thLab(x.a) : ' · the chapter gives this to ' + thLab(x.a)) : ''), headColor: th[x.k] ? (th[x.k] === x.a ? IXG : IXR) : IXB, hasNote: !!th[x.k], note: x.t, minW: '160px', opts: THB.map(([v, label]) => ixOpt(label, '', th[x.k] === v, () => this.setState({ th: { ...th, [x.k]: v } }))) }));
+    const thRight = TH.filter(x => th[x.k] === x.a).length;
+    const thNotes = [ixNote('s', 'The matching is the activity’s. Every book and every idea is the chapter’s.')];
+    const THINKERS = ixBase({
+      kicker: 'Interactive · The thinkers and their books', title: 'Four books, four arguments', question: 'Which of these ideas would a colonist have found most dangerous?',
+      intro: 'Name the author of each book. The chapter’s description opens as soon as you choose.',
+      hasChoices: true, groups: thGroups,
+      hasStatus: true, statusColor: thDone ? IXG : IXB,
+      statusHead: thDone ? 'Matched ' + thRight + ' of 4 as the chapter has them' : 'Matched ' + thN + ' of 4',
+      statusText: thDone ? 'Each description is the chapter’s own account of what the book argued.' : 'Choose an author for each book.',
+      notes: thNotes,
+      hasButtons: thN > 0, btns: [{ label: 'Start over', onClick: () => this.setState({ th: {} }) }]
+    });
+
+    // 3. Andover: the land that did not grow.
+    const AN = [
+      { tab: 'The first generation', date: 'The first generation', text: 'In Andover, settled in 1646, first-generation families raised an average of 7.2 children to adulthood, while fathers lived nearly seventy-two years. The land that had supported one household now had to support several.' },
+      { tab: 'The second generation', date: 'The second generation', text: 'Second-generation men married at an average age of nearly twenty-seven. Eldest sons married roughly three years earlier than their younger brothers, reflecting their greater inheritance prospects. Nearly four-fifths of the second generation never left town.' },
+      { tab: 'The result', date: 'The result', text: 'The settlement had grown, but its land had not. For many sons, adulthood meant waiting for an inheritance that might never provide enough.' }
+    ];
+    const anI = s.anI || 0, anC = s.anC || '', anM = s.anM || '', anS = s.anS || '';
+    const anCur = AN[anI], anWait = (anI === 0 && !anC) || (anI === 1 && !(anM && anS));
+    const anGroups = [ixSteps(AN, anI, k => this.setState({ anI: k }))];
+    if (anI === 0) anGroups.push({ head: 'Guess first · how many children did a family raise to adulthood?', headColor: IXB, hasNote: true, note: 'Andover was settled in 1646, and its first fathers lived nearly seventy-two years. Guess the average before you read it.', minW: '150px', opts: [
+      ixOpt('About 3', '', anC === '3', () => this.setState({ anC: '3' })),
+      ixOpt('About 5', '', anC === '5', () => this.setState({ anC: '5' })),
+      ixOpt('About 7', '', anC === '7', () => this.setState({ anC: '7' }))] });
+    if (anI === 1) {
+      anGroups.push({ head: 'Guess first · at what age did second-generation men marry?', headColor: IXB, hasNote: true, note: 'Their fathers held the land, and the sons waited on it.', minW: '140px', opts: [
+        ixOpt('About 21', '', anM === '21', () => this.setState({ anM: '21' })),
+        ixOpt('About 24', '', anM === '24', () => this.setState({ anM: '24' })),
+        ixOpt('Nearly 27', '', anM === '27', () => this.setState({ anM: '27' }))] });
+      anGroups.push({ head: 'And how many of them never left town?', headColor: IXB, hasNote: false, note: '', minW: '140px', opts: [
+        ixOpt('About a quarter', '', anS === 'q', () => this.setState({ anS: 'q' })),
+        ixOpt('About half', '', anS === 'h', () => this.setState({ anS: 'h' })),
+        ixOpt('Nearly four-fifths', '', anS === 'f', () => this.setState({ anS: 'f' }))] });
+    }
+    const anNotes = [];
+    if (anI === 2) anNotes.push(ixNote('i', 'The settlement had grown, but its land had not.'));
+    if (anI === 0 || anI === 1) anNotes.push(ixNote('s', 'The answer choices at this step are supplied by the activity. Every Andover figure is the chapter’s.'));
+    const anBtns = [];
+    if (!anWait && anI < AN.length - 1) anBtns.push({ label: 'Next: ' + AN[anI + 1].tab + ' →', onClick: () => this.setState({ anI: anI + 1 }) });
+    if (anI > 0) anBtns.push({ label: '← Go back', onClick: () => this.setState({ anI: anI - 1 }) });
+    if (anI > 0 || anC || anM || anS) anBtns.push({ label: 'Start over', onClick: () => this.setState({ anI: 0, anC: '', anM: '', anS: '' }) });
+    const ANDOVER = ixBase({
+      kicker: 'Interactive · Andover: the land that did not grow', title: 'Three numbers, one town', question: 'What happens to a family farm when every generation doubles?',
+      intro: 'Guess each figure before the chapter gives it. The result opens once all three are in.',
+      hasChoices: true, groups: anGroups,
+      hasStatus: true, statusColor: IXG, statusHead: anCur.date,
+      statusText: anWait ? 'Make your guess above to read the figures.' : anCur.text,
+      notes: anNotes,
+      hasButtons: anBtns.length > 0, btns: anBtns
+    });
+
+    // 4. Old Lights and New Lights.
+    const OLP = [['ol', 'Old Lights'], ['nl', 'New Lights']];
+    const OL = [
+      { k: 'o1', a: 'ol', t: 'The wealthier merchant classes.' },
+      { k: 'o2', a: 'nl', t: 'The younger converts, farmers and laborers.' },
+      { k: 'o3', a: 'ol', t: 'Kept to the structured and hierarchical tradition.' },
+      { k: 'o4', a: 'nl', t: 'Went to the new: a more inclusive, egalitarian, and individual-centered worship that sought a more personal and emotional connection with God.' },
+      { k: 'o5', a: 'ol', t: 'Labeled the other side agitators and “enthusiasts,” a word that meant mindless, fanatical, even Satanic, and a threat to the social order.' }
+    ];
+    const ol = s.ol || {}, olP = s.olP || '';
+    const olN = OL.filter(x => ol[x.k]).length, olDone = olN === OL.length;
+    const olLab = v => (OLP.find(r => r[0] === v) || ['', ''])[1];
+    const olGroups = OL.map((x, i) => ({ head: 'Description ' + (i + 1) + ' of 5' + (olDone ? (ol[x.k] === x.a ? ' · as the chapter has it' : ' · the chapter gives this to the ' + olLab(x.a)) : ''), headColor: olDone ? (ol[x.k] === x.a ? IXG : IXR) : IXB, hasNote: true, note: x.t, minW: '150px', opts: OLP.map(([v, label]) => ixOpt(label, '', ol[x.k] === v, () => this.setState({ ol: { ...ol, [x.k]: v } }))) }));
+    if (olDone) olGroups.push({ head: 'Predict · where did the division go next?', headColor: IXB, hasNote: true, note: 'The split ran through congregations and whole towns. Predict where it went from there.', minW: '150px', opts: [
+      ixOpt('It faded out', '', olP === 'f', () => this.setState({ olP: 'f' })),
+      ixOpt('It stayed inside the churches', '', olP === 'c', () => this.setState({ olP: 'c' })),
+      ixOpt('It spilled into politics', '', olP === 'p', () => this.setState({ olP: 'p' }))] });
+    const olRight = OL.filter(x => ol[x.k] === x.a).length;
+    const olNotes = [];
+    if (olDone && olP) olNotes.push(ixNote('r', 'The division soon spilled into politics.'));
+    olNotes.push(ixNote('s', 'The two piles and the prediction are the activity’s. Every description is the chapter’s.'));
+    const LIGHTS = ixBase({
+      kicker: 'Interactive · Old Lights and New Lights', title: 'Two sides of one revival', question: 'What does a fight about worship have to do with who holds power?',
+      intro: 'Place each description with the side it belongs to, then predict where the split went.',
+      hasChoices: true, groups: olGroups,
+      hasStatus: true, statusColor: olDone && olP ? IXG : IXB,
+      statusHead: olDone ? (olP ? 'Where it went' : 'Placed, with ' + olRight + ' of 5 as the chapter has them') : 'Placed ' + olN + ' of 5',
+      statusText: olDone ? (olP ? 'The division soon spilled into politics.' : 'Make the prediction below.') : 'Place every description to go on.',
+      notes: olNotes,
+      ...(olDone && olP ? ixChallenge('ix-ol', 'One side called the other mindless and a threat to the social order. What was actually at stake for the merchants in how their neighbors worshipped?') : {}),
+      hasButtons: !!(olN || olP), btns: [{ label: 'Start over', onClick: () => this.setState({ ol: {}, olP: '' }) }]
+    });
+
     const inserts = {
-      'Dissent: Roger Williams and Anne Hutchinson': { 0: [F.boughton], 2: [F.williams], 5: [F.hutch], 7: [F.murder], 8: [{ isDissent: true }] },
+      'Dissent: Roger Williams and Anne Hutchinson': { 0: [F.boughton], 2: [F.williams], 5: [F.hutch], 7: [F.murder], 8: [DISSENT] },
       'Salem, 1692': { 0: [F.trial, { isSalem: true }] },
       'Puritans and Indians': { 0: [F.rowlandson] },
       'Pennsylvania': { 1: [F.contention] },
@@ -731,8 +916,8 @@ class Component extends DCLogic {
       'Maryland': { 0: [{ isMaryland: true }, F.moll] },
       'The British West Indies': { 0: [{ isIsland: true }] },
       'Four Regions, One Crown': { 0: [{ isRegions: true }] },
-      'The Enlightenment': { 2: [F.locke], 3: [{ isThinkers: true }] },
-      'The Great Awakening': { 2: [{ isAndover: true }], 4: [F.whitefield], 6: [{ isLights: true }] }
+      'The Enlightenment': { 2: [F.locke], 3: [THINKERS] },
+      'The Great Awakening': { 2: [ANDOVER], 4: [F.whitefield], 6: [LIGHTS] }
     };
     const sections = d ? d.sections.map((sec, i) => {
       const blocks = [];
@@ -756,20 +941,7 @@ class Component extends DCLogic {
     const mdRows = barRows([['Marriages in one county that ended within eight years with the death of a husband or wife', 50, 'half', B], ['Men who did not live to fifty', 70, 'nearly 70 percent', R], ['Children born in Maryland who reached adulthood', 50, 'only half', G]], 100);
     const biRows = barRows([['Enslaved Africans', 46502, '46,502', R], ['White settlers', 19568, '19,568', G]]);
 
-    const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
-    const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
 
-    const dsData = [
-      ['1631', 'Roger Williams, a London-born, Cambridge-educated minister who had become a Separatist, arrives in the Massachusetts Bay Colony seeking like-minded believers. The Puritans welcomed him, but soon judged his views too radical.'],
-      ['1634', 'Anne Hutchinson arrives in Boston and quickly becomes one of the colony’s most influential religious thinkers. She begins holding meetings in her home to discuss Scripture.'],
-      ['1635', 'Williams is tried, convicted of sedition and heresy, and banished.'],
-      ['1636', 'He flees south in the winter, finds shelter among the Wampanoag, and acquires land at the head of Narragansett Bay from the Narragansett sachems Canonicus and Miantonomo. There he founds Providence, where people of every faith were welcome, including Catholics and Jews.'],
-      ['The trial', 'Hutchinson met her accusers on their own ground: Scripture. On the second day she claimed she had heard “the voice of his own spirit to my soul.” The court heard heresy, and the sentence of banishment followed.'],
-      ['1644', 'Williams secures a patent from Parliament uniting the settlements.'],
-      ['1660', 'Mary Dyer, a Quaker banished from Massachusetts, is hanged on Boston Common for returning to the colony.'],
-      ['1662', 'A synod of ministers adopts the Half-Way Covenant, which allowed the children of baptized but unconverted parents to be baptized themselves: partial membership without the conversion experience full membership required.'],
-      ['1663', 'John Clarke obtains a royal charter from Charles II for Rhode Island and Providence Plantations. No person in the colony would be “molested, punished, disquieted, or called in question” for differences of opinion in matters of religion.']
-    ];
     const rgData = [
       { label: 'New England', who: 'New England admitted members by church covenant.', econ: 'Rocky soil permitted only small-scale farming and pushed the region toward commerce, fishing, and shipbuilding.', order: 'A Bible commonwealth turning into a merchant republic.' },
       { label: 'The Middle Colonies', who: 'The Middle Colonies offered toleration and found their diversity in it.', econ: 'They exported grain, with Philadelphia as Pennsylvania’s port.', order: 'A plural society turning on itself over land.' },
@@ -777,22 +949,6 @@ class Component extends DCLogic {
       { label: 'The West Indies', who: 'By 1680, 175 planters dominated the island’s economy, owning more than half of its land.', econ: 'Sugar, a rich man’s crop because it paid only on large plantations.', order: 'An island slave society exported to the mainland.' }
     ];
     const rgTabs = rgData.map((c, i) => ({ label: c.label, onClick: () => this.setState({ rg: i }), ...tab(i === s.rg) }));
-    const thData = [
-      ['Francis Bacon', 'Novum Organum, 1620', 'The “new instrument” of learning urged its readers to view the world empirically and obtain knowledge through their own inquiry.'],
-      ['John Locke', 'Two Treatises of Government, published anonymously in 1689', 'The natural state of man was to be free. Civil rulers derived their authority from the consent of the governed and held their power as a public trust, and rebellion was justified if a government failed to protect the natural rights of life, liberty, and property.'],
-      ['Montesquieu', 'The Spirit of the Laws, 1748', 'Despotism rested on fear and a republic on virtue. An ideal government contained a separation of powers, the makers of the law kept separate from those who executed it, with no one person to be judge, jury, and executioner.'],
-      ['Jean-Jacques Rousseau', 'The Social Contract, 1762', 'A people and its government were bound in a compact. The people, not the government, were the source of political power, popular sovereignty, and the whole citizenry contributed to the “general will.”']
-    ];
-    const thTabs = thData.map((c, i) => ({ label: c[0], onClick: () => this.setState({ th: i }), ...tab(i === s.th) }));
-    const anData = [
-      ['The first generation', 'In Andover, settled in 1646, first-generation families raised an average of 7.2 children to adulthood, while fathers lived nearly seventy-two years. The land that had supported one household now had to support several.'],
-      ['The second generation', 'Second-generation men married at an average age of nearly twenty-seven. Eldest sons married roughly three years earlier than their younger brothers, reflecting their greater inheritance prospects. Nearly four-fifths of the second generation never left town.'],
-      ['The result', 'The settlement had grown, but its land had not. For many sons, adulthood meant waiting for an inheritance that might never provide enough.']
-    ];
-    const olData = [
-      ['Old Lights', 'The wealthier merchant classes, keeping to the structured and hierarchical tradition. They labeled the New Lights agitators and “enthusiasts,” a word that meant mindless, fanatical, even Satanic, and a threat to the social order.'],
-      ['New Lights', 'The younger converts, farmers and laborers, going to the new: a more inclusive, egalitarian, and individual-centered worship that sought a more personal and emotional connection with God.']
-    ];
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
@@ -854,11 +1010,7 @@ class Component extends DCLogic {
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
       slRows, svRows, svSegs, mdRows, biRows,
-      dsTabs: tlTabs(dsData, 'ds'), dsSel: sel(dsData, 'ds'),
       rgTabs, rgSel: rgData[s.rg],
-      thTabs, thSel: { date: thData[s.th][0], who: thData[s.th][1], text: thData[s.th][2] },
-      anTabs: tlTabs(anData, 'an'), anSel: sel(anData, 'an'),
-      olTabs: tlTabs(olData, 'ol'), olSel: sel(olData, 'ol'),
       hasNotes: !!(d && d.notes && d.notes.length),
       noteGroups,
       fnShow: s.fn > 0, fnN: String(s.fn || ''), fnAria: 'Note ' + (s.fn || ''), fnText: (((d && d.notes) || []).find(x => x.n === s.fn) || { text: '' }).text,
