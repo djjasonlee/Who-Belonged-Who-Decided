@@ -305,15 +305,16 @@ class Component extends DCLogic {
     const openers = { I: 'unit-1.html', II: 'unit-2.html', III: 'unit-3.html', IV: 'unit-4.html', V: 'unit-5.html', VI: 'unit-6.html', VII: 'unit-7.html', VIII: 'unit-8.html', IX: 'unit-9.html' };
     const vs = this.state.vol;
     const V2C = [{ href: 'chapter-21.html', num: '21', title: 'Reconstruction to Redemption', sub: 'Northern Fatigue and Southern Vengeance, 1865–1877', img: 'ch21.jpg', alt: 'Engraving of a Black man casting his first vote while others wait in line' },
+        { href: 'chapter-22.html', num: '22', title: 'The New South', sub: 'Accommodation, Agitation, and the Struggle for Black Citizenship, 1877–1900', img: 'ch22.jpg', alt: 'Booker T. Washington and W. E. B. Du Bois, side by side' },
         { href: 'chapter-32.html', num: '32', title: 'The Thousand-Step Road', sub: 'World War II, Part One, 1919–1941', img: 'ch32.jpg', alt: 'Men in a motor launch rescue a survivor beside the battleship USS West Virginia at Pearl Harbor' },
         { href: 'chapter-33.html', num: '33', title: 'Arsenal, Home Front, and Victory', sub: 'World War II, Part Two, 1941–1945', img: 'ch33.jpg', alt: 'Soldiers wade from a landing craft toward Omaha Beach on D-Day' }];
     return {
       isV1: vs === 1, isV2: vs === 2,
-      vols: [[1, 'Volume I', 'American History to 1865', 'Chapters 1–20 · Units I–IX'], [2, 'Volume II', 'American History since 1865', 'Chapters 21, 32 and 33 so far']].map(v => ({ label: v[1], title: v[2], chs: v[3], pressed: vs === v[0] ? 'true' : 'false', img: v[0] === 1 ? 'ch1.jpg' : 'v2-volume.jpg', pos: v[0] === 1 ? '60% 12%' : '100% 30%', cta: vs === v[0] ? 'Chapters below ↓' : 'Show this volume →', pick: () => this.pickVol(v[0]) })),
+      vols: [[1, 'Volume I', 'American History to 1865', 'Chapters 1–20 · Units I–IX'], [2, 'Volume II', 'American History since 1865', 'Chapters 21, 22, 32 and 33 so far']].map(v => ({ label: v[1], title: v[2], chs: v[3], pressed: vs === v[0] ? 'true' : 'false', img: v[0] === 1 ? 'ch1.jpg' : 'v2-volume.jpg', pos: v[0] === 1 ? '60% 12%' : '100% 30%', cta: vs === v[0] ? 'Chapters below ↓' : 'Show this volume →', pick: () => this.pickVol(v[0]) })),
       v2cards: V2C,
       v2units: [
-        ['unit-10', 'Unit X', 'Reconstruction and the New South', ['21'], [['22', 'The New South', '1877–1900']]],
-        ['unit-11', 'Unit XI', 'West, Industry, and Labor', [], [['23', 'The Western Frontier: The Last Indian Wars', '1866–1896'], ['24', 'Innovation and the Second Industrial Revolution', '1870–1900'], ['25', 'Labor, Politics, and Reform in the Gilded Age', '1870–1896']]],
+        ['unit-10', 'Unit X', 'Reconstruction and the New South', ['21', '22'], []],
+        ['unit-11', 'Unit XI', 'West, Industry, and Labor', [], [['23', 'The Last Indian Wars', '1866–1896'], ['24', 'Innovation and the Second Industrial Revolution', '1870–1900'], ['25', 'Labor, Politics, and Reform in the Gilded Age', '1870–1896']]],
         ['unit-12', 'Unit XII', 'Cities, Reform, and Empire', [], [['26', 'Urbanization and Immigration', '1880–1900'], ['27', 'The Progressive Movement', '1890–1916'], ['28', 'Twentieth-Century Imperialism and World War I', '1890–1920']]],
         ['unit-13', 'Unit XIII', 'Boom and Bust', [], [['29', 'The Roaring Twenties', '1919–1929'], ['30', 'The Great Depression', '1929–1932'], ['31', 'The New Deal', '1932–1940']]],
         ['unit-14', 'Unit XIV', 'The Second World War', ['32', '33'], []]
@@ -375,11 +376,12 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
 #ss-panel .ss-msg{font-size:14px;line-height:1.6;color:#a3a7ae;padding:10px 0 16px}
 #ss-panel a.ss-r{display:block;padding:16px 0;border-top:1px solid #23262d;color:inherit;text-decoration:none}
 #ss-panel a.ss-r:hover .ss-s{color:#f2efe9}
-#ss-panel .ss-w{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98;margin-bottom:6px}
+#ss-panel .ss-w{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98;margin-bottom:6px}
 #ss-panel .ss-s{font-family:'Newsreader',serif;font-size:18px;line-height:1.55;color:#c8c4bc}
 #ss-panel mark{background:#efcf98;color:#16171a;border-radius:3px;padding:0 2px}
 .ss-flash{animation:ssflash 3.2s ease 1;border-radius:6px}
 @keyframes ssflash{0%,55%{box-shadow:0 0 0 6px rgba(239,207,152,.16),0 0 0 7px rgba(239,207,152,.75)}100%{box-shadow:0 0 0 6px rgba(239,207,152,0),0 0 0 7px rgba(239,207,152,0)}}
+.ss-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1200;font-family:'Inter',sans-serif;font-size:13px;color:#f2efe9;background:rgba(22,23,26,.92);border:1px solid #2c2f36;border-radius:999px;padding:10px 20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 </style>
 <script>
 (function () {
@@ -434,13 +436,14 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
     list.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.ss-r'); if (a && a.getAttribute('href').split('#')[0] === location.pathname.split('/').pop()) { e.preventDefault(); close(); location.hash = a.getAttribute('href').split('#')[1]; arrive(); } });
     run(); input.focus(); load(function () {});
   }
+  function toast(t) { var e = el('div', 'ss-toast', t); e.setAttribute('role', 'status'); document.body.appendChild(e); setTimeout(function () { e.remove(); }, 4000); }
   function arrive() {
     var m = /^#find=(.+)$/.exec(location.hash); if (!m) return; var want; try { want = decodeURIComponent(m[1]); } catch (e) { return; }
     var tries = 0, t = setInterval(function () {
       tries++; var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), node, hit = null;
       while ((node = w.nextNode())) { if (node.nodeValue.indexOf(want) >= 0 && !(node.parentElement.closest('#ss-panel,script,style'))) { hit = node.parentElement; break; } }
-      if (hit) { clearInterval(t); var box = hit.closest('p,li,blockquote') || hit; var old = document.querySelectorAll('.ss-flash'); for (var q = 0; q < old.length; q++) old[q].classList.remove('ss-flash'); box.scrollIntoView({ block: 'center' }); void box.offsetWidth; box.classList.add('ss-flash'); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
-      else if (tries > 30) clearInterval(t);
+      if (hit) { clearInterval(t); var box = hit.closest('p,li,blockquote') || hit; var old = document.querySelectorAll('.ss-flash'); for (var q = 0; q < old.length; q++) old[q].classList.remove('ss-flash'); box.scrollIntoView({ block: 'center', behavior: 'instant' }); void box.offsetWidth; box.classList.add('ss-flash'); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+      else if (tries > 30) { clearInterval(t); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} toast('Couldn\u2019t jump to that passage \u2014 try searching again.'); }
     }, 300);
   }
   function addButton() {
