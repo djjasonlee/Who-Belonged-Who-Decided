@@ -91,7 +91,7 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">8</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">6</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">5</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Culture regions</div></div>
       </div>
@@ -237,10 +237,38 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
 
           <sc-if value="{{ b.isTimeline }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:28px">
-              <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline">
-                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The evidence, in years ago</div>
-                <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199">Select a site</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ txkicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ txtitle }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ txquestion }}</div>
               </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+              </div>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ txintro }}</div>
+              <sc-if value="{{ txhasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ txgroups }}" as="txg" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ txg.headColor }}">{{ txg.head }}</div>
+                      <sc-if value="{{ txg.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ txg.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ txg.minW }},1fr));gap:10px">
+                        <sc-for list="{{ txg.opts }}" as="txo" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ txo.pressed }}" onClick="{{ txo.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ txo.border }};background:{{ txo.bg }};color:{{ txo.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ txo.label }}</span>
+                            <sc-if value="{{ txo.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ txo.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ txShowBody }}" hint-placeholder-val="{{ false }}">
               <div style="position:relative;height:120px;margin:0 8px">
                 <div style="position:absolute;left:0;right:0;top:70px;height:1px;background:#4a4e57"></div>
                 <sc-for list="{{ tlTicks }}" as="k" hint-placeholder-count="0">
@@ -275,59 +303,70 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
                   </sc-for>
                 </div>
               </sc-if>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isRegions }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);display:flex;flex-direction:column">
-              <div style="padding:24px clamp(20px,3vw,32px) 0;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Geography did the sorting</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;padding:20px clamp(20px,3vw,32px);border-bottom:1px solid #2c2f36">
-                <sc-for list="{{ regionTabs }}" as="r" hint-placeholder-count="5">
-                  <button onClick="{{ r.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.06em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ r.border }};background:{{ r.bg }};color:{{ r.color }}">{{ r.name }}</button>
-                </sc-for>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 40px;padding:28px clamp(20px,3vw,32px) 32px">
-                <div style="display:flex;flex-direction:column;gap:8px">
-                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">Basis of life</div>
-                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:34px;line-height:1.05;color:#efcf98">{{ region.basis }}</div>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:14px">
-                  <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.55;color:#dcd8d1;text-wrap:pretty">{{ region.life }}</div>
-                  <div style="font-family:'Newsreader',serif;font-style:italic;font-size:16px;line-height:1.5;color:#a3a7ae;text-wrap:pretty">{{ region.note }}</div>
-                </div>
-              </div>
-            </div>
-          </sc-if>
-
-          <sc-if value="{{ b.isTrep }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
-                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Cranial surgery, four centuries apart</div>
-                <div style="display:flex;gap:4px">
-                  <sc-for list="{{ trepTabs }}" as="tt" hint-placeholder-count="2">
-                    <button onClick="{{ tt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;cursor:pointer;border:1px solid {{ tt.border }};background:{{ tt.bg }};color:{{ tt.color }};border-radius:999px">{{ tt.label }}</button>
-                  </sc-for>
-                </div>
-              </div>
-              <sc-for list="{{ trepRows }}" as="tr" hint-placeholder-count="2">
-                <div style="display:flex;flex-direction:column;gap:10px">
-                  <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
-                    <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ tr.label }}</div>
-                    <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;color:{{ tr.color }}">{{ tr.range }}</div>
-                  </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)">
-                    <div style="position:absolute;left:0;top:0;bottom:0;width:{{ tr.lo }};background:{{ tr.color }};transition:width .5s ease"></div>
-                    <div style="position:absolute;left:{{ tr.lo }};top:0;bottom:0;width:{{ tr.span }};background:{{ tr.color }};opacity:.4;transition:all .5s ease"></div>
+              </sc-if>
+              <sc-for list="{{ txnotes }}" as="txn" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ txn.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ txn.color }}">{{ txn.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ txn.text }}</span>
                   </div>
                 </div>
               </sc-for>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Shaded end of each bar shows the range. Civil War survival is the complement of the 46–56% mortality given in the text.</div>
+              <sc-if value="{{ txhasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ txchallenge }}</div>
+                  <textarea aria-label="{{ txchallenge }}" value="{{ txchVal }}" onChange="{{ txchChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Your answer is saved in this browser only.</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ txhasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ txbtns }}" as="txbt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ txbt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ txbt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
 
+
+
           <sc-if value="{{ b.isNatchez }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Test the traditional account</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ nxkicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ nxtitle }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ nxquestion }}</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+              </div>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ nxintro }}</div>
+              <sc-if value="{{ nxhasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ nxgroups }}" as="nxg" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ nxg.headColor }}">{{ nxg.head }}</div>
+                      <sc-if value="{{ nxg.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ nxg.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ nxg.minW }},1fr));gap:10px">
+                        <sc-for list="{{ nxg.opts }}" as="nxo" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ nxo.pressed }}" onClick="{{ nxo.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ nxo.border }};background:{{ nxo.bg }};color:{{ nxo.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ nxo.label }}</span>
+                            <sc-if value="{{ nxo.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ nxo.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ nxShowBody }}" hint-placeholder-val="{{ false }}">
               <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.6;color:#c8c4bc;max-width:620px;text-wrap:pretty">Apply the rule as the French recorded it: every Sun, Noble, and Honored person marries a commoner, and rank follows the mother. Advance the generations and watch what happens to a nation of about three thousand.</div>
               <div style="display:flex;flex-direction:column;gap:10px">
                 <div style="display:flex;height:40px;width:100%;background:rgba(255,255,255,.07);overflow:hidden">
@@ -351,13 +390,68 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
                 </div>
                 <input type="range" min="0" max="20" step="1" value="{{ gen }}" onChange="{{ onGen }}" style="width:100%;accent-color:#efcf98">
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Illustrative model, not census data. Assumes two children per couple; a Sun or Noble father’s children drop one rank, an Honored father’s become commoners.</div>
+              </sc-if>
+              <sc-for list="{{ nxnotes }}" as="nxn" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ nxn.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ nxn.color }}">{{ nxn.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ nxn.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-if value="{{ nxhasChallenge }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                  <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#efcf98">Challenge the simulation</div>
+                  <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#f2efe9;max-width:680px">{{ nxchallenge }}</div>
+                  <textarea aria-label="{{ nxchallenge }}" value="{{ nxchVal }}" onChange="{{ nxchChange }}" placeholder="Your answer…" rows="4" style="width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14);color:#f2efe9;font-family:'Newsreader',serif;font-size:17px;line-height:1.55;padding:14px 16px;resize:vertical;border-radius:12px"></textarea>
+                  <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Your answer is saved in this browser only.</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ nxhasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ nxbtns }}" as="nxbt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ nxbt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ nxbt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
 
           <sc-if value="{{ b.isArrows }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:28px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · One arrow, five arrows</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ axkicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ axtitle }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ axquestion }}</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+              </div>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ axintro }}</div>
+              <sc-if value="{{ axhasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ axgroups }}" as="axg" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ axg.headColor }}">{{ axg.head }}</div>
+                      <sc-if value="{{ axg.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ axg.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ axg.minW }},1fr));gap:10px">
+                        <sc-for list="{{ axg.opts }}" as="axo" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ axo.pressed }}" onClick="{{ axo.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ axo.border }};background:{{ axo.bg }};color:{{ axo.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ axo.label }}</span>
+                            <sc-if value="{{ axo.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ axo.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ axShowBody }}" hint-placeholder-val="{{ false }}">
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px">
                 <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
                   <div style="height:120px;width:100%;display:flex;align-items:center;justify-content:center">
@@ -375,6 +469,7 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
                   <button onClick="{{ breakOne }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.06em;padding:12px 16px;cursor:pointer;border:1px solid #efcf98;background:transparent;color:#efcf98;border-radius:999px">{{ oneLabel }}</button>
                   <div style="font-family:'Newsreader',serif;font-size:16px;color:#a3a7ae;font-style:italic;min-height:24px">{{ oneMsg }}</div>
                 </div>
+                <sc-if value="{{ axShowBundle }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
                   <div style="height:120px;width:100%;display:flex;align-items:center;justify-content:center">
                     <div style="position:relative;display:flex;flex-direction:column;gap:5px;transform:{{ bundleTf }};transition:transform .07s linear">
@@ -392,13 +487,62 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
                   <button onClick="{{ tryBundle }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.06em;padding:12px 16px;cursor:pointer;border:1px solid #efcf98;background:transparent;color:#efcf98;border-radius:999px">Try to break the bundle</button>
                   <div style="font-family:'Newsreader',serif;font-size:16px;color:#a3a7ae;font-style:italic;min-height:24px">{{ bundleMsg }}</div>
                 </div>
+                </sc-if>
               </div>
+              </sc-if>
+              <sc-for list="{{ axnotes }}" as="axn" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ axn.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ axn.color }}">{{ axn.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ axn.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-if value="{{ axhasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ axbtns }}" as="axbt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ axbt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ axbt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
 
           <sc-if value="{{ b.isCollapse }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · Two centers under strain, 400–1450 C.E.</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">{{ cxkicker }}</div>
+                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#f2efe9">{{ cxtitle }}</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">{{ cxquestion }}</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-family:'Inter',sans-serif;font-size:12px;color:#a3a7ae">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#efcf98;margin-right:6px"></span>Historical record</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8ea4bb;margin-right:6px"></span>Simulation</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c2653f;margin-right:6px"></span>Interpretation</span>
+              </div>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:680px">{{ cxintro }}</div>
+              <sc-if value="{{ cxhasChoices }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <sc-for list="{{ cxgroups }}" as="cxg" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2f36;padding-top:16px">
+                      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{{ cxg.headColor }}">{{ cxg.head }}</div>
+                      <sc-if value="{{ cxg.hasNote }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;max-width:680px">{{ cxg.note }}</div>
+                      </sc-if>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ cxg.minW }},1fr));gap:10px">
+                        <sc-for list="{{ cxg.opts }}" as="cxo" hint-placeholder-count="2">
+                          <button type="button" class="gl" aria-pressed="{{ cxo.pressed }}" onClick="{{ cxo.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;border:2px solid {{ cxo.border }};background:{{ cxo.bg }};color:{{ cxo.color }}">
+                            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.35">{{ cxo.label }}</span>
+                            <sc-if value="{{ cxo.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Newsreader',serif;font-size:16px;line-height:1.45;opacity:.9">{{ cxo.sub }}</span></sc-if>
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ cxShowBody }}" hint-placeholder-val="{{ false }}">
               <sc-for list="{{ colTracks }}" as="ct" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:8px">
                   <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:20px">{{ ct.name }}</div>
@@ -424,6 +568,23 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
                 <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.15">{{ colSel.title }}</div>
                 <div style="font-family:'Newsreader',serif;font-size:17px;line-height:1.6;color:#c8c4bc;max-width:620px;text-wrap:pretty">{{ colSel.text }}</div>
               </div>
+              </sc-if>
+              <sc-for list="{{ cxnotes }}" as="cxn" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;align-items:flex-start;max-width:720px">
+                  <span style="flex:none;margin-top:7px;width:10px;height:10px;border-radius:50%;background:{{ cxn.color }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{{ cxn.color }}">{{ cxn.label }}</span>
+                    <span style="font-family:'Newsreader',serif;font-size:17px;line-height:1.55;color:#c8c4bc;text-wrap:pretty">{{ cxn.text }}</span>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-if value="{{ cxhasButtons }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <sc-for list="{{ cxbtns }}" as="cxbt" hint-placeholder-count="2">
+                    <button type="button" class="gl" onClick="{{ cxbt.onClick }}" style="font-family:'Inter',sans-serif;font-size:13px;padding:10px 18px;border-radius:999px;border:2px solid #efcf98;background:transparent;color:#efcf98;cursor:pointer">{{ cxbt.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
         </sc-for>
@@ -570,7 +731,7 @@ input[type="range"]:focus-visible{outline:2px solid #efcf98;outline-offset:4px;b
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, tl: 'whitesands', region: 0, gen: 0, broken: false, bundleTf: 'none', bundleTries: 0, col: 'peak', trep: 'survival', fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
+  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, tl: 'whitesands', gen: 0, broken: false, bundleTf: 'none', bundleTries: 0, col: 'peak', txMark: '', txP: {}, nxP: '', axP1: '', axP2: '', cxP: '', cxOpened: {}, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch1-notes') || '{}') }); } catch (e) {}
@@ -778,6 +939,22 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state, d = s.data;
+
+    // Group Notes by the section that first cites them, so the list isn't one flat wall of entries.
+    const noteSection = {};
+    if (d) {
+      const scan = (arr, label) => (arr || []).forEach(text => { (d.fn[text] || []).forEach(([, k]) => { if (!(k in noteSection)) noteSection[k] = label; }); });
+      scan(d.head, 'Introduction');
+      d.sections.forEach(sec => scan(sec.paras, sec.sub ? sec.title + ': ' + sec.sub : sec.title));
+      scan(d.questions, 'Questions for Consideration');
+      scan(d.thenNow, 'Then and Now');
+    }
+    const noteGroups = []; const noteGroupIdx = {};
+    ((d && d.notes) || []).forEach(x => {
+      const label = noteSection[x.n] || 'General';
+      if (!(label in noteGroupIdx)) { noteGroupIdx[label] = noteGroups.length; noteGroups.push({ label, items: [] }); }
+      noteGroups[noteGroupIdx[label]].items.push({ n: String(x.n), id: 'note-' + x.n, text: x.text, aria: 'Back to note ' + x.n + ' in the chapter', back: () => { const e = document.getElementById('fnref-' + x.n); if (e) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
+    });
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
@@ -785,10 +962,10 @@ class Component extends DCLogic {
     const inserts = {
       'Where the Myth Comes From': { 1: [{ isImage: true, ratio: '1600/1124', hasCredit: true, credit: 'Credit: Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-54873', slot: 'buffalo-bill', src: 'buffalo-bill-1899.jpg', fit: 'contain', placeholder: 'Image: Buffalo Bill’s Wild West poster, 1899', caption: 'Figure 1.1 · Buffalo Bill’s Wild West and Congress of Rough Riders of the World. Chromolithograph poster, Courier Litho. Co., Buffalo, 1899. The banner promises “a congress of American Indians, representing various tribes” in “scenes from actual life.” What it shows is one costume for every nation: war bonnets, tipis, and a wagon train under attack. The show toured for three decades, and Hollywood’s Westerns inherited its picture of the Indian.' }] },
       'The First Americans': { 1: [{ isImage: true, ratio: '1600/833', hasCredit: true, credit: 'Credit: Courtesy of the National Park Service', slot: 'white-sands', src: 'white-sands-footprints.jpg', fit: 'cover', placeholder: 'Image: Footprints at White Sands', caption: 'Figure 1.2 · Footprints at White Sands National Park, New Mexico, where fossilized human tracks have been dated to between 21,000 and 23,000 years ago.' }], 2: [{ isTimeline: true }], 3: [{ isImage: true, ratio: '1162/1048', hasCredit: true, credit: 'Credit: Paul Nicklen / National Geographic. Rights not yet confirmed', slot: 'naia', src: 'naia.jpg', fit: 'contain', placeholder: 'Image: Naia’s skull in Hoyo Negro', caption: 'Naia, Hoyo Negro, Yucatán. The most complete early-American skeleton yet found.' }] },
-      'Diverse Geography, Diverse Peoples': { 2: [{ isImage: true, ratio: '1600/1504', hasCredit: true, credit: 'Credit: Figure by the author', slot: 'places-ch1', src: 'places-ch1.jpg', fit: 'contain', placeholder: 'Map: Places in Chapter 1', bg: '#fff', caption: 'Figure 1.3 · The places this chapter names, from White Sands and Hoyo Negro to Cahokia, Chaco Canyon, the Natchez, the Haudenosaunee homelands, and the Northwest Coast. Site locations approximate; base map from Natural Earth.' }, { isRegions: true }] },
+      'Diverse Geography, Diverse Peoples': { 2: [{ isImage: true, ratio: '1600/1504', hasCredit: true, credit: 'Credit: Figure by the author', slot: 'places-ch1', src: 'places-ch1.jpg', fit: 'contain', placeholder: 'Map: Places in Chapter 1', bg: '#fff', caption: 'Figure 1.3 · The places this chapter names, from White Sands and Hoyo Negro to Cahokia, Chaco Canyon, the Natchez, the Haudenosaunee homelands, and the Northwest Coast. Site locations approximate; base map from Natural Earth.' }] },
       'Chaco Canyon': { 0: [{ isImage: true, ratio: '1600/902', hasCredit: true, credit: 'Credit: Historic American Buildings Survey, Herbert K. Boone, delineator, 1941. Library of Congress, Prints and Photographs Division, HABS NM-30, sheet 0', slot: 'chaco-habs', src: 'chaco-habs-sketch-map.png', fit: 'contain', placeholder: 'Map: HABS sketch map of Chaco Canyon', bg: '#fff', caption: 'Figure 1.4 · The sketch map from the title sheet of the Historic American Buildings Survey drawings of Pueblo Bonito, drawn 1940–41. Pueblo Bonito sits among a string of named sites along Chaco Wash inside Chaco Canyon National Monument. The map names the great houses but does not draw the roads that linked them.' }] },
       'Cahokia': { 0: [{ isImage: true, ratio: '1408/768', hasCredit: true, credit: 'Credit: AI-generated image. Not a historical record', slot: 'cahokia', src: 'cahokia.jpg', fit: 'cover', placeholder: 'Image: Cahokia / Monks Mound', caption: 'Cahokia, near present-day St. Louis, as imagined around its peak.' }] },
-      'Water and Sky': { 1: [{ isImage: true, ratio: '1280/720', hasCredit: true, credit: 'Credit: AI-generated image. Not a historical record', slot: 'sun-dagger', src: 'sun-dagger-ai.jpg', fit: 'cover', placeholder: 'Image: Sun Dagger spiral', caption: 'The Sun Dagger on Fajada Butte, as imagined: light crossing a spiral petroglyph.' }], 2: [{ isTrep: true }] },
+      'Water and Sky': { 1: [{ isImage: true, ratio: '1280/720', hasCredit: true, credit: 'Credit: AI-generated image. Not a historical record', slot: 'sun-dagger', src: 'sun-dagger-ai.jpg', fit: 'cover', placeholder: 'Image: Sun Dagger spiral', caption: 'The Sun Dagger on Fajada Butte, as imagined: light crossing a spiral petroglyph.' }], 2: [] },
       'The Northwest Coast': { 1: [{ isImage: true, ratio: '1376/690', hasCredit: true, credit: 'Credit: AI-generated image. Not a historical record', slot: 'nw-village', src: 'northwest-coast-village-ai.jpg', fit: 'cover', placeholder: 'Image: Northwest Coast village', caption: 'A Northwest Coast village of cedar plank houses and canoes, with salmon drying, as imagined.' }] },
       'The Natchez': { 3: [{ isImage: true, ratio: '1600/955', hasCredit: true, credit: 'Credit: From The New York Public Library', slot: 'great-sun', src: 'great-sun.jpg', fit: 'contain', placeholder: 'Image: Le Page du Pratz engraving of the Great Sun', caption: 'Figure 1.5 · “Le transport du Grand Soleil”: the Great Sun carried on a litter. Engraving from Antoine-Simon Le Page du Pratz, Histoire de la Louisiane (Paris, 1758), vol. 2, p. 367, as the plate marks it. The picture comes from the French account the chapter weighs, not from the Natchez themselves.' }, { isNatchez: true }] },
       'The First Democracy': { 0: [{ isArrows: true }], 1: [{ isImage: true, ratio: '1590/586', hasCredit: true, credit: 'Credit: Horatio Hale, Popular Science Monthly 28 (January 1886): 299. Public domain', slot: 'hale-belt', src: 'hale-wampum-belt.jpg', fit: 'contain', placeholder: 'Image: Hiawatha wampum belt, Hale 1886', caption: 'Figure 1.6 · A wampum belt commemorating the founding of the League of the Five Nations. Engraving from Horatio Hale, “The Origin of Primitive Money,” Popular Science Monthly 28 (January 1886): 299. Four squares stand for the Mohawk, Oneida, Cayuga, and Seneca, joined to the central figure, which stands for the Onondaga. Hale read that figure as a hearth, the council fire. The Haudenosaunee read it as the Great White Pine, the Tree of Peace.' }] },
@@ -801,23 +978,6 @@ class Component extends DCLogic {
       if ((sec.sub ? sec.title + ': ' + sec.sub : sec.title) === 'Warfare and Captivity') blocks.push(lmp3('lmp-', 'Warfare and Captivity'));
       return { id: slug(sec.title), num: '1.' + String(i + 1).padStart(2, '0'), title: sec.title, blocks, listen: () => this.lToggle(i + 1), listenLabel: s.lIdx === i + 1 ? (s.lPlaying ? '❚❚ Pause' : '▶ Resume') : '▶ Listen to this section' };
     }) : [];
-
-    // Group Notes by the section that first cites them, so the list isn't one flat wall of 39 entries.
-    const noteSection = {};
-    if (d) {
-      const scan = (arr, label) => (arr || []).forEach(text => { (d.fn[text] || []).forEach(([, k]) => { if (!(k in noteSection)) noteSection[k] = label; }); });
-      scan(d.head, 'Introduction');
-      d.sections.forEach(sec => scan(sec.paras, sec.title));
-      scan(d.questions, 'Questions for Consideration');
-      scan(d.thenNow, 'Then and Now');
-    }
-    const noteGroups = []; const noteGroupIdx = {};
-    ((d && d.notes) || []).forEach(x => {
-      const label = noteSection[x.n] || 'General';
-      if (!(label in noteGroupIdx)) { noteGroupIdx[label] = noteGroups.length; noteGroups.push({ label, items: [] }); }
-      noteGroups[noteGroupIdx[label]].items.push({ n: String(x.n), id: 'note-' + x.n, text: x.text, aria: 'Back to note ' + x.n + ' in the chapter', back: () => { const e = document.getElementById('fnref-' + x.n); if (e) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
-    });
-
     // Split the intro's "Five claims run through it" sentence-chain into a lead-in, a numbered list, and the trailing paragraph.
     const introFull = d ? d.head.slice(4).join('\n\n') : '';
     const CLAIMS_LEAD = 'Five claims run through it: ';
@@ -850,21 +1010,7 @@ class Component extends DCLogic {
     const tlSel = markers.find(m => m.id === s.tl);
     const tlTicks = [35000, 30000, 25000, 20000, 15000, 10000, 5000, 0].map(y => ({ left: X(y) + '%', label: y ? (y / 1000) + 'k' : 'today' }));
 
-    const regionsData = [
-      { name: 'Southwest', basis: 'Irrigation', life: 'Irrigated fields, multi-story masonry pueblos, and ceremonial complexes.', note: 'Suited to an unforgiving desert landscape.' },
-      { name: 'California', basis: 'Acorns & fish', life: 'Dense populations lived on acorn processing, fishing, and trade along the coast and interior valleys.', note: 'They did not adopt intensive agriculture, because they did not need it.' },
-      { name: 'Eastern Woodlands', basis: 'Maize & hunt', life: 'Peoples combined farming with hunting and built political confederacies.', note: 'The societies Europeans would encounter first.' },
-      { name: 'Great Plains', basis: 'Buffalo', life: 'Communities followed the buffalo and organized their year around the herd.', note: 'On foot. The horse was a European import that reshaped Plains life only after contact.' },
-      { name: 'Northwest Coast', basis: 'Salmon & cedar', life: 'Permanent settlements, monumental art, social hierarchies, and slavery without relying on farming.', note: 'Salmon performed the work that maize performed elsewhere.' }
-    ];
-    const regionTabs = regionsData.map((r, i) => { const on = i === s.region; return { name: r.name, onClick: () => this.setState({ region: i }), bg: on ? '#efcf98' : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? '#efcf98' : 'rgba(239,207,152,.5)' }; });
 
-    const surv = s.trep === 'survival';
-    const trepRows = [
-      { label: 'Inca-period cranial surgery', a: surv ? [75, 83] : [17, 25], color: '#efcf98' },
-      { label: 'American Civil War, four centuries later', a: surv ? [44, 54] : [46, 56], color: '#c2653f' }
-    ].map(r => ({ label: r.label, color: r.color, range: r.a[0] + '–' + r.a[1] + '%', lo: r.a[0] + '%', span: (r.a[1] - r.a[0]) + '%' }));
-    const trepTabs = ['survival', 'mortality'].map(k => { const on = s.trep === k; return { label: k, onClick: () => this.setState({ trep: k }), bg: on ? '#efcf98' : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? '#efcf98' : 'rgba(239,207,152,.5)' }; });
 
     const n = this.natchez(s.gen), tot = n.S + n.N + n.H + n.C;
     const natBars = [['Suns', n.S, '#efcf98'], ['Nobles', n.N, '#c2653f'], ['Honored People', n.H, '#9c7756'], ['Commoners', n.C, '#4a5a5e']].map(([name, c, color]) => ({ name, count: c.toLocaleString(), width: (c / tot * 100) + '%', color }));
@@ -885,7 +1031,7 @@ class Component extends DCLogic {
       name,
       items: Object.entries(colItems).filter(([, v]) => v.track === ti).map(([id, v]) => {
         const sel = s.col === id, pt = v.y !== undefined;
-        return { title: v.title, onClick: () => this.setState({ col: id }), left: cx(pt ? v.y : v.from) + '%', width: pt ? '14px' : (cx(v.to) - cx(v.from)) + '%', shift: pt ? '-50%' : '0', top: pt ? '4px' : '12px', height: pt ? '32px' : '16px', bg: v.color, ring: sel ? '#f2efe9' : 'rgba(255,255,255,.3)' };
+        return { title: v.title, onClick: () => this.setState({ col: id, cxOpened: { ...(s.cxOpened || {}), [String(ti)]: 1 } }), left: cx(pt ? v.y : v.from) + '%', width: pt ? '14px' : (cx(v.to) - cx(v.from)) + '%', shift: pt ? '-50%' : '0', top: pt ? '4px' : '12px', height: pt ? '32px' : '16px', bg: v.color, ring: sel ? '#f2efe9' : 'rgba(255,255,255,.3)' };
       })
     }));
     const colTicks = [400, 600, 800, 1000, 1200, 1400].map(y => ({ left: cx(y) + '%', label: y }));
@@ -914,6 +1060,67 @@ class Component extends DCLogic {
     const lNow = lList[s.lIdx] || null;
     const lNowOwn = !!(lNow && s.lOwn[lNow.id]);
     const lTotalMin = lList.reduce((a, tr) => a + lMin(tr.text), 0);
+    // ---- Volume II parts around the four kept interactives. ----
+    const IXG = '#efcf98', IXB = '#8ea4bb', IXR = '#c2653f';
+    const ixOpt = (label, sub, on, onClick) => ({ label, sub: sub || '', hasSub: !!sub, pressed: on ? 'true' : 'false', onClick, border: on ? IXG : 'rgba(239,207,152,.45)', bg: on ? IXG : 'rgba(0,0,0,.2)', color: on ? '#16171a' : '#f2efe9' });
+    const ixNote = (kind, text) => ({ label: kind === 'r' ? 'Historical record' : kind === 's' ? 'Simulation' : 'Interpretation', color: kind === 'r' ? IXG : kind === 's' ? IXB : IXR, text });
+
+    // 1. The evidence, in years ago.
+    const txMark = s.txMark || '', txP = s.txP || {};
+    const txSites = [['chiq', 'Chiquihuite'], ['whitesands', 'White Sands'], ['clovis', 'Clovis'], ['naia', 'Naia']];
+    const txDone = txSites.filter(([k]) => txP[k]).length === txSites.length;
+    const txCur = s.tl;
+    const txgroups = [{ head: 'Mark the timeline first · how long ago were people in the Americas?', headColor: IXB, hasNote: true, note: 'The scale below runs from 35,000 years ago to today. Mark your answer before any site opens.', minW: '160px', opts: [
+      ixOpt('About 13,000 years ago', '', txMark === '13', () => this.setState({ txMark: '13' })),
+      ixOpt('About 21,000 years ago', '', txMark === '21', () => this.setState({ txMark: '21' })),
+      ixOpt('More than 30,000 years ago', '', txMark === '30', () => this.setState({ txMark: '30' }))] }];
+    if (txMark) txgroups.push({ head: 'The site', headColor: IXG, hasNote: false, note: '', minW: '140px', opts: txSites.map(([k, lab]) => ixOpt(lab, '', txCur === k, () => this.setState({ tl: k }))) });
+    if (txMark && !txP[txCur]) txgroups.push({ head: 'Call it first · confirmed or disputed?', headColor: IXB, hasNote: true, note: 'Say which you expect for this site before its panel opens.', minW: '150px', opts: [
+      ixOpt('Confirmed', '', false, () => this.setState({ txP: { ...txP, [txCur]: 'c' } })),
+      ixOpt('Disputed', '', false, () => this.setState({ txP: { ...txP, [txCur]: 'd' } }))] });
+    const txWaitSel = { color: IXB, status: 'Your call first', name: 'Call it before it opens', date: '', note: 'Say confirmed or disputed above to open this site.' };
+    const txnotes = [];
+    if (txMark && txP[txCur]) txnotes.push(ixNote('r', tlSel.name + ' · ' + tlSel.date + ' · ' + tlSel.status + '.'));
+    txnotes.push(ixNote('s', 'Your mark and your four calls are part of the activity. Every site, date and note is the chapter’s.'));
+    if (txDone) txnotes.push(ixNote('r', 'The honest statement of the present evidence is this: humans were in the Americas by at least 21,000 years ago, they very likely arrived by water, and how much earlier than that remains an open question.'));
+    const txbtns = [];
+    if (txMark || Object.keys(txP).length) txbtns.push({ label: 'Start over', onClick: () => this.setState({ txMark: '', txP: {}, tl: 'whitesands' }) });
+
+    // 2. Test the traditional account.
+    const nxP = s.nxP || '';
+    const nxgroups = [{ head: 'Predict first · the ranks above commoner', headColor: IXB, hasNote: true, note: 'Every Sun, Noble, and Honored person marries a commoner, and rank follows the mother. Under that rule, what happens to the ranks above commoner as the generations pass?', minW: '150px', opts: [
+      ixOpt('They grow', '', nxP === 'grow', () => this.setState({ nxP: 'grow' })),
+      ixOpt('They hold steady', '', nxP === 'hold', () => this.setState({ nxP: 'hold' })),
+      ixOpt('They shrink', '', nxP === 'shrink', () => this.setState({ nxP: 'shrink' }))] }];
+    const nxnotes = [ixNote('s', 'Illustrative model, not census data. Assumes two children per couple; a Sun or Noble father’s children drop one rank, an Honored father’s become commoners.')];
+    if (nxP) nxnotes.push(ixNote('r', 'The French recorded the rule itself: every Sun, Noble, and Honored person married a commoner, and rank followed the mother.'));
+    const nxbtns = [];
+    if (nxP || s.gen) nxbtns.push({ label: 'Start over', onClick: () => this.setState({ nxP: '', gen: 0 }) });
+
+    // 3. One arrow, five arrows.
+    const axP1 = s.axP1 || '', axP2 = s.axP2 || '';
+    const axgroups = [{ head: 'Predict first · a single arrow', headColor: IXB, hasNote: true, note: 'He is handed one arrow and asked to break it. Will it break?', minW: '130px', opts: [
+      ixOpt('It breaks', '', axP1 === 'y', () => this.setState({ axP1: 'y' })),
+      ixOpt('It holds', '', axP1 === 'n', () => this.setState({ axP1: 'n' }))] }];
+    if (axP1 && s.broken) axgroups.push({ head: 'Predict first · a bundle of five', headColor: IXB, hasNote: true, note: 'Now he is handed five together and asked to repeat the act. Will the bundle break?', minW: '130px', opts: [
+      ixOpt('It breaks', '', axP2 === 'y', () => this.setState({ axP2: 'y' })),
+      ixOpt('It holds', '', axP2 === 'n', () => this.setState({ axP2: 'n' }))] });
+    const axnotes = [ixNote('s', 'Your two predictions are part of the activity.')];
+    if (s.bundleTries) axnotes.push(ixNote('r', 'Tradition holds that the last holdout was persuaded when he was handed a single arrow and asked to break it, which he did easily, and then handed a bundle and asked to repeat the act, which he could not. The five nations were the Mohawk, Oneida, Onondaga, Cayuga, and Seneca.'));
+    const axbtns = [];
+    if (axP1 || axP2 || s.broken || s.bundleTries) axbtns.push({ label: 'Start over', onClick: () => this.setState({ axP1: '', axP2: '', broken: false, bundleTries: 0, bundleTf: 'none' }) });
+
+    // 4. Two centers under strain.
+    const cxP = s.cxP || '', cxOpened = s.cxOpened || {};
+    const cxBoth = !!(cxOpened['0'] && cxOpened['1']);
+    const cxgroups = [{ head: 'Decide first · what became of the people of Cahokia and Chaco Canyon?', headColor: IXB, hasNote: true, note: 'The empty mounds, abandoned cliff dwellings, and silent great houses all seem to point toward the same conclusion. Choose before the timeline opens.', minW: '170px', opts: [
+      ixOpt('They vanished', '', cxP === 'van', () => this.setState({ cxP: 'van' })),
+      ixOpt('They were conquered', '', cxP === 'conq', () => this.setState({ cxP: 'conq' })),
+      ixOpt('They dispersed and reorganized', '', cxP === 'disp', () => this.setState({ cxP: 'disp' }))] }];
+    const cxnotes = [ixNote('s', 'Your choice is part of the activity. Every date and every panel is the chapter’s.')];
+    if (cxBoth) cxnotes.push(ixNote('i', 'The evidence points somewhere else entirely — not to disappearance, but to dispersion: movement, instability, and the reorganization of large populations into smaller societies.'));
+    const cxbtns = [];
+    if (cxP || Object.keys(cxOpened).length) cxbtns.push({ label: 'Start over', onClick: () => this.setState({ cxP: '', cxOpened: {}, col: 'peak' }) });
     return {
       tocBtnShow: !s.wide && !!s.pastHero && !s.tocOpen, tocPanelShow: !s.wide && !!s.tocOpen, tocHeading: 'Chapter 1 · Contents',
       tocOpenFn: () => this.setState({ tocOpen: true }), tocCloseFn: () => this.setState({ tocOpen: false }),
@@ -936,10 +1143,26 @@ class Component extends DCLogic {
       minutes: d ? Math.round(d.words / 230) : '—', sectionCount: sections.length || '—',
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
-      tlMarkers, tlSel, tlTicks, tlShowMethods: s.tl === 'whitesands',
+      tlMarkers, tlSel: (txMark && txP[s.tl]) ? tlSel : txWaitSel, tlTicks, tlShowMethods: s.tl === 'whitesands' && !!txP['whitesands'],
+      txkicker: 'Interactive · The evidence, in years ago', txtitle: 'How long ago, and how sure?', txquestion: 'How much of the American past is older than the account we inherited?',
+      txintro: 'Mark the timeline first, then call each site confirmed or disputed before its panel opens.',
+      txhasChoices: true, txgroups, txShowBody: !!txMark, txnotes,
+      txhasChallenge: true, txchallenge: 'Three independent methods agreed on White Sands, and a large group of specialists still disputes Chiquihuite. What makes one date settled and the other not?', txchVal: s.notes['ix-tx'] || '', txchChange: e => this.setNote('ix-tx', e.target.value),
+      txhasButtons: txbtns.length > 0, txbtns,
+      nxkicker: 'Interactive · Test the traditional account', nxtitle: 'Four ranks, twenty generations', nxquestion: 'Can a nation of three thousand keep a rule like this going?',
+      nxintro: 'Predict what happens to the ranks above commoner, then advance the generations.',
+      nxhasChoices: true, nxgroups, nxShowBody: !!nxP, nxnotes,
+      nxhasChallenge: true, nxchallenge: 'The rule as the French recorded it runs the ranks down to nothing in a few generations. What does that tell you about the account, or about the Natchez?', nxchVal: s.notes['ix-nx'] || '', nxchChange: e => this.setNote('ix-nx', e.target.value),
+      nxhasButtons: nxbtns.length > 0, nxbtns,
+      axkicker: 'Interactive · One arrow, five arrows', axtitle: 'One, then five', axquestion: 'What argument persuaded five warring nations to stop?',
+      axintro: 'Predict each try before you make it.',
+      axhasChoices: true, axgroups, axShowBody: !!axP1, axShowBundle: !!axP2, axnotes,
+      axhasButtons: axbtns.length > 0, axbtns,
+      cxkicker: 'Interactive · Two centers under strain, 400–1450 C.E.', cxtitle: 'Two timelines, one question', cxquestion: 'What does the end of a great center actually look like?',
+      cxintro: 'Choose what you think became of them, then open both centers on the timeline.',
+      cxhasChoices: true, cxgroups, cxShowBody: !!cxP, cxnotes,
+      cxhasButtons: cxbtns.length > 0, cxbtns,
       tlMethods: [{ label: '2021 · initial report' }, { label: '2023 · conifer pollen & quartz luminescence' }, { label: '2025 · lake-mud radiocarbon, independent lab' }],
-      regionTabs, region: regionsData[s.region],
-      trepRows, trepTabs,
       natBars, gen: s.gen, natStatus, natStatusColor: n.C === 0 ? '#c2653f' : '#c8c4bc', onGen: e => this.setState({ gen: +e.target.value }),
       nations: ['Mohawk', 'Oneida', 'Onondaga', 'Cayuga', 'Seneca'],
       leftTf: s.broken ? 'translate(-14px,16px) rotate(-28deg)' : 'none', rightTf: s.broken ? 'translate(14px,16px) rotate(28deg)' : 'none',
@@ -1132,7 +1355,7 @@ html.toc-away #ss-btn:focus-visible{transform:none;opacity:1;pointer-events:auto
       tries++; var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), node, hit = null;
       while ((node = w.nextNode())) { if (node.nodeValue.indexOf(want) >= 0 && !(node.parentElement.closest('#ss-panel,script,style'))) { hit = node.parentElement; break; } }
       if (hit) { clearInterval(t); var box = hit.closest('p,li,blockquote') || hit; var old = document.querySelectorAll('.ss-flash'); for (var q = 0; q < old.length; q++) old[q].classList.remove('ss-flash'); box.scrollIntoView({ block: 'center', behavior: 'instant' }); void box.offsetWidth; box.classList.add('ss-flash'); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
-      else if (tries > 30) { clearInterval(t); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} toast('Couldn’t jump to that passage — try searching again.'); }
+      else if (tries > 30) { clearInterval(t); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} toast('Couldn\u2019t jump to that passage \u2014 try searching again.'); }
     }, 300);
   }
   function addButton() {
