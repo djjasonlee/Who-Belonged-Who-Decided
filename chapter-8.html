@@ -335,22 +335,6 @@ textarea::placeholder{color:#8c9199;opacity:1}
             </div>
           </sc-if>
 
-          <sc-if value="{{ b.isVerdict }}" hint-placeholder-val="{{ false }}">
-            <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Interactive · The engraving and the trial</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ vdTabs }}" as="vt" hint-placeholder-count="3">
-                  <button type="button" aria-pressed="{{ vt.pressed }}" onClick="{{ vt.onClick }}" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.04em;padding:10px 14px;border-radius:999px;cursor:pointer;border:1px solid {{ vt.border }};background:{{ vt.bg }};color:{{ vt.color }}">{{ vt.label }}</button>
-                </sc-for>
-              </div>
-              <div style="border-top:1px solid #2c2f36;padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:640px">
-                <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.1;color:#efcf98">{{ vdSel.date }}</div>
-                <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ vdSel.text }}</div>
-              </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Ironically, the law worked, but the propaganda worked better.</div>
-            </div>
-          </sc-if>
-
           <sc-if value="{{ b.isWitB }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
               <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Weigh the witnesses · Did Captain Preston give the order to fire?</div>
@@ -601,7 +585,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, cy: {}, cyE: '', vd: 0, wb: 0, wbr: -1, wl: 0, wlr: -1, teR: '', jrI: 0, jrV: '', jrF: '', wd: {}, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
+  state = { data: null, wide: window.innerWidth > 1100, active: 'intro', progress: 0, cy: {}, cyE: '', wb: 0, wbr: -1, wl: 0, wlr: -1, teR: '', jrI: 0, jrV: '', jrF: '', wd: {}, fn: 0, notes: {}, lIdx: -1, lPlaying: false, lPos: 0, lTotal: 1, lRate: 1, lAudioPct: 0, lOwn: {} };
 
   componentDidMount() {
     try { this.setState({ notes: JSON.parse(localStorage.getItem('ch8-notes') || '{}') }); } catch (e) {}
@@ -826,7 +810,6 @@ class Component extends DCLogic {
     const tab = on => ({ pressed: on, bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
     const img = (key, ratio, maxW, caption, credit) => ({ isImage: true, slot: 'c8-' + key, src: '' + key + '.jpg', ratio, maxW, caption, credit: credit ? (/^(Chart|Figure) by the author/.test(credit) ? credit : 'Credit: ' + credit) : '', hasCredit: !!credit });
     const tlTabs = (data, key) => data.map((c, i) => ({ label: c[0], onClick: () => this.setState({ [key]: i }), ...tab(i === s[key]) }));
-    const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
     const F = {
       massacre: img('bloody-massacre', '1400/1642', '640px', 'Figure 8.2 · The Bloody Massacre perpetrated in King Street, engraved by Paul Revere after a design by Henry Pelham, Boston, 1770. Revere’s print appeared on or about March 28, 1770, three weeks after the shooting.', 'Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-01657'),
       malcom: img('malcom-godefroy', '1400/1029', '760px', 'Figure 8.1 · François Godefroy, John Malcom, engraving, Paris, late eighteenth century. The lettering below the plate dates the scene to January 25, 1774: a Boston crowd lowers the customs officer from his window into a cart, and at left the women of the crowd carry the tar and a basket of feathers.', 'Wellcome Collection, 43311i. Public Domain Mark. Cropped for this edition'),
@@ -1014,11 +997,6 @@ class Component extends DCLogic {
     const suRows = barRows([['Molasses Act, 1733 — largely evaded', 6, 'six pence per gallon', B], ['Sugar Act, 1764 — strictly enforced', 3, 'three pence per gallon', R]], 6);
     const boRows = barRows([['Townspeople of Boston', 15000, 'about fifteen thousand', G], ['British soldiers', 4000, 'near four thousand', R]], 15000);
     const bkRows = barRows([['British troops sent up the hill', 2200, 'some 2,200', R], ['British killed or wounded', 1054, '1,054 men', R], ['Militiamen in the works', 500, 'perhaps five hundred', B], ['American losses', 400, 'over four hundred', B]], 2200);
-    const vdData = [
-      ['The engraving', 'Paul Revere’s The Bloody Massacre carried the scene through the colonies and converted moderates into radicals wholesale.'],
-      ['The defense', 'John Adams took the soldiers’ defense when no one else would, and walked a Boston jury through the testimony: the ice and oyster shells and clubs, the soldier knocked to the ground, the voices in the dark.'],
-      ['The verdict', 'The jury acquitted Captain Preston; of the eight soldiers, it acquitted six and convicted two of manslaughter, who were branded on the thumb and released.']
-    ];
     const wbData = [["Revere", "Paul Revere, The Bloody Massacre", "Engraving · 1770", "Captain Preston, sword raised, orders a line of soldiers to fire into a calm crowd.", "Paul Revere, The Bloody Massacre, 1770, shown above."], ["Named Preston", "Three Crown witnesses who named Preston", "Trial testimony · Rex v. Preston", "Robert Goddard: “The Captain told them to fire… that’s the person who gave the word to fire.” William Wyat: the officer “stamped and said Damn your bloods fire be the consequence what it will.” Daniel Calef: “…give the word fire twice… The Prisoner is the Officer I mean.”", "Anonymous Summary of Crown Evidence, Legal Papers of John Adams, vol. 3."], ["Did not", "Two Crown witnesses who did not", "Trial testimony · Rex v. Preston", "Peter Cunningham: “I heard no Order given to fire.” Theodore Bliss: “I did not hear any Order given by the Capt. to fire,” and later, “do not certainly know.”", "Legal Papers of John Adams, vol. 3, Rex v. Preston."], ["Palmes", "Richard Palmes, who stood beside Preston", "Trial testimony · Rex v. Preston", "Were the guns loaded? “with powder and ball.” Would they fire on the inhabitants? “by no means.” He and Preston “stood in front about half between the breech and muzzle of the Guns.” And: “I dont know who gave the word fire.”", "Legal Papers of John Adams 3:81."], ["Andrew", "Andrew, enslaved servant of Oliver Wendell", "Trial testimony", "“I jump’d back and heard a voice cry fire and immediately the first Gun fired… The Officer was standing before me with his face towards the People. I am certain the voice came from beyond him.”", "Trial testimony as reproduced by the Boston Massacre Historical Society, from Legal Papers of John Adams."], ["Adams", "John Adams, argument for the defense", "Rex v. Wemms · December 3–4, 1770", "“Facts are stubborn things; and whatever may be our wishes, our inclinations, or the dictates of our passions, they cannot alter the state of facts and evidence.”", "Founders Online, Adams Papers."]];
     const wbOpts = ['Preston gave the order', 'Preston did not give the order', 'The testimony can’t settle it'];
     const wlData = [["Parker", "Captain John Parker", "Sworn deposition · Lexington, April 25, 1775", "“…ordered our Militia to disperse and not to fire — Immediately said Troops made their Appearance and rushed furiously, fired upon and killed eight of our Party, without receiving any Provocation therefor from us.”", "National Archives, Records of the Continental and Confederation Congresses."], ["The militiamen", "Nathaniel Mullikin, Philip Russell, and 32 other Lexington militiamen", "Joint sworn deposition · April 25, 1775", "“…not a gun was fired by any person in our company on the regulars to our knowledge before they fired on us.”", "Deposition of Nathaniel Mullikin, Philip Russell, and others, Lexington, April 25, 1775 (No. 7), Records of the Continental and Confederation Congresses, National Archives; printed in A Narrative of the Excursion and Ravages of the King’s Troops (Worcester: Isaiah Thomas, 1775)."], ["Pitcairn", "Major John Pitcairn to General Thomas Gage", "Officer’s report · Boston, April 26, 1775", "“I instantly called to the soldiers not to fire, but surround and disarm them.” He reported that “some of the rebels who had jumped over the wall fired four or five shots at the soldiers,” that “my horse was wounded in two places, from some quarter or other,” and that “several shots were fired from a meeting house on our left.” He conceded that the light infantry “began a scattered fire” against his orders.", "Gage Papers, Clements Library."]];
@@ -1084,7 +1062,6 @@ class Component extends DCLogic {
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,
       suRows, boRows, bkRows,
-      vdTabs: tlTabs(vdData, 'vd'), vdSel: sel(vdData, 'vd'),
       wbTabs: tlTabs(wbData, 'wb'), wbSel: { who: wbData[s.wb][1], kind: wbData[s.wb][2], text: wbData[s.wb][3], src: wbData[s.wb][4] },
       wbBtns: wbOpts.map((t, i) => ({ label: t, onClick: () => this.setState({ wbr: i }), ...tab(i === s.wbr) })), wbDone: s.wbr >= 0, wbMine: s.wbr >= 0 ? wbOpts[s.wbr] : '',
       wlTabs: tlTabs(wlData, 'wl'), wlSel: { who: wlData[s.wl][1], kind: wlData[s.wl][2], text: wlData[s.wl][3], src: wlData[s.wl][4] },
