@@ -965,7 +965,7 @@ class Component extends DCLogic {
     const toc = tocRaw.map(t => ({ ...t, mark: t.mark || '', close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
-    const puRows = barRows([['Offered, for the city of New Orleans', 10, '$10 million', B], ['Paid, for the whole of Louisiana', 15, '$15 million', G]], 15);
+    const puRows = barRows([['Offered, for New Orleans and West Florida', 10, 'up to $10 million', B], ['Paid, for the whole of Louisiana', 15, '$15 million', G]], 15);
     const selW = (data, key) => ({ date: data[s[key]][0], who: data[s[key]][1], text: data[s[key]][2] });
     const wwData = [
       ['Van Ness', 'William Van Ness, Burr’s second', 'Eyewitness account', 'He claimed “full & perfect recollection.” At the word “present,” both men took aim. Hamilton’s pistol went off first, and Burr fired after, “only five or six seconds of time intervening.” Rowing back, Burr blamed a small stone under his foot, and said the smoke from Hamilton’s pistol had hidden his opponent from him for a moment.'],

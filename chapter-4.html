@@ -98,7 +98,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
         <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">5</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Interactives</div></div>
         <div style="width:1px;height:38px;background:rgba(255,255,255,.25)"></div>
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">8</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">9</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
     </div>
   </div>
@@ -718,12 +718,13 @@ class Component extends DCLogic {
     const F = {
       smithmap: img('smith-map', '1400/1106', '820px', 'Figure 4.1 · John Smith, Virginia, engraved by William Hole', 'Library of Congress, Prints and Photographs Division'),
       pocahontas: img('pocahontas', '1265/1800', '440px', 'Figure 4.3 · Pocahontas, Matoaka als Rebecca; Simon van de Passe', 'National Portrait Gallery, Smithsonian Institution'),
-      tobacco: img('tobacco-chart', '1400/849', '820px', 'Figure 4.4 · Virginia’s tobacco crop on the chapter’s figures: more than 200,000 pounds in 1624, fifteen million by 1664, and about thirty million by the 1680s. The hatched bar applies the chapter’s “doubled again” to the 1664 figure.', 'Chart by the author from the chapter’s figures.'),
+      tobacco: img('tobacco-chart', '1400/849', '820px', 'Figure 4.4 · Virginia’s tobacco crop on the chapter’s figures: more than 200,000 pounds in 1624, fifteen million by 1664, and about thirty million by the 1680s. The hatched bar applies the chapter’s “doubled again” to the 1664 figure.', 'Chart by the author from the chapter’s figures. Source: note 5.'),
       compact: img('compact', '1278/1800', '460px', 'Figure 4.5 · The Mayflower Compact as printed in Mourt’s Relation (London, 1622), the first published account of Plymouth.', 'Mourt’s Relation, 1622. Library of Congress, Rare Book and Special Collections Division'),
       captivity: img('smith-captivity', '1640/1417', '680px', 'Figure 4.2 · John Smith’s captivity among the Powhatan, 1607, in an engraving of about 1628.', 'J. Theodor de Bry, published 1655, per the holder record. Wellcome Collection, London, L0005693. CC BY 4.0. Sharpened and toned for this edition'),
       winslow: img('winslow-letter', '1278/1800', '460px', 'Figure 4.6 · Winslow’s letter, Mourt’s Relation, pp. 60-61', 'Boston Public Library, via Internet Archive'),
       massasoit: img('massasoit-dallin', '1271/1600', '440px', 'Figure 4.7 · Massasoit, by Cyrus Dallin. Photograph, c. 1920.', 'Library of Congress, cph 3b10384'),
-      balance: img('balance-timeline', '1400/644', '820px', 'Figure 4.8 · The Balance, Broken Early: the turning points this chapter dates, set against the Great Lakes, where the balance held until 1763.', 'Figure by the author')
+      mystic: img('mystic-underhill-1638', '1600/1383', '820px', 'Figure 4.8 · The attack on the Pequot village at Mystic, May 26, 1637. The title reads: “The figure of the Indians fort or Palizado in New England And the maner of the destroying It by Captayne Underhill And Captayne Mason.” English soldiers fire the wigwams inside the palisade while their Narragansett and Mohegan allies ring the fort outside. Engraved by RH for John Underhill, Newes from America (London, 1638); the fold-out plate photographed in the volume.', 'John Carter Brown Library, Brown University, call number D638 .U55n'),
+      balance: img('balance-timeline', '1400/644', '820px', 'Figure 4.10 · The Balance, Broken Early: the turning points this chapter dates, set against the Great Lakes, where the balance held until 1763.', 'Figure by the author')
     };
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
@@ -898,6 +899,7 @@ class Component extends DCLogic {
       'Plymouth, 1620': { 1: [F.compact], 3: [F.winslow] },
       'Complex Characters': { 0: [F.massasoit, MASSTL] },
       'Massachusetts Bay, 1630': { pre: [THREE] },
+      'The Pequot War, 1637': { 0: [F.mystic] },
       'King Philip’s War, 1675–76': { 3: [{ isKpw: true }] },
       'The Balance, Broken Early': { 0: [F.balance] }
     };

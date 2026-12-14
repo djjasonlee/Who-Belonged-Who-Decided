@@ -318,7 +318,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
 
           <sc-if value="{{ b.isBridge }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 7.15 · Transatlantic voyages from Europe</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 7.15 · Ships crossing from Britain each year</div>
               <sc-for list="{{ brRows }}" as="bw" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
@@ -330,7 +330,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">The Atlantic Ocean transformed from a barrier to a bridge.</div>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">The colonies’ first continuously published newspaper appeared at Boston in 1704; by 1739 thirteen colonial papers were in print.</div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 12.</div>
             </div>
           </sc-if>
 
@@ -739,7 +739,7 @@ class Component extends DCLogic {
   setNote(k, v) { const notes = { ...this.state.notes, [k]: v }; this.setState({ notes }); try { localStorage.setItem('ch7-notes', JSON.stringify(notes)); } catch (e) {} }
 
   renderVals() {
-    const SOFT = v => /\b(about|nearly|roughly|more than|over|under|above|fewer than|perhaps|approaching|some|almost|around|estimated|near|a third)\b/i.test(v) ? 'linear-gradient(90deg,#000 max(45%, calc(100% - 36px)),transparent)' : 'none'; // rough figures get a soft bar end
+    const SOFT = v => /\b(about|nearly|roughly|more than|at least|over|under|above|fewer than|perhaps|approaching|some|almost|around|estimated|near|a third)\b/i.test(v) ? 'linear-gradient(90deg,#000 max(45%, calc(100% - 36px)),transparent)' : 'none'; // rough figures get a soft bar end
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
@@ -950,7 +950,7 @@ class Component extends DCLogic {
     const toc = tocRaw.map(t => ({ ...t, close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G), mask: SOFT(r[2]) }));
-    const brRows = barRows([['1650', 150, 'approximately 150 voyages', B], ['1700', 1500, 'approximately 1,500 voyages', G]], 1500);
+    const brRows = barRows([['The 1670s', 500, 'about 500 ships a year', B], ['The late 1730s', 1500, 'about 1,500 ships a year', G]], 1500);
     const ppRows = barRows([['British colonists', 1000000, 'more than a million'], ['The French', 60000, 'some sixty thousand']]);
     const moRows = barRows([['Men of Braddock’s column who crossed the river', 1400, 'some 1,400', G], ['Killed or wounded', 1000, 'nearly 1,000 men', R], ['French regulars and Canadians', 200, 'about two hundred', B], ['Potawatomi, Ottawa, Huron, and Shawnee allies', 600, 'some six hundred', B]], 1400);
 

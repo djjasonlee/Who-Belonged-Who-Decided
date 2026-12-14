@@ -387,7 +387,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                 <div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">What it lived on</div><div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty">{{ rgSel.econ }}</div></div>
                 <div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a3a7ae">What it became</div><div style="font-family:'Playfair Display',serif;font-weight:500;font-size:22px;line-height:1.25;color:#efcf98">{{ rgSel.order }}</div></div>
               </div>
-              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures.</div>
+              <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Table by the author from the chapter’s text.</div>
             </div>
           </sc-if>
 
@@ -749,7 +749,7 @@ class Component extends DCLogic {
   setNote(k, v) { const notes = { ...this.state.notes, [k]: v }; this.setState({ notes }); try { localStorage.setItem('ch6-notes', JSON.stringify(notes)); } catch (e) {} }
 
   renderVals() {
-    const SOFT = v => /\b(about|nearly|roughly|more than|over|under|above|fewer than|perhaps|approaching|some|almost|around|estimated|near|a third)\b/i.test(v) ? 'linear-gradient(90deg,#000 max(45%, calc(100% - 36px)),transparent)' : 'none'; // rough figures get a soft bar end
+    const SOFT = v => /\b(about|nearly|roughly|more than|at least|over|under|above|fewer than|perhaps|approaching|some|almost|around|estimated|near|a third)\b/i.test(v) ? 'linear-gradient(90deg,#000 max(45%, calc(100% - 36px)),transparent)' : 'none'; // rough figures get a soft bar end
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
@@ -956,7 +956,7 @@ class Component extends DCLogic {
     const toc = tocRaw.map(t => ({ ...t, close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
     const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G), mask: SOFT(r[2]) }));
-    const slRows = barRows([['New Englanders accused of witchcraft, 1620–1725', 344, '344 people', G], ['Accused in the single year of 1692', 200, 'nearly 200 people', B], ['Charged by midsummer 1692', 150, 'nearly 150 people', B], ['Hanged', 19, 'nineteen people', R]]);
+    const slRows = barRows([['New Englanders accused of witchcraft, 1620–1725', 344, '344 people', G], ['Formally charged in the Salem outbreak, 1692–93', 144, 'at least 144 people', B], ['Hanged', 19, 'nineteen people', R]]);
     const svRows = barRows([['Died before completing their contracts', 50, 'half the men', R], ['Remained landless', 25, 'another quarter', B], ['Achieved property and respectability', 25, 'only a quarter', G]], 100);
     const svSegs = [{ grow: 50, bg: '#771C1C', fg: '#fff', text: 'half the men died before completing their contracts' }, { grow: 25, bg: '#D4A820', fg: '#1F3A64', text: 'a quarter remained landless' }, { grow: 25, bg: '#1F3A64', fg: '#fff', text: 'a quarter achieved property and respectability' }];
     const mdRows = barRows([['Marriages in one county that ended within eight years with the death of a husband or wife', 50, 'half', B], ['Men who did not live to fifty', 70, 'nearly 70 percent', R], ['Children born in Maryland who reached adulthood', 50, 'only half', G]], 100);
