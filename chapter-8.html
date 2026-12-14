@@ -208,7 +208,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                     <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ sw.label }}</div>
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ sw.color }}">{{ sw.value }}</div>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ sw.width }};min-width:3px;background:{{ sw.color }};transition:width .5s ease"></div></div>
+                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ sw.width }};min-width:3px;background:{{ sw.color }};-webkit-mask-image:{{ sw.mask }};mask-image:{{ sw.mask }};transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">A lower tax, honestly collected, set off alarms that a higher, ignored one never had.</div>
@@ -327,7 +327,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                     <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ bw.label }}</div>
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ bw.color }}">{{ bw.value }}</div>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ bw.width }};min-width:3px;background:{{ bw.color }};transition:width .5s ease"></div></div>
+                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ bw.width }};min-width:3px;background:{{ bw.color }};-webkit-mask-image:{{ bw.mask }};mask-image:{{ bw.mask }};transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">For months, redcoats occupied pubs, theaters, and social halls; took part-time jobs from colonists who desperately needed the work; and bullied Bostonians in the streets.</div>
@@ -431,7 +431,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                     <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ kw.label }}</div>
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ kw.color }}">{{ kw.value }}</div>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ kw.width }};min-width:3px;background:{{ kw.color }};transition:width .5s ease"></div></div>
+                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ kw.width }};min-width:3px;background:{{ kw.color }};-webkit-mask-image:{{ kw.mask }};mask-image:{{ kw.mask }};transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">The British held the hill. It was the costliest engagement they would fight in the entire war.</div>
@@ -804,6 +804,7 @@ class Component extends DCLogic {
   setNote(k, v) { const notes = { ...this.state.notes, [k]: v }; this.setState({ notes }); try { localStorage.setItem('ch8-notes', JSON.stringify(notes)); } catch (e) {} }
 
   renderVals() {
+    const SOFT = v => /\b(about|nearly|roughly|more than|over|under|above|fewer than|perhaps|approaching|some|almost|around|estimated|near|a third)\b/i.test(v) ? 'linear-gradient(90deg,#000 max(45%, calc(100% - 36px)),transparent)' : 'none'; // rough figures get a soft bar end
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
@@ -993,7 +994,7 @@ class Component extends DCLogic {
     const tocRaw = [{ id: 'intro', num: '—', title: 'Introduction' }, { id: 'listen', num: '♪', title: 'Listen' }, ...sections.map(x => ({ id: x.id, num: x.num, title: x.title })), { id: 'questions', num: 'Q', title: 'Questions for Consideration' }, { id: 'then-and-now', num: '↔', title: 'Then and Now' }, ...(d && d.notes && d.notes.length ? [{ id: 'notes', num: 'N', title: 'Notes' }] : [])];
     const toc = tocRaw.map(t => ({ ...t, close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
-    const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
+    const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G), mask: SOFT(r[2]) }));
     const suRows = barRows([['Molasses Act, 1733 — largely evaded', 6, 'six pence per gallon', B], ['Sugar Act, 1764 — strictly enforced', 3, 'three pence per gallon', R]], 6);
     const boRows = barRows([['Townspeople of Boston', 15000, 'about fifteen thousand', G], ['British soldiers', 4000, 'near four thousand', R]], 15000);
     const bkRows = barRows([['British troops sent up the hill', 2200, 'some 2,200', R], ['British killed or wounded', 1054, '1,054 men', R], ['Militiamen in the works', 500, 'perhaps five hundred', B], ['American losses', 400, 'over four hundred', B]], 2200);

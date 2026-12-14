@@ -211,17 +211,17 @@ textarea::placeholder{color:#8c9199;opacity:1}
 
           <sc-if value="{{ b.isWhere }}" hint-placeholder-val="{{ false }}">
             <div class="ix" style="margin:44px 0;background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
-              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 5.10 · Where the captives went</div>
+              <div role="heading" aria-level="3" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">Figure 5.10 · How many reached North America</div>
               <sc-for list="{{ whRows }}" as="ww" hint-placeholder-count="2">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <div style="display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap">
                     <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ ww.label }}</div>
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ ww.color }}">{{ ww.value }}</div>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ ww.width }};min-width:3px;background:{{ ww.color }};transition:width .5s ease"></div></div>
+                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ ww.width }};min-width:3px;background:{{ ww.color }};-webkit-mask-image:{{ ww.mask }};mask-image:{{ ww.mask }};transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
-              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">The vast majority arrived in the Spanish, Dutch, and Portuguese colonies of Brazil, Mexico, and the Caribbean.</div>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Of the estimated 12.5 million Africans taken from their homelands, only about 388,000 ever reached North America; the vast majority arrived in the Spanish, Dutch, and Portuguese colonies of Brazil, Mexico, and the Caribbean.</div>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 4.</div>
             </div>
           </sc-if>
@@ -337,7 +337,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                     <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ bw.label }}</div>
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ bw.color }}">{{ bw.value }}</div>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ bw.width }};min-width:3px;background:{{ bw.color }};transition:width .5s ease"></div></div>
+                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ bw.width }};min-width:3px;background:{{ bw.color }};-webkit-mask-image:{{ bw.mask }};mask-image:{{ bw.mask }};transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">In those years the island’s African population rose from 42,000 to 46,000. With sugar prices high and the cost of slaves low, many planters simply worked their slaves to death and bought more.</div>
@@ -356,7 +356,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                     <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ cw.label }}</div>
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ cw.color }}">{{ cw.value }}</div>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ cw.width }};min-width:3px;background:{{ cw.color }};transition:width .5s ease"></div></div>
+                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ cw.width }};min-width:3px;background:{{ cw.color }};-webkit-mask-image:{{ cw.mask }};mask-image:{{ cw.mask }};transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Only in the 1680s, when their number nearly tripled, did the trade turn decisively toward Africa.</div>
@@ -376,7 +376,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                     <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ rw.label }}</div>
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ rw.color }}">{{ rw.value }}</div>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ rw.width }};min-width:3px;background:{{ rw.color }};transition:width .5s ease"></div></div>
+                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ rw.width }};min-width:3px;background:{{ rw.color }};-webkit-mask-image:{{ rw.mask }};mask-image:{{ rw.mask }};transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">New England’s own merchants and shipyards, not the Royal African Company, ran the North American branch of the trade, and Rhode Island ran most of that. Newport was the continent’s leading slaving port by 1730.</div>
@@ -739,6 +739,7 @@ class Component extends DCLogic {
   setNote(k, v) { const notes = { ...this.state.notes, [k]: v }; this.setState({ notes }); try { localStorage.setItem('ch5-notes', JSON.stringify(notes)); } catch (e) {} }
 
   renderVals() {
+    const SOFT = v => /\b(about|nearly|roughly|more than|over|under|above|fewer than|perhaps|approaching|some|almost|around|estimated|near|a third)\b/i.test(v) ? 'linear-gradient(90deg,#000 max(45%, calc(100% - 36px)),transparent)' : 'none'; // rough figures get a soft bar end
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
@@ -975,7 +976,7 @@ class Component extends DCLogic {
     const tocRaw = [{ id: 'intro', num: '—', title: 'Introduction' }, { id: 'listen', num: '♪', title: 'Listen' }, ...sections.map(x => ({ id: x.id, num: x.num, title: x.title })), { id: 'questions', num: 'Q', title: 'Questions for Consideration' }, { id: 'then-and-now', num: '↔', title: 'Then and Now' }, ...(d && d.notes && d.notes.length ? [{ id: 'notes', num: 'N', title: 'Notes' }] : [])];
     const toc = tocRaw.map(t => ({ ...t, close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
-    const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
+    const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G), mask: SOFT(r[2]) }));
     const whRows = barRows([['Africans taken from their homelands', 12500000, 'an estimated 12.5 million people'], ['Reached North America', 388000, 'only about 388,000 people']]);
     const bbRows = barRows([['Africans imported by British planters on Barbados', 85000, 'about 85,000 people'], ['Increase in the island’s African population', 4000, 'only 4,000 people']]);
     const chRows = barRows([['Virginia, 1640', 150, 'perhaps 150 people', B], ['Virginia, 1650', 300, 'about 300 people', B], ['Virginia and Maryland together, 1660', 1000, 'fewer than 1,000 people', B], ['The 1680s, from', 4500, 'roughly 4,500 people', G], ['The 1680s, to', 12000, '12,000 people', R]], 12000);

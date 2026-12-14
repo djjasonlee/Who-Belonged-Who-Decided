@@ -224,7 +224,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                     <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ dw.label }}</div>
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ dw.color }}">{{ dw.value }}</div>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ dw.width }};min-width:3px;background:{{ dw.color }};transition:width .5s ease"></div></div>
+                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ dw.width }};min-width:3px;background:{{ dw.color }};-webkit-mask-image:{{ dw.mask }};mask-image:{{ dw.mask }};transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">The vast amount of war debt resulted in an economic depression.</div>
@@ -242,7 +242,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                     <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ lw.label }}</div>
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ lw.color }}">{{ lw.value }}</div>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ lw.width }};min-width:3px;background:{{ lw.color }};transition:width .5s ease"></div></div>
+                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ lw.width }};min-width:3px;background:{{ lw.color }};-webkit-mask-image:{{ lw.mask }};mask-image:{{ lw.mask }};transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Of the fifty-five men who participated, thirty-nine signed the Constitution.</div>
@@ -401,7 +401,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                     <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ pw.label }}</div>
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ pw.color }}">{{ pw.value }}</div>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ pw.width }};min-width:3px;background:{{ pw.color }};transition:width .5s ease"></div></div>
+                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ pw.width }};min-width:3px;background:{{ pw.color }};-webkit-mask-image:{{ pw.mask }};mask-image:{{ pw.mask }};transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">The Anti-Federalists lacked recognizable, famous men, and the power of a national media campaign.</div>
@@ -772,6 +772,7 @@ class Component extends DCLogic {
   setNote(k, v) { const notes = { ...this.state.notes, [k]: v }; this.setState({ notes }); try { localStorage.setItem('ch10-notes', JSON.stringify(notes)); } catch (e) {} }
 
   renderVals() {
+    const SOFT = v => /\b(about|nearly|roughly|more than|over|under|above|fewer than|perhaps|approaching|some|almost|around|estimated|near|a third)\b/i.test(v) ? 'linear-gradient(90deg,#000 max(45%, calc(100% - 36px)),transparent)' : 'none'; // rough figures get a soft bar end
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
@@ -991,10 +992,10 @@ class Component extends DCLogic {
     const tocRaw = [{ id: 'intro', num: '—', title: 'Introduction' }, { id: 'listen', num: '♪', title: 'Listen' }, ...sections.map(x => ({ id: x.id, num: x.num, title: x.title })), { id: 'questions', num: 'Q', title: 'Questions for Consideration' }, { id: 'then-and-now', num: '↔', title: 'Then and Now' }, ...(d && d.notes && d.notes.length ? [{ id: 'notes', num: 'N', title: 'Notes' }] : [])];
     const toc = tocRaw.map(t => ({ ...t, close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
-    const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
+    const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G), mask: SOFT(r[2]) }));
     const dbRows = barRows([['National government, domestic debt', 42, 'about $42 million', R], ['State governments, mostly war debts', 25, 'about $25 million', B], ['National government, foreign debt', 12, 'about $12 million', G]], 42);
     const dlRows = barRows([['Took part in the convention', 55, 'fifty-five men', G], ['Signed the Constitution', 39, 'thirty-nine men', G], ['Attended every session', 33, 'thirty-three men', B], ['Owned enslaved people', 25, 'twenty-five men', R], ['Had served in the War for Independence', 22, 'twenty-two men', B], ['Had signed the Declaration of Independence', 8, 'eight men', B]], 55);
-    const prRows = barRows([['Newspapers in circulation', 100, 'near 100 newspapers', B], ['Sided with ratification', 88, '88 newspapers', G]], 100);
+    const prRows = barRows([['Newspapers in circulation', 95, 'about 95 newspapers', B], ['Sided with ratification', 83, 'about 83 newspapers', G]], 95);
 
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];

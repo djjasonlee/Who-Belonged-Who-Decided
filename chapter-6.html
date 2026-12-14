@@ -319,7 +319,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                     <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ sw.label }}</div>
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ sw.color }}">{{ sw.value }}</div>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ sw.width }};min-width:3px;background:{{ sw.color }};transition:width .5s ease"></div></div>
+                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ sw.width }};min-width:3px;background:{{ sw.color }};-webkit-mask-image:{{ sw.mask }};mask-image:{{ sw.mask }};transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Those who confessed survived. The nineteen who refused, fourteen women and five men, went to the gallows still proclaiming their innocence, and Giles Corey, who would not enter a plea, died beneath a pile of stones.</div>
@@ -335,7 +335,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                   <div style="flex:{{ sg.grow }} 1 0;min-width:0;background:{{ sg.bg }};color:{{ sg.fg }};display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 3px;font-family:'Newsreader',serif;font-weight:600;font-size:clamp(12px,2vw,22px);line-height:1.3;text-wrap:balance">{{ sg.text }}</div>
                 </sc-for>
               </div>
-              <div style="font-family:'Newsreader',serif;font-style:italic;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Landless servants and laborers made up three-quarters of the population.</div>
+              <div style="font-family:'Newsreader',serif;font-style:italic;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Few servants escaped poverty: half the men died before completing their contracts, another quarter remained landless, and only a quarter achieved property and respectability.</div>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 20. Bar drawn to scale.</div>
             </div>
           </sc-if>
@@ -349,7 +349,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                     <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ mw.label }}</div>
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ mw.color }}">{{ mw.value }}</div>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ mw.width }};min-width:3px;background:{{ mw.color }};transition:width .5s ease"></div></div>
+                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ mw.width }};min-width:3px;background:{{ mw.color }};-webkit-mask-image:{{ mw.mask }};mask-image:{{ mw.mask }};transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
               <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">Settlers died as fast as they did in Virginia.</div>
@@ -366,10 +366,10 @@ textarea::placeholder{color:#8c9199;opacity:1}
                     <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ bw.label }}</div>
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ bw.color }}">{{ bw.value }}</div>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ bw.width }};min-width:3px;background:{{ bw.color }};transition:width .5s ease"></div></div>
+                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ bw.width }};min-width:3px;background:{{ bw.color }};-webkit-mask-image:{{ bw.mask }};mask-image:{{ bw.mask }};transition:width .5s ease"></div></div>
                 </div>
               </sc-for>
-              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">By 1680, 175 planters dominated the island’s economy, owning more than half of its land, thousands of indentured servants, and more than half of its slaves; that year there were seventeen slaves for every servant.</div>
+              <div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.6;color:#dcd8d1;text-wrap:pretty;max-width:640px">By 1684 the island counted 19,568 white settlers against 46,502 enslaved Africans.</div>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">Chart by the author from the chapter’s figures. Source: note 25.</div>
             </div>
           </sc-if>
@@ -749,6 +749,7 @@ class Component extends DCLogic {
   setNote(k, v) { const notes = { ...this.state.notes, [k]: v }; this.setState({ notes }); try { localStorage.setItem('ch6-notes', JSON.stringify(notes)); } catch (e) {} }
 
   renderVals() {
+    const SOFT = v => /\b(about|nearly|roughly|more than|over|under|above|fewer than|perhaps|approaching|some|almost|around|estimated|near|a third)\b/i.test(v) ? 'linear-gradient(90deg,#000 max(45%, calc(100% - 36px)),transparent)' : 'none'; // rough figures get a soft bar end
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
@@ -954,7 +955,7 @@ class Component extends DCLogic {
     const tocRaw = [{ id: 'intro', num: '—', title: 'Introduction' }, { id: 'listen', num: '♪', title: 'Listen' }, ...sections.map(x => ({ id: x.id, num: x.num, title: x.title })), { id: 'questions', num: 'Q', title: 'Questions for Consideration' }, { id: 'then-and-now', num: '↔', title: 'Then and Now' }, ...(d && d.notes && d.notes.length ? [{ id: 'notes', num: 'N', title: 'Notes' }] : [])];
     const toc = tocRaw.map(t => ({ ...t, close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? G : '#2c2f36' }));
 
-    const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G) }));
+    const barRows = (rows, max) => rows.map((r, i) => ({ label: r[0], value: r[2], width: (r[1] / (max || rows[0][1]) * 100) + '%', color: r[3] || (i ? R : G), mask: SOFT(r[2]) }));
     const slRows = barRows([['New Englanders accused of witchcraft, 1620–1725', 344, '344 people', G], ['Accused in the single year of 1692', 200, 'nearly 200 people', B], ['Charged by midsummer 1692', 150, 'nearly 150 people', B], ['Hanged', 19, 'nineteen people', R]]);
     const svRows = barRows([['Died before completing their contracts', 50, 'half the men', R], ['Remained landless', 25, 'another quarter', B], ['Achieved property and respectability', 25, 'only a quarter', G]], 100);
     const svSegs = [{ grow: 50, bg: '#771C1C', fg: '#fff', text: 'half the men died before completing their contracts' }, { grow: 25, bg: '#D4A820', fg: '#1F3A64', text: 'a quarter remained landless' }, { grow: 25, bg: '#1F3A64', fg: '#fff', text: 'a quarter achieved property and respectability' }];

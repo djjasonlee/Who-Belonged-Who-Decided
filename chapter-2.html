@@ -305,7 +305,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                         <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ pr.when }}</div>
                         <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:30px;color:{{ pr.color }}">{{ pr.value }}</div>
                       </div>
-                      <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ pr.width }};background:{{ pr.color }};transition:width .5s ease"></div></div>
+                      <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ pr.width }};background:{{ pr.color }};-webkit-mask-image:{{ pr.mask }};mask-image:{{ pr.mask }};transition:width .5s ease"></div></div>
                     </div>
                   </sc-for>
                   <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Bars are drawn to scale from the two figures given in the text for each place.</div>
@@ -379,7 +379,7 @@ textarea::placeholder{color:#8c9199;opacity:1}
                     <div style="font-family:'Newsreader',serif;font-size:18px;color:#dcd8d1">{{ tw.label }}</div>
                     <div style="font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:{{ tw.color }}">{{ tw.value }}</div>
                   </div>
-                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ tw.width }};background:{{ tw.color }}"></div></div>
+                  <div style="position:relative;height:14px;background:rgba(255,255,255,.07)"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ tw.width }};background:{{ tw.color }};-webkit-mask-image:{{ tw.mask }};mask-image:{{ tw.mask }}"></div></div>
                 </div>
               </sc-for>
               <div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.6">Over the whole trade, historians and anthropologists estimate that between ten and fifteen million West and Central Africans were captured, enslaved, and brought to the New World.</div>
@@ -742,6 +742,7 @@ class Component extends DCLogic {
   setNote(k, v) { const notes = { ...this.state.notes, [k]: v }; this.setState({ notes }); try { localStorage.setItem('ch2-notes', JSON.stringify(notes)); } catch (e) {} }
 
   renderVals() {
+    const SOFT = v => /\b(about|nearly|roughly|more than|over|under|above|fewer than|perhaps|approaching|some|almost|around|estimated|near|a third)\b/i.test(v) ? 'linear-gradient(90deg,#000 max(45%, calc(100% - 36px)),transparent)' : 'none'; // rough figures get a soft bar end
     const s = this.state, d = s.data;
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const G = '#efcf98', R = '#d0744d', B = '#8ea4bb';
@@ -830,7 +831,7 @@ class Component extends DCLogic {
     const popLab = v => ((POPE[popI].filter(x => x[0] === v)[0] || ['', ''])[1]);
     const popGroups = [{ head: 'The place', headColor: IXG, hasNote: false, note: '', minW: '150px', opts: popData.map((pd, i) => ixOpt(pd.name, '', i === popI, () => this.setState({ popI: i }))) },
       { head: 'Estimate · ' + popCur.name + ', ' + popCur.a[0] + ': ' + popCur.a[2], headColor: IXB, hasNote: true, note: 'Estimate the later figure for ' + (popCur.b[0] === 'A century later' ? 'a century later' : popCur.b[0]) + ' before the chapter gives it.', minW: '150px', opts: POPE[popI].map(([v, label]) => ixOpt(label, '', popPick === v, () => this.setState({ popE: { ...popE, [popI]: v } }))) }];
-    const popBars = popPick ? [popCur.a, popCur.b].map((r, i) => ({ when: r[0], value: r[2], width: (r[1] / popCur.a[1] * 100) + '%', color: i ? IXR : IXG })) : [];
+    const popBars = popPick ? [popCur.a, popCur.b].map((r, i) => ({ when: r[0], value: r[2], width: (r[1] / popCur.a[1] * 100) + '%', color: i ? IXR : IXG, mask: SOFT(r[2]) })) : [];
     const POP = ixBase({
       kicker: 'Interactive · The collapse, in this chapter’s figures', title: 'Two figures for three places', question: 'What does a population loss of eighty or ninety percent look like in one lifetime?',
       intro: 'Pick a place, estimate the later figure, then read the chapter’s two figures and their bars.',
@@ -968,7 +969,7 @@ class Component extends DCLogic {
       ['Spanish America, direct from Africa, 1520–1640', 530000, 'some 530,000 people', G],
       ['Spanish America, by 1700', 590000, 'roughly 590,000 people', B],
       ['The Americas as a whole, by 1700', 1800000, 'about 1.8 million people', R]
-    ].map(r => ({ label: r[0], value: r[2], width: (r[1] / 1800000 * 100) + '%', color: r[3] }));
+    ].map(r => ({ label: r[0], value: r[2], width: (r[1] / 1800000 * 100) + '%', color: r[3], mask: SOFT(r[2]) }));
 
 
 
