@@ -262,6 +262,9 @@ header a[style*="border-radius:999px"]:hover,main a[style*="border-radius"]:hove
         <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #2c2f36;padding-top:24px">
           <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:{{ u.labelColor }}">{{ u.label }}</div>
           <h3 style="margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(26px,3vw,34px);line-height:1.1;color:{{ u.titleColor }}">{{ u.title }}</h3>
+          <sc-if value="{{ u.hasOpener }}" hint-placeholder-val="{{ false }}">
+            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1.3;color:#c8c4bc;max-width:760px">{{ u.q }}</div>
+          </sc-if>
         </div>
         <sc-if value="{{ u.hasOpener }}" hint-placeholder-val="{{ false }}">
           <a class="hb sh" href="{{ u.opener }}" style="display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;padding:24px 28px;border:3px solid #efcf98;border-radius:14px;color:#f2efe9">
@@ -355,9 +358,9 @@ class Component extends DCLogic {
     const leads = {"I": "It’s quite telling that American history usually begins in 1492, when Europeans “discover” the New World, and not with the original inhabitants of this land.", "II": "This unit sets four experiments in colonization side by side and asks why they produced different results.", "III": "This unit explains how English colonies, planted for wealth and virtue, became four distinct societies bound to one crown — and how one of them wrote race into law.", "IV": "How did Britain’s greatest victory become, within twenty years, the loss of thirteen colonies?", "V": "Native leverage and colonial self-government had both depended on a rival empire and a distracted crown, and in 1763 both disappeared.", "VI": "Between 1815 and 1840 the Constitution did not change a word, and the country became unrecognizable.", "VII": "At the turn of the nineteenth century, many Americans who opposed slavery, even some Virginia planters among them, believed the institution to be in its final stages.", "VIII": "In February 1848 the United States conquered and purchased everything between Texas and the Pacific.", "IX": "The war that began in April 1861 to restore the Union ended in April 1865 having destroyed slavery, and almost nobody who fired the first shots intended that outcome."};
     const openers = { I: 'unit-1.html', II: 'unit-2.html', III: 'unit-3.html', IV: 'unit-4.html', V: 'unit-5.html', VI: 'unit-6.html', VII: 'unit-7.html', VIII: 'unit-8.html', IX: 'unit-9.html' };
     const v2openers = {
-      'unit-10': { href: 'unit-10.html', q: 'Who Would Protect the Freedom the War Had Won?' },
-      'unit-11': { href: 'unit-11.html', q: 'Who Built the New National Economy, and Who Paid for It?' },
-      'unit-14': { href: 'unit-14.html', q: 'How Did a Nation That Refused the League of Nations Become the Most Powerful Nation on Earth?' }
+      'unit-10': { href: 'unit-10.html', q: 'Who Would Protect the Freedom the War Had Won?', lead: 'In January 1865, twenty Black ministers and church officers in Savannah told General Sherman what freedom meant to them, and their answer came in one word: land.' },
+      'unit-11': { href: 'unit-11.html', q: 'Who Built the New National Economy, and Who Paid for It?', lead: 'In 1893 the historian Frederick Jackson Turner explained American development by “an area of free land” and its steady retreat before American settlement.' },
+      'unit-14': { href: 'unit-14.html', q: 'How Did a Nation That Refused the League of Nations Become the Most Powerful Nation on Earth?', lead: 'On March 19, 1920, the U.S. Senate rejected the Treaty of Versailles for the last time, seven votes short of the two-thirds needed to join the League of Nations.' }
     };
     const vs = this.state.vol;
     const V2C = [{ href: 'chapter-21.html', num: '21', title: 'Reconstruction to Redemption', sub: 'Northern Fatigue and Southern Vengeance, 1865–1877', img: 'ch21.jpg', alt: 'Engraving of a Black man casting his first vote while others wait in line' },
@@ -375,7 +378,7 @@ class Component extends DCLogic {
         ['unit-12', 'Unit XII', 'Cities, Reform, and Empire', [], [['26', 'Urbanization and Immigration', '1880–1900'], ['27', 'The Progressive Movement', '1890–1916'], ['28', 'Twentieth-Century Imperialism and World War I', '1890–1920']]],
         ['unit-13', 'Unit XIII', 'Boom and Bust', [], [['29', 'The Roaring Twenties', '1919–1929'], ['30', 'The Great Depression', '1929–1932'], ['31', 'The New Deal', '1932–1940']]],
         ['unit-14', 'Unit XIV', 'The Second World War', ['32', '33'], []]
-      ].map(u => ({ id: u[0], label: u[3].length ? u[1] : u[1] + ' · Still to come', title: u[2], hasOpener: !!v2openers[u[0]], opener: (v2openers[u[0]] || {}).href || '', lead: (v2openers[u[0]] || {}).q || '', labelColor: u[3].length ? '#efcf98' : '#a3a7ae', titleColor: u[3].length ? 'inherit' : '#c8c4bc', gridMax: u[3].length < 2 ? '580px' : 'none', hasCards: u[3].length > 0, chapters: V2C.filter(c => u[3].includes(c.num)), hasSoon: u[4].length > 0, soon: u[4].map(s => ({ num: s[0], title: s[1], dates: String.fromCharCode(160) + '·' + String.fromCharCode(160) + s[2] })) })),
+      ].map(u => ({ id: u[0], label: u[3].length ? u[1] : u[1] + ' · Still to come', title: u[2], hasOpener: !!v2openers[u[0]], opener: (v2openers[u[0]] || {}).href || '', q: (v2openers[u[0]] || {}).q || '', lead: (v2openers[u[0]] || {}).lead || '', labelColor: u[3].length ? '#efcf98' : '#a3a7ae', titleColor: u[3].length ? 'inherit' : '#c8c4bc', gridMax: u[3].length < 2 ? '580px' : 'none', hasCards: u[3].length > 0, chapters: V2C.filter(c => u[3].includes(c.num)), hasSoon: u[4].length > 0, soon: u[4].map(s => ({ num: s[0], title: s[1], dates: String.fromCharCode(160) + '·' + String.fromCharCode(160) + s[2] })) })),
       starts: [
         { href: 'preface.html', label: 'Front matter', title: 'Preface', sub: 'What game was being played? What were the rules? What were we playing for? And perhaps most importantly, who kept score?', cta: 'Read the Preface →' },
         { href: 'introduction.html', label: 'Introduction', title: 'Thinking Like a Historian', sub: '“Ancora imparo.” I am still learning.', cta: 'Read the Introduction →' }
