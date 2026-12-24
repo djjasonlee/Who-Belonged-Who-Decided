@@ -814,6 +814,7 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+    const _sgC = this._sgC || (this._sgC = new Map()); const segsOfC = text => { let v = _sgC.get(text); if (v === undefined) { v = segsOf(text); _sgC.set(text, v); } return v; };
 
     const jnData = [
       ['The march', 'Following a successful raid, slave caravans marched hundreds of miles to the Atlantic coast with their prisoners bound together at the neck. Captives typically suffered death rates of 20 percent or more while being marched overland.'],
@@ -1015,8 +1016,21 @@ class Component extends DCLogic {
       'Resistance': { 1: [F.mose] },
       'A Society with Slaves and a Slave Society': { 1: [{ isRi: true }], 2: [F.lay] }
     };
-    const sections = d ? d.sections.map((sec, i) => {
-      const blocks = [];
+        const _secsAll = (d && d.sections) || [];
+    const _hash = ((typeof location !== 'undefined' && location.hash) || '').slice(1);
+    const _deep = !!_hash && _secsAll.some((x, i) => i >= 3 && slug(x.title) === _hash);
+    const _n = (_deep || this.state.secN === -1) ? _secsAll.length : Math.min(this.state.secN || 3, _secsAll.length);
+    if (d && _n < _secsAll.length && !this._grow) {
+      this._grow = 1;
+      const _ric = window.requestIdleCallback ? (f => window.requestIdleCallback(f, { timeout: 500 })) : window.requestAnimationFrame;
+      const _step = () => {
+        const next = (this.state.secN || 3) + 3;
+        this.setState({ secN: next >= _secsAll.length ? -1 : next }, () => { if (this.state.secN !== -1) _ric(_step); else this._grow = 0; });
+      };
+      _ric(_step);
+    }
+    const sections = d ? _secsAll.map((sec, i) => {
+      const blocks = []; if (i < _n) {
       ((inserts[sec.title] || {}).pre || []).forEach(w => blocks.push(w));
       sec.paras.forEach((p, j) => {
         const last = blocks[blocks.length - 1];
@@ -1024,8 +1038,9 @@ class Component extends DCLogic {
         else blocks.push({ isP: true, text: p });
         ((inserts[sec.title] || {})[j] || []).forEach(w => blocks.push(w));
       });
-      blocks.forEach(b => { if (b.isP) b.segs = segsOf(b.text); });
+      blocks.forEach(b => { if (b.isP) b.segs = segsOfC(b.text); });
       if ((sec.sub ? sec.title + ': ' + sec.sub : sec.title) === 'Bacon’s Rebellion, 1676') blocks.push(lmp3('lmp-', 'Bacon’s Rebellion, 1676'));
+      }
       return { id: slug(sec.title), num: '5.' + String(i + 1).padStart(2, '0'), title: sec.sub ? sec.title + ': ' + sec.sub : sec.title, blocks, listen: () => this.lToggle(i + 1), listenLabel: s.lIdx === i + 1 ? (s.lPlaying ? '❚❚ Pause' : '▶ Resume') : '▶ Listen to this section' };
     }) : [];
     const tocRaw = [{ id: 'intro', num: '—', title: 'Introduction' }, { id: 'listen', num: '♪', title: 'Listen' }, ...sections.map(x => ({ id: x.id, num: x.num, title: x.title })), { id: 'questions', num: 'Q', title: 'Questions for Consideration' }, { id: 'then-and-now', num: '↔', title: 'Then and Now' }, ...(d && d.notes && d.notes.length ? [{ id: 'notes', num: 'N', title: 'Notes' }] : [])];
@@ -1041,7 +1056,7 @@ class Component extends DCLogic {
     const sel = (data, key) => ({ date: data[s[key]][0], text: data[s[key]][1] });
 
 
-    const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
+    const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOfC(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
     const hasBy = !!(hd[4] && hd[4].startsWith('—'));
 
@@ -1096,7 +1111,7 @@ class Component extends DCLogic {
       progressPct: (s.progress * 100) + '%',
       hasData: false,
       chapterLabel: d ? hd[0] : 'Chapter 5', title: d ? hd[1] : '', subtitle: d ? hd[2].replace(/\b(and|or|nor|but|the|a|an|of|in|on|at|to|for|with|as|from|by) /gi, '$1' + String.fromCharCode(160)) : '',
-      epigraph: d ? hd[3] : '', epigraphBy: hasBy ? hd[4].slice(2) : '', introParas: d ? hd.slice(hasBy ? 5 : 4).map(t => ({ segs: segsOf(t) })) : [],
+      epigraph: d ? hd[3] : '', epigraphBy: hasBy ? hd[4].slice(2) : '', introParas: d ? hd.slice(hasBy ? 5 : 4).map(t => ({ segs: segsOfC(t) })) : [],
       minutes: d ? Math.round(d.words / 230) : '—', sectionCount: sections.length || '—',
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,

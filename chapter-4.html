@@ -784,6 +784,7 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+    const _sgC = this._sgC || (this._sgC = new Map()); const segsOfC = text => { let v = _sgC.get(text); if (v === undefined) { v = segsOf(text); _sgC.set(text, v); } return v; };
 
     const fdData = [
       { label: 'Jamestown, 1607', who: 'Three ships and 144 men, mostly gentry and adventurers. By 1630 the colony was eighty percent young single men laboring in the tobacco fields.', why: 'Gold and a passage to the Indies. Then tobacco, which became Virginia’s substitute for gold.', need: 'Food at first. Then land, as the influx of servants and planters drove demand for it.' },
@@ -958,17 +959,31 @@ class Component extends DCLogic {
       'King Philip’s War, 1675–76': { 3: [{ isKpw: true }] },
       'The Balance, Broken Early': { 0: [F.balance] }
     };
-    const sections = d ? d.sections.map((sec, i) => {
-      const blocks = [];
+        const _secsAll = (d && d.sections) || [];
+    const _hash = ((typeof location !== 'undefined' && location.hash) || '').slice(1);
+    const _deep = !!_hash && _secsAll.some((x, i) => i >= 3 && slug(x.title) === _hash);
+    const _n = (_deep || this.state.secN === -1) ? _secsAll.length : Math.min(this.state.secN || 3, _secsAll.length);
+    if (d && _n < _secsAll.length && !this._grow) {
+      this._grow = 1;
+      const _ric = window.requestIdleCallback ? (f => window.requestIdleCallback(f, { timeout: 500 })) : window.requestAnimationFrame;
+      const _step = () => {
+        const next = (this.state.secN || 3) + 3;
+        this.setState({ secN: next >= _secsAll.length ? -1 : next }, () => { if (this.state.secN !== -1) _ric(_step); else this._grow = 0; });
+      };
+      _ric(_step);
+    }
+    const sections = d ? _secsAll.map((sec, i) => {
+      const blocks = []; if (i < _n) {
       ((inserts[sec.title] || {}).pre || []).forEach(w => blocks.push(w));
       sec.paras.forEach((p, j) => {
         const last = blocks[blocks.length - 1];
-        if (p.startsWith('— ') && last && last.isP) blocks[blocks.length - 1] = { isQuote: true, text: last.text, by: p.slice(2), bySegs: segsOf(p).map((x, i) => i === 0 ? { ...x, t: x.t.slice(2) } : x) };
+        if (p.startsWith('— ') && last && last.isP) blocks[blocks.length - 1] = { isQuote: true, text: last.text, by: p.slice(2), bySegs: segsOfC(p).map((x, i) => i === 0 ? { ...x, t: x.t.slice(2) } : x) };
         else blocks.push({ isP: true, text: p });
         ((inserts[sec.title] || {})[j] || []).forEach(w => blocks.push(w));
       });
-      blocks.forEach(b => { if (b.isP) b.segs = segsOf(b.text); });
+      blocks.forEach(b => { if (b.isP) b.segs = segsOfC(b.text); });
       if ((sec.sub ? sec.title + ': ' + sec.sub : sec.title) === 'King Philip’s War, 1675–76') blocks.push(lmp3('lmp-', 'King Philip’s War, 1675–76'));
+      }
       const full = sec.sub ? sec.title + ': ' + sec.sub : sec.title, isCC = full === 'Complex Characters' || full.startsWith('Complex Characters: ');
       const ccNames = {}, ccDates = {"Massasoit": "died about 1661"}, ccAsks = {"Massasoit": "If your people were devastated by an inexplicable disease and faced the threat of rival conquest, what would you have done?"};
       const who = isCC ? (ccNames[full] || full.slice(20)) : '', dates = ccDates[who] || '', ask = ccAsks[who] || '';
@@ -994,7 +1009,7 @@ class Component extends DCLogic {
       ['Sold into slavery and transported to the British Caribbean', 1000, 'another thousand people', '#c8c4bc']
     ].map(r => ({ label: r[0], value: r[2], width: (r[1] / 3000 * 100) + '%', color: r[3], mask: SOFT(r[2]) }));
 
-    const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
+    const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOfC(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
     const hasBy = !!(hd[4] && hd[4].startsWith('—'));
 
@@ -1049,7 +1064,7 @@ class Component extends DCLogic {
       progressPct: (s.progress * 100) + '%',
       hasData: false,
       chapterLabel: d ? hd[0] : 'Chapter 4', title: d ? hd[1] : '', subtitle: d ? hd[2].replace(/\b(and|or|nor|but|the|a|an|of|in|on|at|to|for|with|as|from|by) /gi, '$1' + String.fromCharCode(160)) : '',
-      epigraph: d ? hd[3] : '', epigraphBy: hasBy ? hd[4].slice(2) : '', introParas: d ? hd.slice(hasBy ? 5 : 4).map(t => ({ segs: segsOf(t) })) : [], introFig: F.smithmap,
+      epigraph: d ? hd[3] : '', epigraphBy: hasBy ? hd[4].slice(2) : '', introParas: d ? hd.slice(hasBy ? 5 : 4).map(t => ({ segs: segsOfC(t) })) : [], introFig: F.smithmap,
       minutes: d ? Math.round(d.words / 230) : '—', sectionCount: sections.length || '—',
       gridCols: s.wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', tocDisplay: s.wide ? 'block' : 'none',
       toc, sections,

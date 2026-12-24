@@ -1033,6 +1033,7 @@ class Component extends DCLogic {
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
     const segsOf = text => { const mk = (d && d.fn && d.fn[text]) || []; if (!mk.length) return [{ t: text, hasN: false }]; const o = []; let last = 0; mk.forEach(([off, k]) => { o.push({ t: text.slice(last, off), hasN: true, n: String(k), id: 'fnref-' + k, aria: 'Note ' + k, open: () => this.setState({ fn: k }) }); last = off; }); if (last < text.length) o.push({ t: text.slice(last), hasN: false }); return o; };
+    const _sgC = this._sgC || (this._sgC = new Map()); const segsOfC = text => { let v = _sgC.get(text); if (v === undefined) { v = segsOf(text); _sgC.set(text, v); } return v; };
     const inserts = {
       'Where the Myth Comes From': { 1: [{ isImage: true, ratio: '1600/1124', hasCredit: true, credit: 'Credit: Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-54873', slot: 'buffalo-bill', src: 'buffalo-bill-1899.jpg', fit: 'contain', placeholder: 'Image: Buffalo Bill’s Wild West poster, 1899', caption: 'Figure 1.1 · Buffalo Bill’s Wild West and Congress of Rough Riders of the World. Chromolithograph poster, Courier Litho. Co., Buffalo, 1899. The banner promises “a congress of American Indians, representing various tribes” in “scenes from actual life.” What it shows is one costume for every nation: war bonnets, tipis, and a wagon train under attack. The show toured for three decades, and Hollywood’s Westerns inherited its picture of the Indian.' }] },
       'The First Americans': { 1: [{ isImage: true, ratio: '1600/833', hasCredit: true, credit: 'Credit: Courtesy of the National Park Service', slot: 'white-sands', src: 'white-sands-footprints.jpg', fit: 'cover', placeholder: 'Image: Footprints at White Sands', caption: 'Figure 1.2 · Footprints at White Sands National Park, New Mexico, where fossilized human tracks have been dated to between 21,000 and 23,000 years ago.' }], 0: [{ isTimeline: true }], 3: [{ isImage: true, ratio: '1162/1048', hasCredit: true, credit: 'Credit: Paul Nicklen / National Geographic. Rights not yet confirmed', slot: 'naia', src: 'naia.jpg', fit: 'contain', placeholder: 'Image: Naia’s skull in Hoyo Negro', caption: 'Naia, Hoyo Negro, Yucatán. The most complete early-American skeleton yet found.' }] },
@@ -1045,12 +1046,26 @@ class Component extends DCLogic {
       'The First Democracy': { pre: [{ isArrows: true }], 1: [{ isImage: true, ratio: '1590/586', hasCredit: true, credit: 'Credit: Horatio Hale, Popular Science Monthly 28 (January 1886): 299. Public domain', slot: 'hale-belt', src: 'hale-wampum-belt.jpg', fit: 'contain', placeholder: 'Image: Hiawatha wampum belt, Hale 1886', caption: 'Figure 1.6 · A wampum belt commemorating the founding of the League of the Five Nations. Engraving from Horatio Hale, “The Origin of Primitive Money,” Popular Science Monthly 28 (January 1886): 299. Four squares stand for the Mohawk, Oneida, Cayuga, and Seneca, joined to the central figure, which stands for the Onondaga. Hale read that figure as a hearth, the council fire. The Haudenosaunee read it as the Great White Pine, the Tree of Peace.' }] },
       'Collapse and Reorganization': { 1: [{ isCollapse: true }] }
     };
-    const sections = d ? d.sections.map((sec, i) => {
-      const blocks = [];
+        const _secsAll = (d && d.sections) || [];
+    const _hash = ((typeof location !== 'undefined' && location.hash) || '').slice(1);
+    const _deep = !!_hash && _secsAll.some((x, i) => i >= 3 && slug(x.title) === _hash);
+    const _n = (_deep || this.state.secN === -1) ? _secsAll.length : Math.min(this.state.secN || 3, _secsAll.length);
+    if (d && _n < _secsAll.length && !this._grow) {
+      this._grow = 1;
+      const _ric = window.requestIdleCallback ? (f => window.requestIdleCallback(f, { timeout: 500 })) : window.requestAnimationFrame;
+      const _step = () => {
+        const next = (this.state.secN || 3) + 3;
+        this.setState({ secN: next >= _secsAll.length ? -1 : next }, () => { if (this.state.secN !== -1) _ric(_step); else this._grow = 0; });
+      };
+      _ric(_step);
+    }
+    const sections = d ? _secsAll.map((sec, i) => {
+      const blocks = []; if (i < _n) {
       ((inserts[sec.title] || {}).pre || []).forEach(w => blocks.push(w));
       sec.paras.forEach((p, j) => { blocks.push({ isP: true, text: p }); ((inserts[sec.title] || {})[j] || []).forEach(w => blocks.push(w.isImage ? Object.assign({ bg: 'rgba(255,255,255,.05)' }, w) : w)); });
-      blocks.forEach(b => { if (b.isP) b.segs = segsOf(b.text); });
+      blocks.forEach(b => { if (b.isP) b.segs = segsOfC(b.text); });
       if ((sec.sub ? sec.title + ': ' + sec.sub : sec.title) === 'Warfare and Captivity') blocks.push(lmp3('lmp-', 'Warfare and Captivity'));
+      }
       return { id: slug(sec.title), num: '1.' + String(i + 1).padStart(2, '0'), title: sec.title, blocks, listen: () => this.lToggle(i + 1), listenLabel: s.lIdx === i + 1 ? (s.lPlaying ? '❚❚ Pause' : '▶ Resume') : '▶ Listen to this section' };
     }) : [];
     // Split the intro's "Five claims run through it" sentence-chain into a lead-in, a numbered list, and the trailing paragraph.
@@ -1112,7 +1127,7 @@ class Component extends DCLogic {
     }));
     const colTicks = [400, 600, 800, 1000, 1200, 1400].map(y => ({ left: cx(y) + '%', label: y }));
 
-    const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOf(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
+    const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOfC(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
 
     const breakOne = () => this.setState({ broken: !s.broken });
     const tryBundle = () => {
