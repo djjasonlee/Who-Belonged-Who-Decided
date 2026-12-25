@@ -261,8 +261,8 @@ header a[style*="border-radius:999px"]:hover,main a[style*="border-radius"]:hove
         <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#efcf98">Jump to a unit</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 14px">
           <sc-for list="{{ unitNav2 }}" as="un" hint-placeholder-count="3">
-            <a class="hb" href="{{ un.href }}" style="display:grid;grid-template-columns:44px 1fr;gap:4px 10px;align-items:baseline;min-height:44px;padding:12px 16px;box-sizing:border-box;border:2px solid #efcf98;border-radius:14px;background:linear-gradient(120deg,rgba(26,42,60,.92),rgba(14,23,34,.92));color:#f2efe9">
-              <span style="font-family:'Playfair Display',serif;font-size:20px;color:#efcf98">{{ un.num }}</span>
+            <a class="hb" href="{{ un.href }}" style="display:grid;grid-template-columns:44px 1fr;gap:4px 10px;align-items:baseline;min-height:44px;padding:12px 16px;box-sizing:border-box;border:2px solid {{ un.bd }};border-radius:14px;background:linear-gradient(120deg,rgba(26,42,60,.92),rgba(14,23,34,.92));color:{{ un.tc }}">
+              <span style="font-family:'Playfair Display',serif;font-size:20px;color:{{ un.nc }}">{{ un.num }}</span>
               <span style="font-family:'Newsreader',serif;font-size:18px;line-height:1.25">{{ un.title }}</span>
               <span></span>
               <span style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:#c8ccd2">{{ un.chs }}</span>
@@ -338,6 +338,7 @@ class Component extends DCLogic {
     this.onHash = () => { if (/^#volume-ii$/i.test(location.hash)) this.setState({ vol: 2 }, () => { const e = document.getElementById('volumes'); if (e) e.scrollIntoView({ block: 'start' }); }); };
     window.addEventListener('hashchange', this.onHash);
     if (this.state.vol === 2) setTimeout(() => { const e = document.getElementById('volumes'); if (e) e.scrollIntoView({ block: 'start' }); }, 300);
+    if (/^#volumes$/i.test(location.hash)) setTimeout(() => { const e = document.getElementById('volumes'); if (e) e.scrollIntoView({ block: 'start' }); }, 300);
   }
   componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); }
   pickVol(v) { this.setState({ vol: v }); try { history.replaceState(null, '', v === 2 ? '#volume-ii' : location.pathname + location.search); } catch (e) {} }
@@ -387,7 +388,7 @@ class Component extends DCLogic {
       isV1: vs === 1, isV2: vs === 2,
       vols: [[1, 'Volume I', 'American History to 1865', 'Chapters 1–20 · Units I–IX'], [2, 'Volume II', 'American History since 1865', 'Chapters 21, 22, 23, 24, 25, 32 and 33 so far']].map(v => ({ label: v[1], title: v[2], chs: v[3], pressed: vs === v[0] ? 'true' : 'false', img: v[0] === 1 ? 'ch1.jpg' : 'v2-volume.jpg', pos: v[0] === 1 ? '60% 12%' : '100% 30%', cta: vs === v[0] ? 'Chapters below ↓' : 'Show this volume →', pick: () => this.pickVol(v[0]) })),
       v2cards: V2C,
-      unitNav2: [['unit-10', 'X', 'Reconstruction and the New South', ['21', '22']], ['unit-11', 'XI', 'West, Industry, and Labor', ['23', '24', '25']], ['unit-14', 'XIV', 'The Second World War', ['32', '33']]].map(u => ({ href: '#' + u[0], num: u[1], title: u[2], chs: 'Chapters ' + u[3][0] + '–' + u[3][u[3].length - 1] })),
+      unitNav2: [['unit-10', 'X', 'Reconstruction and the New South', ['21', '22']], ['unit-11', 'XI', 'West, Industry, and Labor', ['23', '24', '25']], ['unit-12', 'XII', 'Cities, Reform, and Empire', []], ['unit-13', 'XIII', 'Boom and Bust', []], ['unit-14', 'XIV', 'The Second World War', ['32', '33']]].map(u => ({ href: '#' + u[0], num: u[1], title: u[2], chs: u[3].length ? 'Chapters ' + u[3][0] + '–' + u[3][u[3].length - 1] : 'Still to come', bd: u[3].length ? '#efcf98' : '#3a3e46', tc: u[3].length ? '#f2efe9' : '#a3a7ae', nc: u[3].length ? '#efcf98' : '#a3a7ae' })),
       v2units: [
         ['unit-10', 'Unit X', 'Reconstruction and the New South', ['21', '22'], []],
         ['unit-11', 'Unit XI', 'West, Industry, and Labor', ['23', '24', '25'], []],
