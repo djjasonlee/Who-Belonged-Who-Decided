@@ -60,7 +60,7 @@
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">9</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">10</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
     </div>
   </div>
@@ -142,7 +142,7 @@ textarea::placeholder{color:#a3a7ae;opacity:1}
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">9</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">10</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
     </div>
   </div>
@@ -695,6 +695,7 @@ class Component extends DCLogic {
       f07: fig('ch24-fig-07', '1600/2187', '480px', 'Figure 24.7 · Nikola Tesla, photographed by Napoleon Sarony. The Library of Congress dates the Bain News Service negative to about 1890, two years after Westinghouse licensed Tesla’s alternating-current motor patents.', 'Napoleon Sarony; Bain News Service, Library of Congress, Prints and Photographs Division, LC-DIG-ggbain-04851. Cropped and cleaned for this edition.'),
       f08: fig('ch24-fig-08', '1600/1029', '820px', 'Figure 24.8 · Next! Udo J. Keppler’s cartoon for Puck, September 7, 1904, draws Standard Oil as an octopus. Its tentacles already circle a state house, the Capitol, and the steel, copper, and shipping industries. The White House comes next.', 'Udo J. Keppler,* Puck *centerfold, J. Ottmann Lith. Co., 1904. Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-25884. The two facing pages are joined for this edition; the binding hides a few letters of the tank’s lettering.'),
       f09: fig('ch24-fig-09', '1600/2058', '560px', 'Figure 24.9 · “The Infant Hercules and the Standard Oil Serpents.” Frank A. Nankivell drew this cover for Puck, May 23, 1906. Theodore Roosevelt is the infant Hercules, fighting snakes with the heads of Senator Nelson W. Aldrich and John D. Rockefeller.', 'Frank A. Nankivell,* Puck *cover, 1906. Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-26061. Cropped to the drawing for this edition.'),
+      f10: fig('ch24-fig-10', '1600/1257', '760px', 'Figure 24.10 · Henry Ford beside a Model T in Buffalo, New York, October 1921.', 'Ford Motor Company Archives. From the Collections of The Henry Ford, THF94894.'),
     };
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
@@ -710,6 +711,7 @@ class Component extends DCLogic {
       "Talking Wires": { 1: [F.f06] },
       "Alternating Currents": { 0: [F.f07] },
       "The Rise of Big Business": { 4: [F.f08], 5: [F.f09] },
+      "The American Auto Industry": { 1: [F.f10] },
     };
         const _secsAll = (d && d.sections) || [];
     const _hash = ((typeof location !== 'undefined' && location.hash) || '').slice(1);
