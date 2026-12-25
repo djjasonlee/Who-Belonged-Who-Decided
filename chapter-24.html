@@ -60,7 +60,7 @@
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">16</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">19</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
     </div>
   </div>
@@ -142,7 +142,7 @@ textarea::placeholder{color:#a3a7ae;opacity:1}
       </div>
       <div data-cue="scroll" style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e8e4dc">Scroll ↓</div>
       <div style="display:flex;gap:22px;align-items:center;color:#f2efe9">
-        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">16</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
+        <div><div style="font-family:'Inter Tight',sans-serif;font-weight:300;font-size:30px">19</div><div style="font-family:'Inter',sans-serif;font-size:12px;color:#e8e4dc">Images</div></div>
       </div>
     </div>
   </div>
@@ -327,6 +327,15 @@ textarea::placeholder{color:#a3a7ae;opacity:1}
             </sc-if>
             <sc-if value="{{ b.isPara }}" hint-placeholder-val="{{ false }}">
               <sc-for list="{{ b.bodies }}" as="bd" hint-placeholder-count="1"><div style="font-family:'Newsreader',serif;font-size:18px;line-height:1.62;color:#dcd8d1;text-wrap:pretty"><sc-for list="{{ bd.segs }}" as="sg" hint-placeholder-count="1">{{ sg.t }}<sc-if value="{{ sg.hasN }}" hint-placeholder-val="{{ false }}"><button type="button" class="fn" id="{{ sg.id }}" data-n="{{ sg.n }}" onClick="{{ sg.open }}" aria-label="{{ sg.aria }}"></button></sc-if></sc-for></div></sc-for>
+            </sc-if>
+            <sc-if value="{{ b.isFig }}" hint-placeholder-val="{{ false }}">
+              <figure style="margin:14px 0 6px;display:flex;flex-direction:column;gap:12px;max-width:{{ b.fig.maxW }}">
+                <div role="img" aria-label="{{ b.fig.caption }}" style="width:100%;aspect-ratio:{{ b.fig.ratio }};background:rgba(255,255,255,.05)">
+                  <div aria-hidden="true" class="fig" style="width:100%;height:100%;background:url('{{ b.fig.src }}') center/contain no-repeat"></div>
+                </div>
+                <figcaption style="font-family:'Inter',sans-serif;font-size:14px;letter-spacing:.02em;color:#a3a7ae;line-height:1.6">{{ b.fig.caption }}</figcaption>
+                <sc-if value="{{ b.fig.hasCredit }}" hint-placeholder-val="{{ false }}"><div style="font-family:'Inter',sans-serif;font-size:13px;color:#8c9199;line-height:1.5">{{ b.fig.credit }}</div></sc-if>
+              </figure>
             </sc-if>
             <sc-if value="{{ b.isCard }}" hint-placeholder-val="{{ false }}">
               <div style="background:rgba(255,255,255,.045);border:2px solid #efcf98;border-radius:20px;backdrop-filter:blur(10px);padding:24px 26px;display:flex;flex-direction:column;gap:14px">
@@ -693,25 +702,28 @@ class Component extends DCLogic {
     const slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const G = '#efcf98', R = '#c2653f', B = '#8ea4bb';
     const tab = on => ({ bg: on ? G : 'transparent', color: on ? '#16171a' : '#c8c4bc', border: on ? G : 'rgba(239,207,152,.5)' });
-    const PNGS = {};
+    const PNGS = { 'ch24-fig-03': 1, 'ch24-fig-18': 1, 'ch24-fig-19': 1 };
     const fig = (name, ratio, maxW, caption, credit) => ({ isImage: true, slot: name, src: '' + name + (PNGS[name] ? '.png' : '.jpg'), ratio, maxW, caption, credit, hasCredit: !!credit });
     const F = {
       f01: fig('ch24-fig-01', '1600/1013', '820px', 'Figure 24.1 · Children who worked in the spinning room of one of the Amoskeag Manufacturing Company’s mills at Manchester, New Hampshire, photographed by Lewis Hine on May 21, 1909. His caption called them “a few of the small girls and boys (not the smallest ones)” he found at work there, with “many others there and in the other mills.”', 'Lewis W. Hine, National Child Labor Committee collection, Library of Congress, Prints and Photographs Division, LC-DIG-nclc-01738. Cropped for this edition.'),
       f02: fig('ch24-fig-02', '1600/1209', '760px', 'Figure 24.2 · Smoke hangs over the Homestead Steel Works at Homestead, Pennsylvania, in one section of a six-part panorama the Detroit Publishing Company made between 1900 and 1910. The negative’s jacket names the owner, the Carnegie Steel Company. Rail yards and houses crowd the ground below the mills.', 'Detroit Publishing Co., Library of Congress, Prints and Photographs Division, LC-DIG-det-4a10138 (right right center section). Cropped for this edition.'),
-      f03: fig('ch24-fig-03', '1600/1153', '760px', 'Figure 24.3 · Cornelius Vanderbilt and James Fisk race for control of New York’s railroads in Currier & Ives’s “The Great Race for the Western Stakes,” published in March 1870, after the two men had fought over the Erie Railroad. Vanderbilt straddles his Hudson River and New York Central lines and warns Fisk against “jockeying”; Fisk, riding the Erie, tells the “Commodore” to “let em rip.”', 'Currier & Ives, 1870. Library of Congress, Prints and Photographs Division, LC-DIG-pga-09040. Cropped for this edition.'),
-      f04: fig('ch24-fig-04', '1600/1954', '560px', 'Figure 24.4 · Andrew Carnegie, photographed by the Harris & Ewing studio in the years he spent giving his fortune away. The Library of Congress dates the glass negative only by the studio’s active years, 1905 to 1945; Carnegie died in 1919.', 'Harris & Ewing Collection, Library of Congress, Prints and Photographs Division, LC-DIG-hec-16669.'),
-      f05: fig('ch24-fig-05', '1600/1265', '760px', 'Figure 24.5 · Andrew Carnegie seated beside Booker T. Washington at Tuskegee Institute in 1906, with Margaret Murray Washington, Robert C. Ogden, and members of the Tuskegee faculty. Frances Benjamin Johnston took the photograph and signed it.', 'Frances Benjamin Johnston, Library of Congress, Prints and Photographs Division, LC-DIG-ds-17428. Cropped for this edition.'),
-      f06: fig('ch24-fig-06', '1080/1480', '480px', 'Figure 24.6 · “The first oil well”: the derrick and engine house of Edwin Drake’s well near Titusville, Pennsylvania, in a later print.', 'Library of Congress, Prints and Photographs Division, digital ID cph 3a14109. Cropped for this edition.'),
-      f07: fig('ch24-fig-07', '1448/1743', '620px', 'Figure 24.7 · John D. Rockefeller at eighteen, from the frontispiece of his memoir, Random Reminiscences of Men and Events (1909).', 'Frontispiece, John D. Rockefeller,* Random Reminiscences of Men and Events *(New York: Doubleday, Page & Company, 1909). Scan from Project Gutenberg, eText 17090.'),
-      f08: fig('ch24-fig-08', '820/1180', '480px', 'Figure 24.8 · Sheet 2 of Alexander Graham Bell’s patent no. 174,465, “Telegraphy,” patented March 7, 1876. Fig. 7, at the bottom, shows two instruments joined by a single wire.', 'Records of the Patent and Trademark Office, Record Group 241, National Archives, NAID 302052. Cropped for this edition.'),
-      f09: fig('ch24-fig-09', '1600/2049', '560px', 'Figure 24.9 · New Street, looking toward Wall Street, New York, after the blizzard of March 1888. Telegraph, telephone, and electric wires hang in a web above the snow. Photographer unknown.', 'Museum of the City of New York, Prints and Photographs Collection, X2010.11.2648. File from Wikimedia Commons, public domain in the United States. Cropped to the photograph’s edge for this edition.'),
-      f10: fig('ch24-fig-10', '808/1176', '480px', 'Figure 24.10 · Thomas A. Edison’s patent drawing for an electric lamp, no. 223,898, patented January 27, 1880.', 'Records of the Patent and Trademark Office, Record Group 241, National Archives, NAID 302053. Cropped for this edition.'),
-      f11: fig('ch24-fig-11', '1600/2017', '560px', 'Figure 24.11 · Thomas A. Edison with his phonograph in Washington, D.C., in April 1878, the year before he filed his patent application for an improved electric lamp. The photograph came from the studio of Mathew B. Brady.', 'Mathew B. Brady studio, Washington, D.C., 1878. Restored file from Wikimedia Commons, public domain by date; a print is in the collections of The Henry Ford, THF123467.'),
-      f12: fig('ch24-fig-12', '1600/2187', '480px', 'Figure 24.12 · Nikola Tesla, photographed by Napoleon Sarony. The Library of Congress dates the Bain News Service negative to about 1890, two years after Westinghouse licensed Tesla’s alternating-current motor patents.', 'Napoleon Sarony; Bain News Service, Library of Congress, Prints and Photographs Division, LC-DIG-ggbain-04851. Cropped and cleaned for this edition.'),
-      f13: fig('ch24-fig-13', '1554/983', '820px', 'Figure 24.13 · Next! Udo J. Keppler’s cartoon for Puck, September 7, 1904, draws Standard Oil as an octopus. Its tentacles already circle a state house, the Capitol, and the steel, copper, and shipping industries. The White House comes next.', 'Udo J. Keppler,* Puck *centerfold, J. Ottmann Lith. Co., 1904. Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-25884. The two facing pages are joined for this edition; the binding hides a few letters of the tank’s lettering.'),
-      f14: fig('ch24-fig-14', '1600/2058', '560px', 'Figure 24.14 · “The Infant Hercules and the Standard Oil Serpents.” Frank A. Nankivell drew this cover for Puck, May 23, 1906. Theodore Roosevelt is the infant Hercules, fighting snakes with the heads of Senator Nelson W. Aldrich and John D. Rockefeller.', 'Frank A. Nankivell,* Puck *cover, 1906. Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-26061. Cropped to the drawing for this edition.'),
-      f15: fig('ch24-fig-15', '1296/1335', '760px', 'Figure 24.15 · Workers dress beef on the slaughtering floor of Swift & Co.’s packing house in Chicago. The 1906 stereograph’s own title promises “200 an hour.”', 'H. C. White Co., stereograph, 1906. Library of Congress, Prints and Photographs Division, digital ID cph 3a51808. Cropped for this edition.'),
-      f16: fig('ch24-fig-16', '1600/1257', '760px', 'Figure 24.16 · Henry Ford beside a Model T in Buffalo, New York, October 1921.', 'Ford Motor Company Archives. From the Collections of The Henry Ford, THF94894.'),
+      f03: fig('ch24-fig-03', '1950/996', '820px', 'Figure 24.3 · Miles of railroad track in the United States at the end of the Civil War and in 1900, beside the nearly 16,000 miles Jay Gould’s lines reached at their 1881 peak, about 15 percent of the nation’s track then.', 'Figure by the author. Track totals from John F. Stover, The Routledge Historical Atlas of the American Railroads (New York: Routledge, 1999), from Interstate Commerce Commission figures; Gould’s mileage from Encyclopaedia Britannica.'),
+      f04: fig('ch24-fig-04', '1600/1153', '760px', 'Figure 24.4 · Cornelius Vanderbilt and James Fisk race for control of New York’s railroads in Currier & Ives’s “The Great Race for the Western Stakes,” published in March 1870, after the two men had fought over the Erie Railroad. Vanderbilt straddles his Hudson River and New York Central lines and warns Fisk against “jockeying”; Fisk, riding the Erie, tells the “Commodore” to “let em rip.”', 'Currier & Ives, 1870. Library of Congress, Prints and Photographs Division, LC-DIG-pga-09040. Cropped for this edition.'),
+      f05: fig('ch24-fig-05', '1600/1954', '560px', 'Figure 24.5 · Andrew Carnegie, photographed by the Harris & Ewing studio in the years he spent giving his fortune away. The Library of Congress dates the glass negative only by the studio’s active years, 1905 to 1945; Carnegie died in 1919.', 'Harris & Ewing Collection, Library of Congress, Prints and Photographs Division, LC-DIG-hec-16669.'),
+      f06: fig('ch24-fig-06', '1600/1265', '760px', 'Figure 24.6 · Andrew Carnegie seated beside Booker T. Washington at Tuskegee Institute in 1906, with Margaret Murray Washington, Robert C. Ogden, and members of the Tuskegee faculty. Frances Benjamin Johnston took the photograph and signed it.', 'Frances Benjamin Johnston, Library of Congress, Prints and Photographs Division, LC-DIG-ds-17428. Cropped for this edition.'),
+      f07: fig('ch24-fig-07', '1080/1480', '480px', 'Figure 24.7 · “The first oil well”: the derrick and engine house of Edwin Drake’s well near Titusville, Pennsylvania, in a later print.', 'Library of Congress, Prints and Photographs Division, digital ID cph 3a14109. Cropped for this edition.'),
+      f08: fig('ch24-fig-08', '1448/1743', '620px', 'Figure 24.8 · John D. Rockefeller at eighteen, from the frontispiece of his memoir, Random Reminiscences of Men and Events (1909).', 'Frontispiece, John D. Rockefeller,* Random Reminiscences of Men and Events *(New York: Doubleday, Page & Company, 1909). Scan from Project Gutenberg, eText 17090.'),
+      f09: fig('ch24-fig-09', '820/1180', '480px', 'Figure 24.9 · Sheet 2 of Alexander Graham Bell’s patent no. 174,465, “Telegraphy,” patented March 7, 1876. Fig. 7, at the bottom, shows two instruments joined by a single wire.', 'Records of the Patent and Trademark Office, Record Group 241, National Archives, NAID 302052. Cropped for this edition.'),
+      f10: fig('ch24-fig-10', '1600/2049', '560px', 'Figure 24.10 · New Street, looking toward Wall Street, New York, after the blizzard of March 1888. Telegraph, telephone, and electric wires hang in a web above the snow. Photographer unknown.', 'Museum of the City of New York, Prints and Photographs Collection, X2010.11.2648. File from Wikimedia Commons, public domain in the United States. Cropped to the photograph’s edge for this edition.'),
+      f11: fig('ch24-fig-11', '808/1176', '480px', 'Figure 24.11 · Thomas A. Edison’s patent drawing for an electric lamp, no. 223,898, patented January 27, 1880.', 'Records of the Patent and Trademark Office, Record Group 241, National Archives, NAID 302053. Cropped for this edition.'),
+      f12: fig('ch24-fig-12', '1600/2017', '560px', 'Figure 24.12 · Thomas A. Edison with his phonograph in Washington, D.C., in April 1878, the year before he filed his patent application for an improved electric lamp. The photograph came from the studio of Mathew B. Brady.', 'Mathew B. Brady studio, Washington, D.C., 1878. Restored file from Wikimedia Commons, public domain by date; a print is in the collections of The Henry Ford, THF123467.'),
+      f13: fig('ch24-fig-13', '1600/2187', '480px', 'Figure 24.13 · Nikola Tesla, photographed by Napoleon Sarony. The Library of Congress dates the Bain News Service negative to about 1890, two years after Westinghouse licensed Tesla’s alternating-current motor patents.', 'Napoleon Sarony; Bain News Service, Library of Congress, Prints and Photographs Division, LC-DIG-ggbain-04851. Cropped and cleaned for this edition.'),
+      f14: fig('ch24-fig-14', '1554/983', '820px', 'Figure 24.14 · Next! Udo J. Keppler’s cartoon for Puck, September 7, 1904, draws Standard Oil as an octopus. Its tentacles already circle a state house, the Capitol, and the steel, copper, and shipping industries. The White House comes next.', 'Udo J. Keppler,* Puck *centerfold, J. Ottmann Lith. Co., 1904. Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-25884. The two facing pages are joined for this edition; the binding hides a few letters of the tank’s lettering.'),
+      f15: fig('ch24-fig-15', '1600/2058', '560px', 'Figure 24.15 · “The Infant Hercules and the Standard Oil Serpents.” Frank A. Nankivell drew this cover for Puck, May 23, 1906. Theodore Roosevelt is the infant Hercules, fighting snakes with the heads of Senator Nelson W. Aldrich and John D. Rockefeller.', 'Frank A. Nankivell,* Puck *cover, 1906. Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-26061. Cropped to the drawing for this edition.'),
+      f16: fig('ch24-fig-16', '1296/1335', '760px', 'Figure 24.16 · Workers dress beef on the slaughtering floor of Swift & Co.’s packing house in Chicago. The 1906 stereograph’s own title promises “200 an hour.”', 'H. C. White Co., stereograph, 1906. Library of Congress, Prints and Photographs Division, digital ID cph 3a51808. Cropped for this edition.'),
+      f17: fig('ch24-fig-17', '1600/1257', '760px', 'Figure 24.17 · Henry Ford beside a Model T in Buffalo, New York, October 1921.', 'Ford Motor Company Archives. From the Collections of The Henry Ford, THF94894.'),
+      f18: fig('ch24-fig-18', '1950/991', '760px', 'Figure 24.18 · Data centers’ share of U.S. electricity: about 4.4 percent in 2023, projected at 6.7 to 12 percent in 2028.', 'Figure by the author. Data from Arman Shehabi et al., 2024 United States Data Center Energy Usage Report (Berkeley, CA: Lawrence Berkeley National Laboratory, December 2024).'),
+      f19: fig('ch24-fig-19', '1950/980', '760px', 'Figure 24.19 · Share of U.S. household net worth held by the top 1 percent and the bottom 50 percent, quarterly, third quarter 1989 to third quarter 2026. The top 1 percent peaked at 30.7 percent in 2016.', 'Figure by the author. Data from the Board of Governors of the Federal Reserve System, Distributional Financial Accounts (FRED series WFRBST01134 and WFRBSB50215).'),
     };
     const TQ = ['What does the law say?', 'What do the morals mandate?', 'Who holds the power?'];
     const lmp3 = (key, conflict) => ({ isLMP: true, conflict, qs: TQ.map((text, i) => ({ text, val: s.notes[key + i] || '', onChange: e => this.setNote(key + i, e.target.value) })) });
@@ -721,16 +733,16 @@ class Component extends DCLogic {
 
     const inserts = {
       "The Legacy of Industry": { 0: [F.f01], 5: [F.f02] },
-      "The Iron Horse": { 2: [F.f03] },
-      "The Steel Empire": { 0: [F.f04] },
-      "Complex Characters: Andrew Carnegie": { 1: [F.f05] },
-      "From Whales to Wells": { 1: [F.f06, F.f07] },
-      "Talking Wires": { 0: [F.f08], 1: [F.f09] },
-      "Captured Lightning": { 2: [F.f10], 3: [F.f11] },
-      "Alternating Currents": { 1: [F.f12] },
-      "The Rise of Big Business": { 4: [F.f13], 5: [F.f14] },
-      "Standardization and Mass Production": { 6: [F.f15] },
-      "The American Auto Industry": { 1: [F.f16] },
+      "The Iron Horse": { 1: [F.f03], 2: [F.f04] },
+      "The Steel Empire": { 0: [F.f05] },
+      "Complex Characters: Andrew Carnegie": { 1: [F.f06] },
+      "From Whales to Wells": { 1: [F.f07, F.f08] },
+      "Talking Wires": { 0: [F.f09], 1: [F.f10] },
+      "Captured Lightning": { 2: [F.f11], 3: [F.f12] },
+      "Alternating Currents": { 1: [F.f13] },
+      "The Rise of Big Business": { 4: [F.f14], 5: [F.f15] },
+      "Standardization and Mass Production": { 6: [F.f16] },
+      "The American Auto Industry": { 1: [F.f17] },
     };
         const _secsAll = (d && d.sections) || [];
     const _hash = ((typeof location !== 'undefined' && location.hash) || '').slice(1);
@@ -782,15 +794,20 @@ class Component extends DCLogic {
     const tnRows = tnHasSub ? tnAll.slice(1) : tnAll;
     let _tnCols = ['Then', 'Now'];
     const tnBlocks = [];
+    const _tnBase = { isHead: false, isPara: false, isCard: false, isFig: false, text: '', bodies: [], fig: null };
     tnRows.forEach(l => {
-      if (l.indexOf('Head: ') === 0) tnBlocks.push({ isHead: true, isPara: false, isCard: false, text: l.slice(6), bodies: [] });
+      if (l.indexOf('Head: ') === 0) tnBlocks.push({ ..._tnBase, isHead: true, text: l.slice(6) });
       else if (l.indexOf('Columns: ') === 0) _tnCols = l.slice(9).split('||').map(x => x.trim());
+      else if (l.indexOf('Figure: ') === 0) {
+        const k = 'f' + ('0' + l.slice(8).trim()).slice(-2);
+        if (F[k]) tnBlocks.push({ ..._tnBase, isFig: true, fig: F[k] });
+      }
       else if (l.indexOf('Card: ') === 0) {
         const c = l.slice(6).split('||').map(x => x.trim()), two = c.length > 2;
-        tnBlocks.push({ isHead: false, isPara: false, isCard: true, text: c[0],
+        tnBlocks.push({ ..._tnBase, isCard: true, text: c[0],
           bodies: c.slice(1).map((t, k) => ({ hasLab: two, lab: two ? (_tnCols[k] || '') : '', segs: segsOfC(t) })) });
       }
-      else tnBlocks.push({ isHead: false, isPara: true, isCard: false, text: '', bodies: [{ hasLab: false, lab: '', segs: segsOfC(l) }] });
+      else tnBlocks.push({ ..._tnBase, isPara: true, bodies: [{ hasLab: false, lab: '', segs: segsOfC(l) }] });
     });
     const qmap = (arr, p) => (arr || []).map((text, i) => ({ n: i + 1, text, segs: segsOfC(text), val: s.notes[p + i] || '', onChange: e => this.setNote(p + i, e.target.value) }));
     const hd = d ? d.head : [];
