@@ -1909,3 +1909,37 @@
     throw err;
   });
 })();
+
+// Lazy figures: chapter pictures are CSS backgrounds (div.fig), so the browser cannot defer them
+// by itself. Hold each picture back until it is within ~1200px of the screen, then release it.
+// Printing releases all of them. No effect on pages without .fig.
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  const held = [];
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) release(e.target);
+  }, { rootMargin: "1200px 0px" });
+  function release(el) {
+    io.unobserve(el);
+    if (el.__lazyBg != null) { el.style.backgroundImage = el.__lazyBg; el.__lazyBg = null; }
+  }
+  function hold(el) {
+    if (el.__lazyDone) return;
+    const bg = el.style.backgroundImage;
+    if (!bg || bg === "none" || bg.indexOf("{{") > -1) return;
+    el.__lazyDone = true;
+    el.__lazyBg = bg;
+    el.style.backgroundImage = "none";
+    held.push(el);
+    io.observe(el);
+  }
+  function scan(root) {
+    if (root.classList && root.classList.contains("fig")) hold(root);
+    if (root.querySelectorAll) root.querySelectorAll(".fig").forEach(hold);
+  }
+  new MutationObserver((ms) => {
+    for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) scan(n);
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  scan(document.documentElement);
+  window.addEventListener("beforeprint", () => held.forEach((el) => { if (el.__lazyBg != null) release(el); }));
+})();
