@@ -1943,3 +1943,37 @@
   scan(document.documentElement);
   window.addEventListener("beforeprint", () => held.forEach((el) => { if (el.__lazyBg != null) release(el); }));
 })();
+
+// Phone tap targets: pill buttons ("Listen", "Go to text", "← Home") are 38px tall; make them 44px
+// on screens up to 700px wide by adding padding. The small "back to note" arrows in the notes list get an
+// invisible 44px tap area instead, so the notes list does not grow. No effect on wider screens.
+(() => {
+  const MIN = 44;
+  const mq = window.matchMedia("(max-width: 700px)");
+  const st = document.createElement("style");
+  st.textContent = 'button[aria-label^="Back to note"]{position:relative}' +
+    'button[aria-label^="Back to note"]::after{content:"";position:absolute;top:-8px;bottom:-8px;left:-15px;right:-15px}';
+  (document.head || document.documentElement).appendChild(st);
+  let timer = 0;
+  function fitAll() {
+    timer = 0;
+    if (!mq.matches) return;
+    for (const el of document.querySelectorAll("a, button")) {
+      if (el.__fit || el.classList.contains("fn") || el.id === "ss-btn") continue;
+      const r = el.getBoundingClientRect();
+      if (!r.height || r.width < 44 || r.height >= MIN - 0.5) continue;
+      const cs = getComputedStyle(el);
+      if (cs.position === "fixed" || cs.visibility === "hidden") continue;
+      if (parseFloat(cs.borderTopLeftRadius) < 100) continue; // pill-shaped controls only
+      const d = MIN - r.height;
+      el.style.paddingTop = parseFloat(cs.paddingTop) + d / 2 + "px";
+      el.style.paddingBottom = parseFloat(cs.paddingBottom) + d / 2 + "px";
+      el.__fit = true;
+    }
+  }
+  function queue() { if (!timer) timer = setTimeout(fitAll, 250); }
+  new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener("load", queue);
+  mq.addEventListener && mq.addEventListener("change", queue);
+  queue();
+})();
