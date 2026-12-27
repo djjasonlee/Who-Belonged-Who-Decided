@@ -2155,3 +2155,28 @@
   addEventListener("load", queue);
   queue();
 })();
+
+/* ---- Contact line at the end of "What I want back" on the instructors page (added 2026-12-27) ---- */
+(() => {
+  if (!/instructors\.html$/.test(location.pathname)) return;
+  let timer = 0;
+  function add() {
+    timer = 0;
+    if (document.getElementById("wb-contact")) return;
+    const h = [...document.querySelectorAll("h2")].find((e) => /what i want back/i.test(e.textContent));
+    const sec = h && h.closest("section");
+    if (!sec) return;
+    const ps = sec.querySelectorAll("p");
+    const last = ps[ps.length - 1];
+    if (!last) return;
+    const p = document.createElement("p");
+    p.id = "wb-contact";
+    p.style.cssText = "margin:0 0 26px;font-family:'Newsreader',serif;font-size:19px;line-height:1.72;color:#dcd8d1;max-width:680px;text-wrap:pretty";
+    p.innerHTML = 'Write to me at <a href="mailto:clarkjl@uvu.edu?subject=Who%20Belonged%3F%20Who%20Decided%3F" style="color:#efcf98;text-decoration:underline;text-underline-offset:4px">clarkjl@uvu.edu</a>.';
+    last.insertAdjacentElement("afterend", p);
+  }
+  function queue() { if (!timer) timer = setTimeout(add, 300); }
+  new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener("load", queue);
+  queue();
+})();
