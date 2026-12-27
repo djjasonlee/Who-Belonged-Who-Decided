@@ -1977,3 +1977,151 @@
   mq.addEventListener && mq.addEventListener("change", queue);
   queue();
 })();
+
+/* ---- Chapter end card, "picked up where you left off" bar, and home "Continue reading" (added 2026-12-27) ----
+   Added after the generated runtime. If support.js is ever rebuilt from dc-runtime, add this block back.
+   When a new chapter or unit is published, add its title to TITLES / UNITS below (a missing title just shows the number). */
+(() => {
+  const TITLES = {"1": ["Pre-Columbian Indigenous Societies", "The Americas before 1492"], "2": ["Contact and Exchange", "Columbus, Conquest, and the Columbian Exchange, 1492–1650"], "3": ["Four Empires", "Spain, France, the Netherlands, and England in North America, 1565–1700"], "4": ["Founding and Conflict", "The Chesapeake and New England, 1607–1676"], "5": ["Slavery in British North America", "The Price, the Law, and the Making of Race"], "6": ["Colonial Society and Culture", "Four Regions, Two Awakenings, 1660–1750"], "7": ["Empire and War", "The Atlantic Economy, the Imperial State, and the Struggle for North America, 1660–1763"], "8": ["The Rejection of Empire", "Sugar, Stamps, and Tea, 1763–1776"], "9": ["Revolution", "The War for Independence, 1776–1783"], "10": ["The Constitution", "From the Critical Period to the Bill of Rights, 1781–1791"], "11": ["The New Republic", "The Federalist Decade and the First Transfer of Power, 1789–1801"], "12": ["The Jeffersonian Republic", "From the Revolution of 1800 to the Monroe Doctrine, 1800–1823"], "13": ["The Market Revolution", "Money, Machines, and the Remaking of American Work, 1800–1840"], "14": ["The Age of Jackson", "The Democratic Revolution and the Second Great Awakening, 1815–1840"], "15": ["The American Reformation", "Religion, Reform, and Division, 1820–1848"], "16": ["The Peculiar Institution", "The Cotton Kingdom and the Making of a People, 1793–1860"], "17": ["Manifest Destiny", "Expansion, Texas, and the War with Mexico, 1819–1848"], "18": ["A House Divided", "The Failure of Compromise, 1848–1861"], "19": ["The War for the Union", "From Fort Sumter to Emancipation, 1861–1862"], "20": ["A New Birth of Freedom", "From Emancipation to Appomattox, 1863–1865"], "21": ["Reconstruction to Redemption", "Northern Fatigue and Southern Vengeance, 1865–1877"], "22": ["The New South", "Accommodation, Agitation, and the Struggle for Black Citizenship, 1877–1900"], "23": ["The Last Indian Wars", "Native Sovereignty, Federal Conquest, and the Struggle for the West, 1866–1896"], "24": ["Leviathans of the Gilded Age", "The Octopus, the Serpent, and the Spider’s Web, 1865–1926"], "25": ["Fortunes and Furnaces", "Work, Wealth, and Power in Industrial America, 1866–1902"], "32": ["The Thousand-Step Road", "World War II, Part One, 1919–1941"], "33": ["Arsenal, Home Front, and Victory", "World War II, Part Two, 1941–1945"]};
+  const UNITS = {"I": "Worlds and the Exchange", "II": "Empires and the Balance", "III": "Making British America", "IV": "Empire, Resistance, Revolution", "V": "The Rules of the Game", "VI": "The Market and the Majority", "VII": "Written Into Law", "VIII": "The One Boundary", "IX": "From Slavery to Salvation", "X": "Reconstruction and the New South", "XI": "West, Industry, and Labor", "XII": "Cities, Reform, and Empire", "XIII": "Boom and Bust", "XIV": "The Second World War"};
+  const path = location.pathname;
+  const cm = path.match(/chapter-(\d+)\.html$/);
+  const chN = cm ? +cm[1] : 0;
+  const KEY = chN === 21 ? "v2ch1-pos" : "ch" + chN + "-pos";
+  const LAST = "wb-last";
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const st = document.createElement("style");
+  st.textContent =
+    "#wb-next a.wb-cta{display:inline-flex;align-items:center;min-height:46px;box-sizing:border-box;font-family:'Inter',sans-serif;font-size:14px;color:#fff;background:#16171a;border:2px solid #efcf98;padding:12px 24px;border-radius:999px;text-decoration:none}" +
+    "#wb-next a.wb-cta:hover,#wb-next a.wb-cta:focus-visible{background:rgba(239,207,152,.16)}" +
+    "#wb-next a.wb-quiet{display:inline-flex;align-items:center;min-height:44px;font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.04em;color:#c8c4bc;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(200,196,188,.5)}" +
+    "#wb-resume{position:fixed;top:12px;left:12px;right:72px;max-width:360px;z-index:60;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 52px 8px 16px;border:1px solid #2c2f36;border-radius:14px;background:rgb(22,23,26);font-family:'Inter',sans-serif;font-size:13px;line-height:1.45;color:#dcd8d1;transition:opacity .3s}" +
+    "#wb-resume button{font-family:'Inter',sans-serif;cursor:pointer}" +
+    "#wb-resume .wb-top{min-height:44px;padding:0 16px;font-size:13px;color:#efcf98;background:none;border:1px solid #efcf98;border-radius:999px}" +
+    "#wb-resume .wb-x{position:absolute;top:2px;right:2px;min-width:44px;min-height:44px;font-size:20px;line-height:1;color:#a3a7ae;background:none;border:0;border-radius:999px}" +
+    "@media (min-width:601px){#wb-resume{right:auto}}";
+  (document.head || document.documentElement).appendChild(st);
+
+  /* 1. End-of-chapter card, placed just before the Notes so the way forward is not 17,000px away. */
+  let lateOk = false;
+  setTimeout(() => { lateOk = true; queue(); }, 4000);
+  function placeCard() {
+    const card = document.getElementById("wb-next"), notes = document.getElementById("notes");
+    if (!card || !notes || !notes.parentNode) return;
+    if (card.nextElementSibling !== notes) notes.parentNode.insertBefore(card, notes);
+    if (!card.querySelector(".wb-quiet")) {
+      const q = document.createElement("a");
+      q.className = "wb-quiet"; q.href = "#notes"; q.textContent = "Notes and sources ↓";
+      card.lastElementChild.appendChild(q);
+    }
+  }
+  function endCard() {
+    if (!chN) return;
+    if (document.getElementById("wb-next")) { placeCard(); return; }
+    const top = [...document.querySelectorAll('a[href="#intro"]')].find((a) => /back to top/i.test(a.textContent));
+    if (!top) return;
+    const row = top.parentElement;
+    const main = document.querySelector("main");
+    if (main && /end of volume i/i.test(main.innerText || "")) return; // Chapter 20 already has its own end card
+    const fwd = [...row.querySelectorAll("a")].filter((a) => /→\s*$/.test(a.textContent.trim())).pop();
+    if (!fwd) return;
+    const href = fwd.getAttribute("href") || "";
+    let kicker, title = "", sub = "", cta;
+    let m = href.match(/^chapter-(\d+)\.html$/);
+    if (m) {
+      const t = TITLES[m[1]] || [];
+      kicker = "Up next · Chapter " + m[1]; title = t[0] || ""; sub = t[1] || ""; cta = "Continue to Chapter " + m[1] + " →";
+    } else if ((m = href.match(/^unit-\d+\.html$/))) {
+      const r = (fwd.textContent.match(/Unit\s+([IVX]+)/) || [])[1];
+      if (!r) return;
+      kicker = "Up next · Unit " + r; title = UNITS[r] || ""; cta = "Continue to Unit " + r + " →";
+    } else return;
+    const notes = document.getElementById("notes");
+    if (!notes && !lateOk) return; // Notes render a moment after the rest; wait for them (or for the timeout) so the card lands in the right place
+    const card = document.createElement("section");
+    card.id = "wb-next";
+    card.setAttribute("aria-label", "Next in the book");
+    card.style.cssText = "max-width:680px;margin:0 0 72px;padding:28px clamp(20px,4vw,32px);border:1px solid #2c2f36;border-radius:20px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:12px";
+    card.innerHTML =
+      '<div style="font-family:Inter,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">' + esc(kicker) + "</div>" +
+      (title ? '<h2 style="margin:0;font-family:\'Playfair Display\',serif;font-weight:500;font-size:clamp(28px,4vw,38px);line-height:1.1">' + esc(title) + "</h2>" : "") +
+      (sub ? '<div style="font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">' + esc(sub) + "</div>" : "") +
+      '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:10px"><a class="wb-cta" href="' + esc(href) + '">' + esc(cta) + "</a>" +
+      (notes ? '<a class="wb-quiet" href="#notes">Notes and sources ↓</a>' : "") + "</div>";
+    if (notes && notes.parentNode) notes.parentNode.insertBefore(card, notes);
+    else row.parentNode.insertBefore(card, row);
+  }
+
+  /* 2. Tell a returning reader the page opened where they left off, and offer the top. */
+  function resumeBar() {
+    if (!chN || location.hash) return;
+    let y = 0;
+    try { y = +localStorage.getItem(KEY); } catch (e) { return; }
+    if (!(y > 200)) return;
+    let touched = false;
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach((ev) => addEventListener(ev, () => { touched = true; }, { once: true, passive: true }));
+    setTimeout(() => {
+      if (touched || document.getElementById("wb-resume")) return;
+      const sy = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      if (sy < 200 || max <= 0) return;
+      const pct = Math.max(1, Math.min(99, Math.round((100 * sy) / max)));
+      const bar = document.createElement("div");
+      bar.id = "wb-resume";
+      bar.setAttribute("role", "status");
+      bar.innerHTML = "<span>Picked up where you left off, about " + pct + '% through.</span><button type="button" class="wb-top">Start from the top</button><button type="button" class="wb-x" aria-label="Dismiss">×</button>';
+      const gone = () => { bar.style.opacity = "0"; setTimeout(() => bar.remove(), 320); };
+      bar.querySelector(".wb-x").onclick = gone;
+      bar.querySelector(".wb-top").onclick = () => {
+        try { localStorage.removeItem(KEY); localStorage.removeItem(LAST); } catch (e) {}
+        window.scrollTo({ top: 0, behavior: "instant" });
+        gone();
+      };
+      document.body.appendChild(bar);
+      setTimeout(() => { if (!bar.matches(":hover") && !bar.contains(document.activeElement)) gone(); }, 14000);
+    }, 2500);
+  }
+
+  /* 3. Remember the last chapter read, so the home page can offer to continue. */
+  function trackLast() {
+    if (!chN) return;
+    let t = 0, moved = false;
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach((ev) => addEventListener(ev, () => { moved = true; }, { once: true, passive: true }));
+    addEventListener("scroll", () => {
+      if (!moved) return; // ignore the page's own jump back to the saved spot while it is still building
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+        if (y < 200 || max <= 0) return;
+        try { localStorage.setItem(LAST, JSON.stringify({ ch: chN, pct: Math.round((100 * y) / max) })); } catch (e) {}
+      }, 600);
+    }, { passive: true });
+  }
+
+  /* 4. Home page: "Continue reading" link above "For Instructors". */
+  function homeContinue() {
+    if (chN || !/(^\/$|\/index\.html$)/.test(path) && path !== "/") return;
+    let last = null;
+    try { last = JSON.parse(localStorage.getItem(LAST) || "null"); } catch (e) {}
+    if (!last || !last.ch || !(last.pct >= 3 && last.pct <= 94)) return;
+    const t = TITLES[last.ch] || [];
+    for (const a of document.querySelectorAll('a[href="instructors.html"]')) {
+      if (!/for instructors\s*→/i.test(a.textContent) || a.previousElementSibling?.hasAttribute("data-wb-cont")) continue;
+      const c = document.createElement("a");
+      c.setAttribute("data-wb-cont", "1");
+      c.href = (last.ch === 21 ? "chapter-21.html" : "chapter-" + last.ch + ".html");
+      c.style.cssText = a.style.cssText + ";font-weight:600";
+      c.textContent = "Continue reading: Chapter " + last.ch + (t[0] ? ", " + t[0] : "") + " (" + last.pct + "% read) →";
+      a.parentNode.insertBefore(c, a);
+    }
+  }
+
+  let timer = 0;
+  function tick() { timer = 0; endCard(); homeContinue(); }
+  function queue() { if (!timer) timer = setTimeout(tick, 300); }
+  new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener("load", queue);
+  trackLast();
+  resumeBar();
+  queue();
+})();
