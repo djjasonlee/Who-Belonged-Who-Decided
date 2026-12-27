@@ -2022,8 +2022,6 @@
     const top = [...document.querySelectorAll('a[href="#intro"]')].find((a) => /back to top/i.test(a.textContent));
     if (!top) return;
     const row = top.parentElement;
-    const main = document.querySelector("main");
-    if (main && /end of volume i/i.test(main.innerText || "")) return; // Chapter 20 already has its own end card
     const fwd = [...row.querySelectorAll("a")].filter((a) => /→\s*$/.test(a.textContent.trim())).pop();
     if (!fwd) return;
     const href = fwd.getAttribute("href") || "";
@@ -2032,6 +2030,7 @@
     if (m) {
       const t = TITLES[m[1]] || [];
       kicker = "Up next · Chapter " + m[1]; title = t[0] || ""; sub = t[1] || ""; cta = "Continue to Chapter " + m[1] + " →";
+      if (chN === 20) { kicker = "Up next · Volume II, Chapter 21"; cta = "Continue to Volume II →"; } // Chapter 20 ends Volume I; its own closing card stays at the foot of the page
     } else if ((m = href.match(/^unit-\d+\.html$/))) {
       const r = (fwd.textContent.match(/Unit\s+([IVX]+)/) || [])[1];
       if (!r) return;
@@ -2042,10 +2041,10 @@
     const card = document.createElement("section");
     card.id = "wb-next";
     card.setAttribute("aria-label", "Next in the book");
-    card.style.cssText = "max-width:680px;margin:0 0 72px;padding:28px clamp(20px,4vw,32px);border:1px solid #2c2f36;border-radius:20px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:12px";
+    card.style.cssText = "box-sizing:border-box;max-width:680px;margin:0 0 72px;padding:28px clamp(20px,4vw,32px);border:1px solid #2c2f36;border-radius:20px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:12px";
     card.innerHTML =
       '<div style="font-family:Inter,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">' + esc(kicker) + "</div>" +
-      (title ? '<h2 style="margin:0;font-family:\'Playfair Display\',serif;font-weight:500;font-size:clamp(28px,4vw,38px);line-height:1.1">' + esc(title) + "</h2>" : "") +
+      (title ? '<h3 style="margin:0;font-family:\'Playfair Display\',serif;font-weight:500;font-size:clamp(28px,4vw,38px);line-height:1.1">' + esc(title) + "</h3>" : "") +
       (sub ? '<div style="font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">' + esc(sub) + "</div>" : "") +
       '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:10px"><a class="wb-cta" href="' + esc(href) + '">' + esc(cta) + "</a>" +
       (notes ? '<a class="wb-quiet" href="#notes">Notes and sources ↓</a>' : "") + "</div>";
@@ -2111,7 +2110,8 @@
       c.setAttribute("data-wb-cont", "1");
       c.href = (last.ch === 21 ? "chapter-21.html" : "chapter-" + last.ch + ".html");
       c.style.cssText = a.style.cssText + ";font-weight:600";
-      c.textContent = "Continue reading: Chapter " + last.ch + (t[0] ? ", " + t[0] : "") + " (" + last.pct + "% read) →";
+      c.textContent = "Continue Chapter " + last.ch + " \u00b7 left off at\u00a0" + last.pct + "%\u00a0\u2192";
+      if (t[0]) c.title = t[0];
       a.parentNode.insertBefore(c, a);
     }
   }
