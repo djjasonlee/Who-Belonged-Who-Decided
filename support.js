@@ -2125,3 +2125,33 @@
   resumeBar();
   queue();
 })();
+
+/* ---- Keep the Contents button above the Listen player (added 2026-12-27) ----
+   The page lifts the button a fixed 150px when the player opens, but on phones the player is about 220px tall,
+   so the button landed on top of it. This measures the player and lifts the button just above it. */
+(() => {
+  const root = document.documentElement;
+  const st = document.createElement("style");
+  st.textContent = 'html.wb-player button[aria-label="Open the contents"]{bottom:calc(var(--wb-ph,150px) + 12px) !important}';
+  (document.head || root).appendChild(st);
+  let ro = null, watched = null, timer = 0;
+  function measure() {
+    timer = 0;
+    const close = document.querySelector('button[aria-label="Close the player"]');
+    if (!close) { root.classList.remove("wb-player"); if (ro) { ro.disconnect(); watched = null; } return; }
+    let el = close;
+    while (el && el !== document.body && getComputedStyle(el).position !== "fixed") el = el.parentElement;
+    if (!el || el === document.body) return;
+    root.style.setProperty("--wb-ph", Math.ceil(el.getBoundingClientRect().height) + "px");
+    root.classList.add("wb-player");
+    if (window.ResizeObserver && watched !== el) {
+      if (!ro) ro = new ResizeObserver(queue);
+      ro.disconnect(); ro.observe(el); watched = el;
+    }
+  }
+  function queue() { if (!timer) timer = setTimeout(measure, 80); }
+  new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener("resize", queue);
+  addEventListener("load", queue);
+  queue();
+})();
