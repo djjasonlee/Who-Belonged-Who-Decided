@@ -1082,7 +1082,8 @@ class Component extends DCLogic {
     // Split the intro's "Five claims run through it" sentence-chain into a lead-in, a numbered list, and the trailing paragraph.
     const introFull = d ? d.head.slice(4).join('\n\n') : '';
     const CLAIMS_LEAD = 'Five claims run through it: ';
-    const CLAIMS_TAIL_START = 'When those great centers declined';
+    const CLAIMS_FIFTH = 'When those great centers declined';
+    const CLAIMS_TAIL_START = 'Long before Europeans arrived';
     let introLead = introFull, introClaims = [], introTail = '';
     const leadIdx = introFull.indexOf(CLAIMS_LEAD);
     if (leadIdx >= 0) {
@@ -1091,7 +1092,12 @@ class Component extends DCLogic {
       const tailIdx = rest.indexOf(CLAIMS_TAIL_START);
       const claimsBlock = tailIdx >= 0 ? rest.slice(0, tailIdx) : rest;
       introTail = tailIdx >= 0 ? rest.slice(tailIdx).trim() : '';
-      introClaims = claimsBlock.split(/;\s*(?=that\s)/).map(c => c.replace(/^\s*that\s+/, '').replace(/[;.\s]+$/, '').trim()).filter(Boolean).map((text, i) => ({ n: i + 1, text: text.charAt(0).toUpperCase() + text.slice(1) + '.' }));
+      const fifthIdx = claimsBlock.indexOf(CLAIMS_FIFTH);
+      const firstFour = fifthIdx >= 0 ? claimsBlock.slice(0, fifthIdx) : claimsBlock;
+      const fifthClaim = fifthIdx >= 0 ? claimsBlock.slice(fifthIdx).trim() : '';
+      introClaims = firstFour.split(/;\s*(?=that\s)/).map(c => c.replace(/^\s*that\s+/, '').replace(/[;.\s]+$/, '').trim()).filter(Boolean)
+        .concat(fifthClaim ? [fifthClaim.replace(/[;.\s]+$/, '').trim()] : [])
+        .map((text, i) => ({ n: i + 1, text: text.charAt(0).toUpperCase() + text.slice(1) + '.' }));
     }
     const tocRaw = [{ id: 'intro', num: '—', title: 'Introduction' }, { id: 'watch', num: '▶', title: 'Watch' }, { id: 'listen', num: '♪', title: 'Listen' }, { id: 'figures', num: '★', title: 'Christopher Columbus' }, ...sections.map(x => ({ id: x.id, num: x.num, title: x.title })), { id: 'questions', num: 'Q', title: 'Questions for Consideration' }, { id: 'then-and-now', num: '↔', title: 'Then and Now' }, ...(d && d.notes && d.notes.length ? [{ id: 'notes', num: 'N', title: 'Notes' }] : [])];
     const toc = tocRaw.map(t => ({ ...t, close: () => this.setState({ tocOpen: false }), color: t.id === s.active ? '#f2efe9' : '#a6abb3', bar: t.id === s.active ? '#efcf98' : '#2c2f36' }));
