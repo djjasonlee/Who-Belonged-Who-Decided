@@ -2045,7 +2045,7 @@
     card.innerHTML =
       '<div style="font-family:Inter,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efcf98">' + esc(kicker) + "</div>" +
       (title ? '<h3 style="margin:0;font-family:\'Playfair Display\',serif;font-weight:500;font-size:clamp(28px,4vw,38px);line-height:1.1">' + esc(title) + "</h3>" : "") +
-      (sub ? '<div style="font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">' + esc(sub) + "</div>" : "") +
+      (sub ? '<div style="font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:21px;line-height:1.3;color:#c8c4bc">' + esc(sub).replace(/(\d{3,4})[\u2013-](\d{2,4})/g, '<span style="white-space:nowrap">$1\u2013$2</span>') + "</div>" : "") +
       '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:10px"><a class="wb-cta" href="' + esc(href) + '">' + esc(cta) + "</a>" +
       (notes ? '<a class="wb-quiet" href="#notes">Notes and sources ↓</a>' : "") + "</div>";
     if (notes && notes.parentNode) notes.parentNode.insertBefore(card, notes);
@@ -2077,6 +2077,10 @@
         gone();
       };
       document.body.appendChild(bar);
+      let moved = false; // only a real scroll by the reader counts, not the page's own jump to the saved spot
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach((ev) => addEventListener(ev, () => { moved = true; }, { once: true, passive: true }));
+      const near = () => { if (moved && scrollY < 200) { removeEventListener("scroll", near); gone(); } };
+      addEventListener("scroll", near, { passive: true });
       setTimeout(() => { if (!bar.matches(":hover") && !bar.contains(document.activeElement)) gone(); }, 14000);
     }, 2500);
   }
@@ -2140,7 +2144,16 @@
   }
 
   let timer = 0;
-  function tick() { timer = 0; endCard(); homeContinue(); homeLegal(); }
+  function pageBits() {
+    if (chN && TITLES[chN] && TITLES[chN][0] && !document.title.includes(TITLES[chN][0])) {
+      document.title = "Chapter " + chN + " \u00b7 " + TITLES[chN][0] + " \u00b7 Who Belonged? Who Decided?";
+    }
+    if (!document.querySelector('link[rel~="icon"]')) {
+      const i = document.createElement("link"); i.rel = "icon"; i.href = "favicon.ico"; i.sizes = "any"; document.head.appendChild(i);
+      const a = document.createElement("link"); a.rel = "apple-touch-icon"; a.href = "apple-touch-icon.png"; document.head.appendChild(a);
+    }
+  }
+  function tick() { timer = 0; endCard(); homeContinue(); homeLegal(); pageBits(); }
   function queue() { if (!timer) timer = setTimeout(tick, 300); }
   new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
   addEventListener("load", queue);
@@ -2242,5 +2255,17 @@
   const st = document.createElement("style");
   st.id = "wb-player-css";
   st.textContent = css;
+  document.head.appendChild(st);
+})();
+
+/* ---- Small polish (added 2026-12-28): readable placeholder text, 44px phone Contents drawer links, tidier caption line breaks ---- */
+(() => {
+  const st = document.createElement("style");
+  st.id = "wb-small-css";
+  st.textContent =
+    "textarea::placeholder,input::placeholder{color:#9a9ea6 !important;opacity:1}" +
+    'div[role="dialog"][aria-label="Contents"] a[href="index.html"]{display:inline-flex !important;align-items:center;min-height:44px;padding:0 !important}' +
+    'button[aria-label="Close the contents"]{flex:none !important}' +
+    "figcaption{text-wrap:pretty}";
   document.head.appendChild(st);
 })();
