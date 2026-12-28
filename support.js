@@ -2110,14 +2110,37 @@
       c.setAttribute("data-wb-cont", "1");
       c.href = (last.ch === 21 ? "chapter-21.html" : "chapter-" + last.ch + ".html");
       c.style.cssText = a.style.cssText + ";font-weight:600";
-      c.textContent = "Continue Chapter " + last.ch + " \u00b7 left off at\u00a0" + last.pct + "%\u00a0\u2192";
-      if (t[0]) c.title = t[0];
+      c.textContent = "Left off at\u00a0" + last.pct + "%\u00a0\u00b7 or begin with Chapter\u00a01\u00a0\u2192";
+      c.href = "chapter-1.html";
       a.parentNode.insertBefore(c, a);
+    }
+    /* For a returning reader the main button continues; it no longer says "Begin with Chapter 1". */
+    const pill = [...document.querySelectorAll('a[href="chapter-1.html"]')].find((e) => /begin with chapter 1/i.test(e.textContent));
+    if (pill) {
+      pill.href = (last.ch === 21 ? "chapter-21.html" : "chapter-" + last.ch + ".html");
+      pill.textContent = "Continue Chapter\u00a0" + last.ch + " \u2192";
+      if (t[0]) pill.title = t[0];
     }
   }
 
+  /* 5. Home page: license and contact lines under the footer links (wording approved 2026-12-27). */
+  function homeLegal() {
+    if (chN || document.getElementById("wb-legal")) return;
+    if (!/(^\/$|\/index\.html$)/.test(path) && path !== "/") return;
+    const row = [...document.querySelectorAll("span")].find((s) => s.textContent.trim() === "Who Belonged? Who Decided?" && s.parentElement.querySelector('a[href="introduction.html"]'));
+    if (!row) return;
+    const L = "color:#c8c4bc;text-decoration:underline;text-underline-offset:3px;white-space:nowrap";
+    const p = document.createElement("div");
+    p.id = "wb-legal";
+    p.style.cssText = "max-width:680px;margin:-8px 0 0;padding:0 0 36px;font-family:'Inter',sans-serif;font-size:13px;line-height:1.7;color:#a3a7ae;text-wrap:pretty";
+    p.innerHTML =
+      '<p style="margin:0 0 10px">The text is by Jason L. Clark and licensed <a style="' + L + '" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Passages adapted from OpenStax keep their original <a style="' + L + '" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license. The narrated Listen audio carries the same license as the text it reads.</p>' +
+      '<p style="margin:0">Questions or corrections: <a style="' + L + ';display:inline-block;padding:14px 0;margin:-14px 0" href="mailto:clarkjl@uvu.edu?subject=Who%20Belonged%3F%20Who%20Decided%3F">clarkjl@uvu.edu</a></p>';
+    row.parentElement.insertAdjacentElement("afterend", p);
+  }
+
   let timer = 0;
-  function tick() { timer = 0; endCard(); homeContinue(); }
+  function tick() { timer = 0; endCard(); homeContinue(); homeLegal(); }
   function queue() { if (!timer) timer = setTimeout(tick, 300); }
   new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
   addEventListener("load", queue);
@@ -2179,4 +2202,22 @@
   new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
   addEventListener("load", queue);
   queue();
+})();
+
+/* ---- Flat surfaces: no drop shadow on quote cards and play buttons; hairline (not gold) border on the four non-clickable "How to read this book" cards (added 2026-12-27) ---- */
+(() => {
+  const home = /^\/(index\.html)?$/.test(location.pathname);
+  let css =
+    '[style*="0.35) 0px 10px 28px"],[style*="0.5) 0px 8px 28px"]{box-shadow:none !important}';
+  if (home) {
+    css +=
+      '[style*="minmax(230px"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}' +
+      '[style*="minmax(230px"]>div{border:1px solid rgba(255,255,255,.16) !important}' +
+      '@media (max-width:559px){[style*="minmax(230px"]{grid-template-columns:minmax(0,1fr) !important}}' +
+      '@media (min-width:1000px){[style*="minmax(230px"]{grid-template-columns:repeat(4,minmax(0,1fr)) !important}}';
+  }
+  const st = document.createElement("style");
+  st.id = "wb-flat-css";
+  st.textContent = css;
+  document.head.appendChild(st);
 })();
