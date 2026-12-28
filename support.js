@@ -2221,3 +2221,26 @@
   st.textContent = css;
   document.head.appendChild(st);
 })();
+
+/* ---- Listen player: compact on phones, 44px controls on touch screens (added 2026-12-28) ----
+   On a phone the player was about 220px tall, with 38/38/34px buttons. It is now two short rows:
+   title, "Go to text" and close on top; previous, play, next and speed beneath. */
+(() => {
+  const css =
+    '@media (pointer:coarse){' +
+      'button.gl[aria-label="Previous passage"],button.gl[aria-label="Next passage"],button.gl[aria-label="Close the player"]{width:44px !important;height:44px !important}' +
+      'button.gl[aria-label="Change reading speed"],a.gl[href^="#"]{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}' +
+    '}' +
+    '@media (max-width:600px){' +
+      'div:has(>a.gl):has(>button.gl[aria-label="Close the player"]){display:grid !important;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"title goto close" "group rate rate";gap:8px !important;align-items:center}' +
+      'div:has(>a.gl):has(>button.gl[aria-label="Close the player"])>div:nth-child(1){grid-area:group}' +
+      'div:has(>a.gl):has(>button.gl[aria-label="Close the player"])>div:nth-child(2){grid-area:title;flex:none !important}' +
+      'div:has(>a.gl):has(>button.gl[aria-label="Close the player"])>button.gl[aria-label="Change reading speed"]{grid-area:rate;justify-self:end}' +
+      'div:has(>a.gl):has(>button.gl[aria-label="Close the player"])>a.gl{grid-area:goto;padding:8px 12px !important}' +
+      'div:has(>a.gl):has(>button.gl[aria-label="Close the player"])>button.gl[aria-label="Close the player"]{grid-area:close}' +
+    '}';
+  const st = document.createElement("style");
+  st.id = "wb-player-css";
+  st.textContent = css;
+  document.head.appendChild(st);
+})();
