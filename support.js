@@ -2153,7 +2153,13 @@
       const a = document.createElement("link"); a.rel = "apple-touch-icon"; a.href = "apple-touch-icon.png"; document.head.appendChild(a);
     }
   }
-  function tick() { timer = 0; endCard(); homeContinue(); homeLegal(); pageBits(); }
+  function listenState() {
+    document.querySelectorAll('button.gl[style*="align-self"]').forEach((b) => {
+      const live = /^(\u275a\u275a|\u25b6 Resume)/.test(b.textContent.trim());
+      if (live !== (b.getAttribute("data-wb-live") === "1")) b.setAttribute("data-wb-live", live ? "1" : "0");
+    });
+  }
+  function tick() { timer = 0; endCard(); homeContinue(); homeLegal(); pageBits(); listenState(); }
   function queue() { if (!timer) timer = setTimeout(tick, 300); }
   new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
   addEventListener("load", queue);
@@ -2267,5 +2273,17 @@
     'div[role="dialog"][aria-label="Contents"] a[href="index.html"]{display:inline-flex !important;align-items:center;min-height:44px;padding:0 !important}' +
     'button[aria-label="Close the contents"]{flex:none !important}' +
     "figcaption{text-wrap:pretty}";
+  document.head.appendChild(st);
+})();
+
+/* ---- Quiet Listen pills (added 2026-12-28): grey on every section; gold on hover, keyboard focus, and while that section is being read ---- */
+(() => {
+  const sel = 'button.gl[style*="align-self"]';
+  const st = document.createElement("style");
+  st.id = "wb-quiet-listen";
+  st.textContent =
+    sel + '{border-color:rgba(255,255,255,.28) !important;color:#b4b8bf !important;transition:border-color .15s,color .15s}' +
+    sel + ':hover,' + sel + ':focus-visible,' + sel + '[data-wb-live="1"]{border-color:rgba(239,207,152,.75) !important;color:#efcf98 !important}' +
+    '@media (pointer:coarse){' + sel + '{min-height:44px}}';
   document.head.appendChild(st);
 })();
